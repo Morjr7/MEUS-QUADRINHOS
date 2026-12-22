@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-red: #e62429;
+  --color-red-deep: #c4151a;
+  --color-red-soft: #ff5257;
+  --color-blue: #0476bc;
+  --color-blue-soft: #4db4f0;
+  --color-ink: #000;
+  --color-n1: #080808;
+  --color-n2: #101010;
+  --color-n3: #151515;
+  --color-n4: #1c1c1c;
+  --color-n5: #242424;
+  --color-n6: #303030;
+  --color-line: #2b2b2b;
+  --color-mute: #a6a6a6;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { background: #000; color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 9rem; }
+  body { @apply bg-ink font-sans text-white antialiased; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-blue-soft); outline-offset: 2px; }
+  ::selection { background: var(--color-red); color: #fff; }
+  h1, h2, h3 { text-wrap: balance; }
+  dialog { max-width: none; max-height: none; color: inherit; }
+  body:has(dialog[open]) { overflow: hidden; }
+}
+
+@utility titulo { font-family: var(--font-display); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; }
+@utility caixa { width: 100%; max-width: 1580px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2.25rem); }
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-red px-5 text-sm font-semibold text-white transition-colors duration-200;
+  }
+  .btn:hover { background-color: #c4151a; }
+  .btn:disabled { @apply cursor-not-allowed bg-n5 text-mute; }
+  .btn-linha { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/25 bg-ink/60 px-5 text-sm font-semibold transition-colors duration-200 hover:border-blue-soft hover:bg-blue/20; }
+  .campo { @apply min-h-11 w-full rounded-lg border border-[#555] bg-n2 px-3 text-base text-white placeholder:text-mute focus:border-blue-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-soft/50 aria-invalid:border-red-soft sm:text-sm; }
+  .painel { @apply rounded-xl border border-line bg-n1; }
+  .link { @apply text-blue-soft underline underline-offset-4 hover:text-white; }
+
+  /* Retícula de impressão: some no sentido do degradê */
+  .reticula { background: currentColor; -webkit-mask: url(/art/reticula.svg) repeat-y 0 0 / 100% auto; mask: url(/art/reticula.svg) repeat-y 0 0 / 100% auto; }
+
+  /* Laterais do site, como margens de uma página impressa */
+  .margens { position: relative; isolation: isolate; }
+  .margens::before, .margens::after {
+    content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; width: max(7rem, calc((100vw - 1580px) / 2 + 9rem));
+    -webkit-mask: url(/art/reticula.svg) repeat-y 0 0 / 420px auto; mask: url(/art/reticula.svg) repeat-y 0 0 / 420px auto;
+  }
+  @media (width < 64rem) { .margens::before, .margens::after { display: none; } }
+  .margens::before { left: 0; background: linear-gradient(var(--color-red), #6d0d10 60rem, #2a0506); }
+  .margens::after { right: 0; transform: scaleX(-1); background: linear-gradient(var(--color-blue), #04395b 60rem, #021a2a); }
+
+  .gaveta { @apply fixed inset-y-0 m-0 h-dvh w-[min(22rem,88vw)] overflow-y-auto bg-n1 p-0 text-white; transition: transform .28s ease, overlay .28s allow-discrete, display .28s allow-discrete; }
+  .gaveta.esq { @apply right-auto left-0 border-r border-blue; transform: translateX(-100%); }
+  .gaveta.dir { @apply right-0 left-auto border-l border-blue; transform: translateX(100%); }
+  .gaveta[open] { transform: none; }
+  @starting-style { .gaveta.esq[open] { transform: translateX(-100%); } .gaveta.dir[open] { transform: translateX(100%); } }
+  .gaveta::backdrop { background: rgb(0 0 0 / .75); }
+
+  /* Expansão dos filtros */
+  details.expande::details-content { block-size: 0; overflow: clip; transition: block-size .25s ease, content-visibility .25s allow-discrete; }
+  details.expande[open]::details-content { block-size: auto; }
+  details.expande { interpolate-size: allow-keywords; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+
+  .aviso { animation: aviso .3s ease both; }
+  @keyframes aviso { from { opacity: 0; transform: translateY(1rem) skewX(-4deg); } }
+  .pulsa { animation: pulsa 1.4s ease-in-out infinite; }
+  @keyframes pulsa { 50% { opacity: .45; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

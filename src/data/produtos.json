@@ -1,0 +1,1734 @@
+[
+  {
+    "id": 1,
+    "slug": "batman-o-cavaleiro-das-trevas",
+    "nome": "Batman: O Cavaleiro das Trevas",
+    "editora": "dc-comics",
+    "roteirista": "Frank Miller",
+    "ilustrador": "Frank Miller e Klaus Janson",
+    "ano": 1986,
+    "categorias": [
+      "super-herois",
+      "graphic-novels",
+      "edicoes-especiais"
+    ],
+    "personagens": [
+      "batman",
+      "universo-dc"
+    ],
+    "descricao": "Dez anos depois de se aposentar, Bruce Wayne volta a vestir o manto em uma Gotham tomada pela violência. A volta do vigilante o coloca em rota de colisão com antigos inimigos, com o governo e com o próprio Superman.",
+    "formato": "edicao-especial",
+    "preco": 129.9,
+    "precoPromocional": 99.9,
+    "estoque": 14,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 25,
+    "vendas": 900,
+    "chegada": 1,
+    "maisVendido": true,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "capa",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 2,
+    "slug": "watchmen",
+    "nome": "Watchmen",
+    "editora": "dc-comics",
+    "roteirista": "Alan Moore",
+    "ilustrador": "Dave Gibbons",
+    "ano": 1986,
+    "categorias": [
+      "super-herois",
+      "graphic-novels",
+      "suspense",
+      "edicoes-especiais"
+    ],
+    "personagens": [
+      "universo-dc"
+    ],
+    "descricao": "Em uma realidade alternativa à beira da guerra nuclear, o assassinato de um ex-vigilante leva Rorschach a investigar uma conspiração que envolve seus antigos companheiros. Um dos quadrinhos mais influentes já publicados.",
+    "formato": "capa-dura",
+    "preco": 159.9,
+    "estoque": 9,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 89,
+    "vendas": 870,
+    "chegada": 2,
+    "maisVendido": true,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "mascara",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 3,
+    "slug": "homem-aranha-a-ultima-cacada-de-kraven",
+    "nome": "Homem-Aranha: A Última Caçada de Kraven",
+    "editora": "marvel",
+    "roteirista": "J.M. DeMatteis",
+    "ilustrador": "Mike Zeck",
+    "ano": 1987,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "universo-marvel"
+    ],
+    "descricao": "Obcecado por provar sua superioridade, Kraven enterra o Homem-Aranha e assume a identidade do herói. Uma história sombria sobre honra, medo e obsessão.",
+    "formato": "capa-dura",
+    "preco": 84.9,
+    "precoPromocional": 67.9,
+    "estoque": 22,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 15,
+    "vendas": 840,
+    "chegada": 3,
+    "maisVendido": true,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "teia",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 4,
+    "slug": "batman-ano-um",
+    "nome": "Batman: Ano Um",
+    "editora": "dc-comics",
+    "roteirista": "Frank Miller",
+    "ilustrador": "David Mazzucchelli",
+    "ano": 1987,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "batman",
+      "universo-dc"
+    ],
+    "descricao": "O primeiro ano de Bruce Wayne como Batman, contado em paralelo à chegada do tenente Jim Gordon a uma Gotham corrompida.",
+    "formato": "capa-dura",
+    "preco": 74.9,
+    "estoque": 18,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 52,
+    "vendas": 318,
+    "chegada": 4,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "cidade",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 5,
+    "slug": "v-de-vinganca",
+    "nome": "V de Vingança",
+    "editora": "dc-comics",
+    "roteirista": "Alan Moore",
+    "ilustrador": "David Lloyd",
+    "ano": 1982,
+    "categorias": [
+      "graphic-novels",
+      "suspense",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "universo-dc"
+    ],
+    "descricao": "Em uma Inglaterra sob regime totalitário, um anarquista mascarado inicia uma campanha para derrubar o governo e encontra em Evey uma aliada improvável.",
+    "formato": "encadernado",
+    "preco": 109.9,
+    "estoque": 7,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 70,
+    "vendas": 129,
+    "chegada": 5,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "chama",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 6,
+    "slug": "sandman-preludios-e-noturnos",
+    "nome": "Sandman: Prelúdios e Noturnos",
+    "editora": "dc-comics",
+    "roteirista": "Neil Gaiman",
+    "ilustrador": "Sam Kieth e Mike Dringenberg",
+    "ano": 1989,
+    "categorias": [
+      "graphic-novels",
+      "fantasia",
+      "terror"
+    ],
+    "personagens": [
+      "universo-dc"
+    ],
+    "descricao": "Após décadas aprisionado por um culto, Sonho dos Perpétuos escapa e parte em busca dos objetos que guardam seu poder.",
+    "formato": "capa-dura",
+    "preco": 139.9,
+    "precoPromocional": 118.9,
+    "estoque": 12,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 17,
+    "vendas": 242,
+    "chegada": 6,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "olho",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 7,
+    "slug": "invencivel-volume-1",
+    "nome": "Invencível: Volume 1",
+    "editora": "outras",
+    "roteirista": "Robert Kirkman",
+    "ilustrador": "Cory Walker",
+    "ano": 2003,
+    "categorias": [
+      "super-herois",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Mark Grayson é filho do super-herói mais poderoso da Terra. Quando seus próprios poderes despertam, ele descobre que o legado da família é bem mais complicado do que parecia.",
+    "formato": "encadernado",
+    "preco": 69.9,
+    "estoque": 25,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 14,
+    "vendas": 143,
+    "chegada": 7,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "explosao",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 8,
+    "slug": "berserk-volume-1",
+    "nome": "Berserk: Volume 1",
+    "editora": "panini",
+    "roteirista": "Kentaro Miura",
+    "ilustrador": "Kentaro Miura",
+    "ano": 1989,
+    "categorias": [
+      "mangas",
+      "fantasia",
+      "terror"
+    ],
+    "personagens": [],
+    "descricao": "Guts, o Espadachim Negro, vaga por um mundo medieval brutal carregando uma espada descomunal e uma sede de vingança contra seres demoníacos.",
+    "formato": "capa-cartao",
+    "preco": 44.9,
+    "estoque": 31,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 76,
+    "vendas": 780,
+    "chegada": 8,
+    "maisVendido": true,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "espada",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 9,
+    "slug": "one-piece-volume-1",
+    "nome": "One Piece: Volume 1",
+    "editora": "panini",
+    "roteirista": "Eiichiro Oda",
+    "ilustrador": "Eiichiro Oda",
+    "ano": 1997,
+    "categorias": [
+      "mangas",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Monkey D. Luffy, um garoto com corpo de borracha, zarpa para reunir uma tripulação e encontrar o tesouro que fará dele o Rei dos Piratas.",
+    "formato": "capa-cartao",
+    "preco": 34.9,
+    "estoque": 48,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 13,
+    "vendas": 810,
+    "chegada": 9,
+    "maisVendido": true,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "onda",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 10,
+    "slug": "akira-volume-1",
+    "nome": "Akira: Volume 1",
+    "editora": "jbc",
+    "roteirista": "Katsuhiro Otomo",
+    "ilustrador": "Katsuhiro Otomo",
+    "ano": 1982,
+    "categorias": [
+      "mangas",
+      "ficcao-cientifica",
+      "colecionaveis"
+    ],
+    "personagens": [],
+    "descricao": "Em Neo-Tóquio, um acidente de moto coloca os amigos Kaneda e Tetsuo no centro de um projeto secreto do governo e de um poder capaz de destruir a cidade.",
+    "formato": "edicao-especial",
+    "preco": 89.9,
+    "estoque": 4,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 34,
+    "vendas": 630,
+    "chegada": 10,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "explosao",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 11,
+    "slug": "maus",
+    "nome": "Maus",
+    "editora": "outras",
+    "roteirista": "Art Spiegelman",
+    "ilustrador": "Art Spiegelman",
+    "ano": 1980,
+    "categorias": [
+      "graphic-novels"
+    ],
+    "personagens": [],
+    "descricao": "Art Spiegelman reconstrói as memórias do pai, sobrevivente do Holocausto, retratando judeus como ratos e nazistas como gatos. Recebeu um Prêmio Pulitzer especial em 1992.",
+    "formato": "encadernado",
+    "preco": 79.9,
+    "estoque": 16,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 79,
+    "vendas": 319,
+    "chegada": 11,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "janela",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 12,
+    "slug": "saga-volume-1",
+    "nome": "Saga: Volume 1",
+    "editora": "outras",
+    "roteirista": "Brian K. Vaughan",
+    "ilustrador": "Fiona Staples",
+    "ano": 2012,
+    "categorias": [
+      "graphic-novels",
+      "ficcao-cientifica",
+      "fantasia"
+    ],
+    "personagens": [],
+    "descricao": "Dois soldados de lados opostos de uma guerra galáctica se apaixonam e fogem para criar a filha recém-nascida, perseguidos por meio universo.",
+    "formato": "capa-dura",
+    "preco": 84.9,
+    "estoque": 11,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 12,
+    "vendas": 133,
+    "chegada": 12,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "planeta",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 13,
+    "slug": "batman-a-piada-mortal",
+    "nome": "Batman: A Piada Mortal",
+    "editora": "dc-comics",
+    "roteirista": "Alan Moore",
+    "ilustrador": "Brian Bolland",
+    "ano": 1988,
+    "categorias": [
+      "super-herois",
+      "suspense",
+      "edicoes-especiais"
+    ],
+    "personagens": [
+      "batman",
+      "universo-dc"
+    ],
+    "descricao": "O Coringa tenta provar que basta um dia ruim para levar qualquer pessoa à loucura, e escolhe a família Gordon para a demonstração.",
+    "formato": "capa-dura",
+    "preco": 64.9,
+    "precoPromocional": 51.9,
+    "estoque": 20,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 77,
+    "vendas": 720,
+    "chegada": 13,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "olho",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 14,
+    "slug": "grandes-astros-superman",
+    "nome": "Grandes Astros Superman",
+    "editora": "dc-comics",
+    "roteirista": "Grant Morrison",
+    "ilustrador": "Frank Quitely",
+    "ano": 2005,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "superman",
+      "universo-dc"
+    ],
+    "descricao": "Sabendo que está morrendo, Superman dedica seus últimos dias a realizar feitos impossíveis e a acertar as contas com quem ama.",
+    "formato": "capa-dura",
+    "preco": 119.9,
+    "estoque": 8,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 43,
+    "vendas": 234,
+    "chegada": 14,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "capa",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 15,
+    "slug": "o-reino-do-amanha",
+    "nome": "O Reino do Amanhã",
+    "editora": "dc-comics",
+    "roteirista": "Mark Waid",
+    "ilustrador": "Alex Ross",
+    "ano": 1996,
+    "categorias": [
+      "super-herois",
+      "edicoes-especiais"
+    ],
+    "personagens": [
+      "superman",
+      "liga-da-justica",
+      "universo-dc"
+    ],
+    "descricao": "Em um futuro dominado por meta-humanos sem limites, Superman deixa o exílio para tentar conter uma geração que perdeu o rumo.",
+    "formato": "capa-dura",
+    "preco": 149.9,
+    "precoPromocional": 127.4,
+    "estoque": 6,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 75,
+    "vendas": 80,
+    "chegada": 15,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "cristal",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 16,
+    "slug": "superman-entre-a-foice-e-o-martelo",
+    "nome": "Superman: Entre a Foice e o Martelo",
+    "editora": "dc-comics",
+    "roteirista": "Mark Millar",
+    "ilustrador": "Dave Johnson e Kilian Plunkett",
+    "ano": 2003,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "superman",
+      "universo-dc"
+    ],
+    "descricao": "E se a nave de Krypton tivesse caído na União Soviética? Uma releitura da história do Superman do outro lado da Guerra Fria.",
+    "formato": "encadernado",
+    "preco": 89.9,
+    "estoque": 13,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 77,
+    "vendas": 437,
+    "chegada": 16,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "raio",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 17,
+    "slug": "batman-o-longo-dia-das-bruxas",
+    "nome": "Batman: O Longo Dia das Bruxas",
+    "editora": "dc-comics",
+    "roteirista": "Jeph Loeb",
+    "ilustrador": "Tim Sale",
+    "ano": 1996,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "batman",
+      "universo-dc"
+    ],
+    "descricao": "Um assassino misterioso ataca Gotham sempre em feriados. Batman, Gordon e Harvey Dent se unem para detê-lo, e um deles pagará caro.",
+    "formato": "encadernado",
+    "preco": 134.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 19,
+    "vendas": 317,
+    "chegada": 17,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "cidade",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 18,
+    "slug": "crise-nas-infinitas-terras",
+    "nome": "Crise nas Infinitas Terras",
+    "editora": "dc-comics",
+    "roteirista": "Marv Wolfman",
+    "ilustrador": "George Pérez",
+    "ano": 1985,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "colecionaveis",
+      "edicoes-especiais"
+    ],
+    "personagens": [
+      "superman",
+      "liga-da-justica",
+      "universo-dc"
+    ],
+    "descricao": "Uma onda de antimatéria devora universos inteiros. Heróis de todas as Terras se unem em uma batalha que redefiniu a continuidade da DC.",
+    "formato": "box",
+    "preco": 229.9,
+    "precoPromocional": 195.4,
+    "estoque": 5,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 53,
+    "vendas": 69,
+    "chegada": 18,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "planeta",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 19,
+    "slug": "mulher-maravilha-deuses-e-mortais",
+    "nome": "Mulher-Maravilha: Deuses e Mortais",
+    "editora": "dc-comics",
+    "roteirista": "Greg Potter, Len Wein e George Pérez",
+    "ilustrador": "George Pérez",
+    "ano": 1987,
+    "categorias": [
+      "super-herois",
+      "fantasia",
+      "aventura"
+    ],
+    "personagens": [
+      "liga-da-justica",
+      "universo-dc"
+    ],
+    "descricao": "A princesa Diana deixa Themyscira rumo ao mundo dos homens para impedir os planos de Ares, em uma origem fortemente ligada à mitologia grega.",
+    "formato": "encadernado",
+    "preco": 94.9,
+    "estoque": 15,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 78,
+    "vendas": 50,
+    "chegada": 19,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "cristal",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 20,
+    "slug": "lja-torre-de-babel",
+    "nome": "LJA: Torre de Babel",
+    "editora": "dc-comics",
+    "roteirista": "Mark Waid",
+    "ilustrador": "Howard Porter",
+    "ano": 2000,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "batman",
+      "liga-da-justica",
+      "universo-dc"
+    ],
+    "descricao": "Ra's al Ghul derruba a Liga da Justiça usando planos de contingência criados por alguém de dentro da própria equipe: Batman.",
+    "formato": "encadernado",
+    "preco": 79.9,
+    "estoque": 17,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 69,
+    "vendas": 368,
+    "chegada": 20,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "raio",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 21,
+    "slug": "x-men-a-saga-da-fenix-negra",
+    "nome": "X-Men: A Saga da Fênix Negra",
+    "editora": "marvel",
+    "roteirista": "Chris Claremont",
+    "ilustrador": "John Byrne",
+    "ano": 1980,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "edicoes-especiais"
+    ],
+    "personagens": [
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "O poder cósmico da Fênix corrompe Jean Grey, e os X-Men precisam decidir até onde vão para salvar a amiga e o universo.",
+    "formato": "capa-dura",
+    "preco": 99.9,
+    "precoPromocional": 84.9,
+    "estoque": 19,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 46,
+    "vendas": 258,
+    "chegada": 21,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "chama",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 22,
+    "slug": "x-men-dias-de-um-futuro-esquecido",
+    "nome": "X-Men: Dias de um Futuro Esquecido",
+    "editora": "marvel",
+    "roteirista": "Chris Claremont",
+    "ilustrador": "John Byrne",
+    "ano": 1981,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Em um futuro onde mutantes são caçados por Sentinelas, a consciência de Kitty Pryde volta no tempo para impedir o assassinato que deu início a tudo.",
+    "formato": "edicao-unica",
+    "preco": 49.9,
+    "estoque": 21,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 52,
+    "vendas": 173,
+    "chegada": 22,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "janela",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 23,
+    "slug": "demolidor-a-queda-de-murdock",
+    "nome": "Demolidor: A Queda de Murdock",
+    "editora": "marvel",
+    "roteirista": "Frank Miller",
+    "ilustrador": "David Mazzucchelli",
+    "ano": 1986,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "O Rei do Crime descobre a identidade secreta do Demolidor e destrói a vida de Matt Murdock pedaço por pedaço.",
+    "formato": "capa-dura",
+    "preco": 94.9,
+    "estoque": 3,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 29,
+    "vendas": 377,
+    "chegada": 23,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "cidade",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 24,
+    "slug": "guerra-civil",
+    "nome": "Guerra Civil",
+    "editora": "marvel",
+    "roteirista": "Mark Millar",
+    "ilustrador": "Steve McNiven",
+    "ano": 2006,
+    "categorias": [
+      "super-herois"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Uma lei obriga super-humanos a se registrarem no governo. Homem de Ferro e Capitão América lideram lados opostos do conflito.",
+    "formato": "encadernado",
+    "preco": 89.9,
+    "precoPromocional": 71.9,
+    "estoque": 27,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 16,
+    "vendas": 690,
+    "chegada": 24,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "mascara",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 25,
+    "slug": "desafio-infinito",
+    "nome": "Desafio Infinito",
+    "editora": "marvel",
+    "roteirista": "Jim Starlin",
+    "ilustrador": "George Pérez e Ron Lim",
+    "ano": 1991,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "colecionaveis"
+    ],
+    "personagens": [
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Com as seis Joias do Infinito reunidas em sua manopla, Thanos se torna praticamente um deus, e os heróis da Terra precisam enfrentá-lo.",
+    "formato": "box",
+    "preco": 219.9,
+    "estoque": 4,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 73,
+    "vendas": 273,
+    "chegada": 25,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "planeta",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 26,
+    "slug": "marvels",
+    "nome": "Marvels",
+    "editora": "marvel",
+    "roteirista": "Kurt Busiek",
+    "ilustrador": "Alex Ross",
+    "ano": 1994,
+    "categorias": [
+      "super-herois",
+      "graphic-novels",
+      "edicoes-especiais"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "x-men",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "O surgimento dos super-heróis visto por um homem comum: o fotojornalista Phil Sheldon, em páginas pintadas por Alex Ross.",
+    "formato": "edicao-especial",
+    "preco": 139.9,
+    "estoque": 9,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 63,
+    "vendas": 167,
+    "chegada": 26,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "janela",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 27,
+    "slug": "os-supremos",
+    "nome": "Os Supremos",
+    "editora": "marvel",
+    "roteirista": "Mark Millar",
+    "ilustrador": "Bryan Hitch",
+    "ano": 2002,
+    "categorias": [
+      "super-herois"
+    ],
+    "personagens": [
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Uma versão contemporânea dos Vingadores, montada pelo governo como força militar em um mundo que desconfia de seus heróis.",
+    "formato": "encadernado",
+    "preco": 99.9,
+    "estoque": 0,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 21,
+    "vendas": 282,
+    "chegada": 27,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "explosao",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 28,
+    "slug": "homem-aranha-azul",
+    "nome": "Homem-Aranha: Azul",
+    "editora": "marvel",
+    "roteirista": "Jeph Loeb",
+    "ilustrador": "Tim Sale",
+    "ano": 2002,
+    "categorias": [
+      "super-herois"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "universo-marvel"
+    ],
+    "descricao": "No Dia dos Namorados, Peter Parker grava uma mensagem para Gwen Stacy e relembra como os dois se apaixonaram.",
+    "formato": "capa-dura",
+    "preco": 74.9,
+    "estoque": 16,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 27,
+    "vendas": 407,
+    "chegada": 28,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "teia",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 29,
+    "slug": "thor-o-carniceiro-dos-deuses",
+    "nome": "Thor: O Carniceiro dos Deuses",
+    "editora": "marvel",
+    "roteirista": "Jason Aaron",
+    "ilustrador": "Esad Ribić",
+    "ano": 2012,
+    "categorias": [
+      "super-herois",
+      "fantasia",
+      "aventura"
+    ],
+    "personagens": [
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Três versões de Thor, em épocas diferentes, cruzam o caminho de Gorr, um assassino que jurou exterminar todos os deuses.",
+    "formato": "encadernado",
+    "preco": 79.9,
+    "estoque": 12,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 25,
+    "vendas": 270,
+    "chegada": 29,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "raio",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 30,
+    "slug": "visao",
+    "nome": "Visão",
+    "editora": "marvel",
+    "roteirista": "Tom King",
+    "ilustrador": "Gabriel Hernandez Walta",
+    "ano": 2015,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "suspense"
+    ],
+    "personagens": [
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "O sintozoide Visão cria uma família e se muda para o subúrbio em busca de uma vida normal. A tentativa sai terrivelmente errado.",
+    "formato": "capa-dura",
+    "preco": 109.9,
+    "precoPromocional": 93.4,
+    "estoque": 8,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 11,
+    "vendas": 362,
+    "chegada": 30,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "janela",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 31,
+    "slug": "naruto-volume-1",
+    "nome": "Naruto: Volume 1",
+    "editora": "panini",
+    "roteirista": "Masashi Kishimoto",
+    "ilustrador": "Masashi Kishimoto",
+    "ano": 1999,
+    "categorias": [
+      "mangas",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Rejeitado pela vila onde nasceu, o jovem ninja Naruto Uzumaki sonha em se tornar Hokage e conquistar o respeito de todos.",
+    "formato": "capa-cartao",
+    "preco": 32.9,
+    "estoque": 44,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 77,
+    "vendas": 750,
+    "chegada": 31,
+    "maisVendido": true,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "espiral",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 32,
+    "slug": "demon-slayer-volume-1",
+    "nome": "Demon Slayer: Volume 1",
+    "editora": "panini",
+    "roteirista": "Koyoharu Gotouge",
+    "ilustrador": "Koyoharu Gotouge",
+    "ano": 2016,
+    "categorias": [
+      "mangas",
+      "fantasia",
+      "terror"
+    ],
+    "personagens": [],
+    "descricao": "Depois de perder a família em um ataque de onis, Tanjiro treina para se tornar caçador e encontrar a cura para a irmã, Nezuko.",
+    "formato": "capa-cartao",
+    "preco": 34.9,
+    "precoPromocional": 29.9,
+    "estoque": 39,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 49,
+    "vendas": 375,
+    "chegada": 193,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": false,
+    "arte": {
+      "motivo": "espada",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 33,
+    "slug": "chainsaw-man-volume-1",
+    "nome": "Chainsaw Man: Volume 1",
+    "editora": "panini",
+    "roteirista": "Tatsuki Fujimoto",
+    "ilustrador": "Tatsuki Fujimoto",
+    "ano": 2018,
+    "categorias": [
+      "mangas",
+      "terror"
+    ],
+    "personagens": [],
+    "descricao": "Endividado e sozinho, Denji se funde ao seu demônio-motosserra e passa a caçar demônios para o governo.",
+    "formato": "capa-cartao",
+    "preco": 34.9,
+    "estoque": 28,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 82,
+    "vendas": 274,
+    "chegada": 194,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": false,
+    "arte": {
+      "motivo": "caveira",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 34,
+    "slug": "jujutsu-kaisen-volume-1",
+    "nome": "Jujutsu Kaisen: Volume 1",
+    "editora": "panini",
+    "roteirista": "Gege Akutami",
+    "ilustrador": "Gege Akutami",
+    "ano": 2018,
+    "categorias": [
+      "mangas",
+      "terror"
+    ],
+    "personagens": [],
+    "descricao": "Yuji Itadori engole um dedo amaldiçoado e passa a dividir o corpo com Sukuna, uma maldição poderosíssima.",
+    "formato": "capa-cartao",
+    "preco": 34.9,
+    "estoque": 33,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 14,
+    "vendas": 450,
+    "chegada": 192,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": false,
+    "arte": {
+      "motivo": "olho",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 35,
+    "slug": "my-hero-academia-volume-1",
+    "nome": "My Hero Academia: Volume 1",
+    "editora": "jbc",
+    "roteirista": "Kohei Horikoshi",
+    "ilustrador": "Kohei Horikoshi",
+    "ano": 2014,
+    "categorias": [
+      "mangas",
+      "super-herois",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Em um mundo onde quase todos têm superpoderes, Izuku Midoriya nasceu sem nenhum, até que seu maior ídolo lhe oferece uma chance.",
+    "formato": "capa-cartao",
+    "preco": 33.9,
+    "estoque": 26,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 40,
+    "vendas": 262,
+    "chegada": 35,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "raio",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 36,
+    "slug": "fullmetal-alchemist-volume-1",
+    "nome": "Fullmetal Alchemist: Volume 1",
+    "editora": "jbc",
+    "roteirista": "Hiromu Arakawa",
+    "ilustrador": "Hiromu Arakawa",
+    "ano": 2001,
+    "categorias": [
+      "mangas",
+      "fantasia",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Após uma tentativa proibida de ressuscitar a mãe, os irmãos Elric buscam a Pedra Filosofal para recuperar o que perderam.",
+    "formato": "edicao-especial",
+    "preco": 59.9,
+    "estoque": 15,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 13,
+    "vendas": 394,
+    "chegada": 36,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "cristal",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 37,
+    "slug": "the-ghost-in-the-shell",
+    "nome": "The Ghost in the Shell",
+    "editora": "jbc",
+    "roteirista": "Masamune Shirow",
+    "ilustrador": "Masamune Shirow",
+    "ano": 1989,
+    "categorias": [
+      "mangas",
+      "ficcao-cientifica",
+      "suspense"
+    ],
+    "personagens": [],
+    "descricao": "A major Motoko Kusanagi e a Seção 9 perseguem criminosos cibernéticos em um futuro onde corpo e mente podem ser hackeados.",
+    "formato": "encadernado",
+    "preco": 94.9,
+    "estoque": 7,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 88,
+    "vendas": 315,
+    "chegada": 37,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "mascara",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 38,
+    "slug": "death-note-volume-1",
+    "nome": "Death Note: Volume 1",
+    "editora": "jbc",
+    "roteirista": "Tsugumi Ohba",
+    "ilustrador": "Takeshi Obata",
+    "ano": 2003,
+    "categorias": [
+      "mangas",
+      "suspense"
+    ],
+    "personagens": [],
+    "descricao": "Light Yagami encontra um caderno que mata qualquer pessoa cujo nome seja escrito nele e decide criar um novo mundo.",
+    "formato": "capa-cartao",
+    "preco": 36.9,
+    "estoque": 30,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 42,
+    "vendas": 386,
+    "chegada": 38,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "caveira",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 39,
+    "slug": "uzumaki",
+    "nome": "Uzumaki",
+    "editora": "outras",
+    "roteirista": "Junji Ito",
+    "ilustrador": "Junji Ito",
+    "ano": 1998,
+    "categorias": [
+      "mangas",
+      "terror"
+    ],
+    "personagens": [],
+    "descricao": "A pequena cidade de Kurouzu é tomada por uma maldição em forma de espiral que contamina pessoas, objetos e paisagens.",
+    "formato": "encadernado",
+    "preco": 99.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 50,
+    "vendas": 660,
+    "chegada": 39,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "espiral",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 40,
+    "slug": "persepolis",
+    "nome": "Persépolis",
+    "editora": "outras",
+    "roteirista": "Marjane Satrapi",
+    "ilustrador": "Marjane Satrapi",
+    "ano": 2000,
+    "categorias": [
+      "graphic-novels"
+    ],
+    "personagens": [],
+    "descricao": "A autora narra a infância e a juventude no Irã durante e depois da Revolução Islâmica, em um traço preto e branco marcante.",
+    "formato": "encadernado",
+    "preco": 74.9,
+    "estoque": 18,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 65,
+    "vendas": 201,
+    "chegada": 40,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "janela",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 41,
+    "slug": "do-inferno",
+    "nome": "Do Inferno",
+    "editora": "outras",
+    "roteirista": "Alan Moore",
+    "ilustrador": "Eddie Campbell",
+    "ano": 1989,
+    "categorias": [
+      "graphic-novels",
+      "terror",
+      "suspense"
+    ],
+    "personagens": [],
+    "descricao": "Uma investigação monumental sobre os crimes de Jack, o Estripador, e sobre a sociedade vitoriana que os cercou.",
+    "formato": "encadernado",
+    "preco": 189.9,
+    "estoque": 4,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 84,
+    "vendas": 79,
+    "chegada": 41,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "caveira",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 42,
+    "slug": "hellboy-sementes-da-destruicao",
+    "nome": "Hellboy: Sementes da Destruição",
+    "editora": "outras",
+    "roteirista": "Mike Mignola e John Byrne",
+    "ilustrador": "Mike Mignola",
+    "ano": 1994,
+    "categorias": [
+      "terror",
+      "fantasia",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Invocado por nazistas no fim da Segunda Guerra, Hellboy cresceu para investigar o sobrenatural. Agora, as origens dele vêm cobrar a conta.",
+    "formato": "capa-dura",
+    "preco": 89.9,
+    "precoPromocional": 76.4,
+    "estoque": 9,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 13,
+    "vendas": 131,
+    "chegada": 42,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "chama",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 43,
+    "slug": "sin-city-o-dificil-adeus",
+    "nome": "Sin City: O Difícil Adeus",
+    "editora": "outras",
+    "roteirista": "Frank Miller",
+    "ilustrador": "Frank Miller",
+    "ano": 1991,
+    "categorias": [
+      "graphic-novels",
+      "suspense"
+    ],
+    "personagens": [],
+    "descricao": "Marv acorda ao lado de Goldie, assassinada durante a noite, e percorre Basin City atrás dos culpados.",
+    "formato": "encadernado",
+    "preco": 84.9,
+    "estoque": 0,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 22,
+    "vendas": 398,
+    "chegada": 43,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "cidade",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 44,
+    "slug": "black-hole",
+    "nome": "Black Hole",
+    "editora": "darkside",
+    "roteirista": "Charles Burns",
+    "ilustrador": "Charles Burns",
+    "ano": 1995,
+    "categorias": [
+      "graphic-novels",
+      "terror"
+    ],
+    "personagens": [],
+    "descricao": "Nos anos 1970, uma doença transmitida entre adolescentes provoca mutações estranhas e isola quem é contaminado.",
+    "formato": "capa-dura",
+    "preco": 119.9,
+    "estoque": 6,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 56,
+    "vendas": 220,
+    "chegada": 44,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "olho",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 45,
+    "slug": "meu-amigo-dahmer",
+    "nome": "Meu Amigo Dahmer",
+    "editora": "darkside",
+    "roteirista": "Derf Backderf",
+    "ilustrador": "Derf Backderf",
+    "ano": 2012,
+    "categorias": [
+      "graphic-novels",
+      "suspense"
+    ],
+    "personagens": [],
+    "descricao": "Derf Backderf foi colega de escola de Jeffrey Dahmer. Aqui ele relembra os anos que antecederam os crimes do serial killer.",
+    "formato": "capa-dura",
+    "preco": 79.9,
+    "precoPromocional": 63.9,
+    "estoque": 12,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 16,
+    "vendas": 105,
+    "chegada": 45,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "janela",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 46,
+    "slug": "o-corvo",
+    "nome": "O Corvo",
+    "editora": "darkside",
+    "roteirista": "James O'Barr",
+    "ilustrador": "James O'Barr",
+    "ano": 1989,
+    "categorias": [
+      "graphic-novels",
+      "terror",
+      "suspense"
+    ],
+    "personagens": [],
+    "descricao": "Eric volta dos mortos, guiado por um corvo, para vingar a própria morte e a da noiva.",
+    "formato": "capa-dura",
+    "preco": 99.9,
+    "estoque": 8,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 57,
+    "vendas": 301,
+    "chegada": 46,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "caveira",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 47,
+    "slug": "turma-da-monica-lacos",
+    "nome": "Turma da Mônica: Laços",
+    "editora": "panini",
+    "roteirista": "Vitor Cafaggi e Lu Cafaggi",
+    "ilustrador": "Vitor Cafaggi e Lu Cafaggi",
+    "ano": 2013,
+    "categorias": [
+      "graphic-novels",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Floquinho desapareceu. Mônica, Cebolinha, Magali e Cascão partem em uma aventura para encontrar o cachorro do amigo.",
+    "formato": "capa-dura",
+    "preco": 54.9,
+    "estoque": 24,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 23,
+    "vendas": 439,
+    "chegada": 47,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "montanha",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 48,
+    "slug": "astronauta-magnetar",
+    "nome": "Astronauta: Magnetar",
+    "editora": "panini",
+    "roteirista": "Danilo Beyruth",
+    "ilustrador": "Danilo Beyruth",
+    "ano": 2012,
+    "categorias": [
+      "graphic-novels",
+      "ficcao-cientifica",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Preso nas proximidades de uma estrela de nêutrons, o Astronauta de Mauricio de Sousa enfrenta a solidão em uma luta pela sobrevivência.",
+    "formato": "capa-dura",
+    "preco": 49.9,
+    "estoque": 14,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 76,
+    "vendas": 162,
+    "chegada": 191,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": false,
+    "arte": {
+      "motivo": "planeta",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 49,
+    "slug": "neon-caatinga",
+    "nome": "Neon Caatinga",
+    "editora": "independentes",
+    "roteirista": "Estúdio MQ (demo)",
+    "ilustrador": "Estúdio MQ (demo)",
+    "ano": 2026,
+    "categorias": [
+      "independentes",
+      "ficcao-cientifica",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Em um sertão iluminado por painéis de néon, uma entregadora de motocicleta cruza o deserto com um pacote que todos querem abrir.",
+    "formato": "edicao-unica",
+    "preco": 27.9,
+    "estoque": 40,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 51,
+    "vendas": 369,
+    "chegada": 200,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": true,
+    "arte": {
+      "motivo": "montanha",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 50,
+    "slug": "a-ultima-banca-da-rua-7",
+    "nome": "A Última Banca da Rua 7",
+    "editora": "independentes",
+    "roteirista": "Estúdio MQ (demo)",
+    "ilustrador": "Estúdio MQ (demo)",
+    "ano": 2026,
+    "categorias": [
+      "independentes",
+      "graphic-novels"
+    ],
+    "personagens": [],
+    "descricao": "Na véspera do fechamento, o dono de uma banca descobre que cada gibi vendido ali muda um pouco o bairro.",
+    "formato": "capa-cartao",
+    "preco": 24.9,
+    "estoque": 35,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 35,
+    "vendas": 97,
+    "chegada": 199,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": true,
+    "arte": {
+      "motivo": "janela",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 51,
+    "slug": "mare-de-ferro",
+    "nome": "Maré de Ferro",
+    "editora": "independentes",
+    "roteirista": "Estúdio MQ (demo)",
+    "ilustrador": "Estúdio MQ (demo)",
+    "ano": 2026,
+    "categorias": [
+      "independentes",
+      "aventura",
+      "fantasia"
+    ],
+    "personagens": [],
+    "descricao": "Navios sem tripulação chegam a uma vila de pescadores, e três irmãs decidem descobrir quem os enviou.",
+    "formato": "capa-cartao",
+    "preco": 29.9,
+    "estoque": 50,
+    "preVenda": true,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 62,
+    "chegada": 198,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": true,
+    "arte": {
+      "motivo": "onda",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 52,
+    "slug": "o-guarda-chuva-eletrico",
+    "nome": "O Guarda-Chuva Elétrico",
+    "editora": "independentes",
+    "roteirista": "Estúdio MQ (demo)",
+    "ilustrador": "Estúdio MQ (demo)",
+    "ano": 2026,
+    "categorias": [
+      "independentes",
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [],
+    "descricao": "Um técnico de rádio ganha o poder de conduzir tempestades. Só falta aprender a não queimar a própria cozinha.",
+    "formato": "edicao-unica",
+    "preco": 22.9,
+    "estoque": 50,
+    "preVenda": true,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 110,
+    "chegada": 197,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": true,
+    "arte": {
+      "motivo": "raio",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 53,
+    "slug": "cidade-sem-sombra",
+    "nome": "Cidade Sem Sombra",
+    "editora": "independentes",
+    "roteirista": "Estúdio MQ (demo)",
+    "ilustrador": "Estúdio MQ (demo)",
+    "ano": 2026,
+    "categorias": [
+      "independentes",
+      "suspense",
+      "terror"
+    ],
+    "personagens": [],
+    "descricao": "Quando as sombras da cidade desaparecem ao meio-dia, uma detetive percebe que a dela ficou.",
+    "formato": "encadernado",
+    "preco": 49.9,
+    "estoque": 50,
+    "preVenda": true,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 97,
+    "chegada": 196,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": true,
+    "arte": {
+      "motivo": "cidade",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 54,
+    "slug": "colecao-primeiros-passos-mq",
+    "nome": "Coleção Primeiros Passos MQ",
+    "editora": "independentes",
+    "roteirista": "Estúdio MQ (demo)",
+    "ilustrador": "Estúdio MQ (demo)",
+    "ano": 2026,
+    "categorias": [
+      "independentes",
+      "colecionaveis",
+      "edicoes-especiais"
+    ],
+    "personagens": [],
+    "descricao": "Cinco histórias curtas e completas, reunidas para quem está começando a ler quadrinhos agora.",
+    "formato": "colecao",
+    "preco": 149.9,
+    "precoPromocional": 129.9,
+    "estoque": 2,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 90,
+    "vendas": 139,
+    "chegada": 195,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": true,
+    "arte": {
+      "motivo": "explosao",
+      "tinta": "papel"
+    }
+  }
+]
