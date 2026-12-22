@@ -39,5 +39,5 @@ Abra http://localhost:3000. Para produção: `npm run build` e `npm start`.
 2. Gateway de pagamento e cotação de frete em `integracoes.ts`, com preços recalculados no servidor.
 3. Envio do formulário de contato e da newsletter (procure por `TODO integração`).
 4. Dados editoriais reais: páginas, ISBN, classificação, preços e capas autorizadas.
-5. Revisão jurídica da política de privacidade e de trocas, e do uso de personagens de terceiros na logo.
+5. Revisão jurídica da política de privacidade e de trocas, e do uso de personagens da Marvel e da DC na logo, nos banners e nas capas (`src/components/arte/Herois.tsx` e `Motivo.tsx`).
 6. `NEXT_PUBLIC_SITE_URL` definido e `demo: false` em `src/lib/site.ts`, o que também libera os buscadores.

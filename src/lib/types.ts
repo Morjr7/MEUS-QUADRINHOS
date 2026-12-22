@@ -1,6 +1,8 @@
 export type Motivo =
   | "cidade" | "espiral" | "mascara" | "raio" | "espada" | "planeta" | "olho"
-  | "explosao" | "onda" | "montanha" | "chama" | "capa" | "teia" | "cristal" | "janela" | "caveira";
+  | "explosao" | "onda" | "montanha" | "chama" | "capa" | "teia" | "cristal" | "janela" | "caveira"
+  | "aranha" | "morcego" | "superman" | "escudo" | "martelo" | "ferro" | "garras" | "amazona"
+  | "demolidor" | "joias" | "rorschach" | "fawkes" | "coringa";
 
 export type Tinta = "vermelho" | "azul" | "preto" | "papel" | "duo" | "noite";
 

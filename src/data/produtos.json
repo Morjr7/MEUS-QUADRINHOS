@@ -30,7 +30,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "capa",
+      "motivo": "morcego",
       "tinta": "azul"
     }
   },
@@ -64,7 +64,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "mascara",
+      "motivo": "rorschach",
       "tinta": "preto"
     }
   },
@@ -98,8 +98,8 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "teia",
-      "tinta": "vermelho"
+      "motivo": "aranha",
+      "tinta": "papel"
     }
   },
   {
@@ -131,7 +131,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "cidade",
+      "motivo": "morcego",
       "tinta": "vermelho"
     }
   },
@@ -164,7 +164,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "chama",
+      "motivo": "fawkes",
       "tinta": "preto"
     }
   },
@@ -415,7 +415,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "olho",
+      "motivo": "coringa",
       "tinta": "vermelho"
     }
   },
@@ -448,8 +448,8 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "capa",
-      "tinta": "vermelho"
+      "motivo": "superman",
+      "tinta": "azul"
     }
   },
   {
@@ -483,7 +483,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "cristal",
+      "motivo": "superman",
       "tinta": "papel"
     }
   },
@@ -516,7 +516,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "raio",
+      "motivo": "superman",
       "tinta": "vermelho"
     }
   },
@@ -549,7 +549,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "cidade",
+      "motivo": "morcego",
       "tinta": "noite"
     }
   },
@@ -620,7 +620,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "cristal",
+      "motivo": "amazona",
       "tinta": "azul"
     }
   },
@@ -654,8 +654,8 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "raio",
-      "tinta": "azul"
+      "motivo": "morcego",
+      "tinta": "duo"
     }
   },
   {
@@ -722,7 +722,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "janela",
+      "motivo": "garras",
       "tinta": "noite"
     }
   },
@@ -754,8 +754,8 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "cidade",
-      "tinta": "vermelho"
+      "motivo": "demolidor",
+      "tinta": "preto"
     }
   },
   {
@@ -788,7 +788,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "mascara",
+      "motivo": "ferro",
       "tinta": "duo"
     }
   },
@@ -822,7 +822,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "planeta",
+      "motivo": "joias",
       "tinta": "azul"
     }
   },
@@ -858,8 +858,8 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "janela",
-      "tinta": "vermelho"
+      "motivo": "escudo",
+      "tinta": "papel"
     }
   },
   {
@@ -890,7 +890,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "explosao",
+      "motivo": "escudo",
       "tinta": "azul"
     }
   },
@@ -922,7 +922,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "teia",
+      "motivo": "aranha",
       "tinta": "azul"
     }
   },
@@ -956,7 +956,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "raio",
+      "motivo": "martelo",
       "tinta": "noite"
     }
   },

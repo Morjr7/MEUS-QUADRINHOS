@@ -14,17 +14,17 @@ export const editoras: (Opcao & { frase: string })[] = [
 ];
 
 export const categorias: (Opcao & { arte: { motivo: Motivo; tinta: Tinta } })[] = [
-  { ...op("super-herois", "Super-heróis"), arte: { motivo: "capa", tinta: "vermelho" } },
+  { ...op("super-herois", "Super-heróis"), arte: { motivo: "superman", tinta: "vermelho" } },
   { ...op("mangas", "Mangás"), arte: { motivo: "espada", tinta: "papel" } },
   { ...op("graphic-novels", "Graphic Novels"), arte: { motivo: "janela", tinta: "azul" } },
   { ...op("terror", "Terror"), arte: { motivo: "caveira", tinta: "preto" } },
   { ...op("ficcao-cientifica", "Ficção científica"), arte: { motivo: "planeta", tinta: "duo" } },
   { ...op("fantasia", "Fantasia"), arte: { motivo: "cristal", tinta: "noite" } },
   { ...op("aventura", "Aventura"), arte: { motivo: "montanha", tinta: "vermelho" } },
-  { ...op("suspense", "Suspense"), arte: { motivo: "olho", tinta: "azul" } },
+  { ...op("suspense", "Suspense"), arte: { motivo: "morcego", tinta: "azul" } },
   { ...op("independentes", "HQs independentes"), arte: { motivo: "raio", tinta: "papel" } },
-  { ...op("edicoes-especiais", "Edições especiais"), arte: { motivo: "explosao", tinta: "duo" } },
-  { ...op("colecionaveis", "Colecionáveis"), arte: { motivo: "mascara", tinta: "preto" } },
+  { ...op("edicoes-especiais", "Edições especiais"), arte: { motivo: "escudo", tinta: "duo" } },
+  { ...op("colecionaveis", "Colecionáveis"), arte: { motivo: "ferro", tinta: "azul" } },
 ];
 
 export const personagens: Opcao[] = [
