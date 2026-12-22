@@ -1,7 +1,7 @@
 import { FlaskConical, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { formasPagamento } from "@/lib/integracoes";
+import { formasPagamento } from "@/lib/comercial";
 import { site } from "@/lib/site";
 import { Newsletter } from "./Newsletter";
 

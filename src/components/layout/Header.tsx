@@ -5,13 +5,13 @@ import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { FaixaTopo } from "@/components/arte/Cenas";
 import { Gaveta } from "@/components/ui/Gaveta";
-import { useCarrinho, useConta, useFavoritos } from "@/lib/store";
+import { abrirSacola, useCarrinho, useConta, useFavoritos } from "@/lib/store";
 import { Navigation } from "./Navigation";
 import { SearchBar } from "./SearchBar";
 
-function Atalho({ href, nome, n, children, rotulo, className = "" }: { href: string; nome: string; n?: number; children: React.ReactNode; rotulo?: string; className?: string }) {
+function Atalho({ href, nome, n, children, rotulo, className = "", aoClicar }: { aoClicar?: (e: React.MouseEvent) => void; href: string; nome: string; n?: number; children: React.ReactNode; rotulo?: string; className?: string }) {
   return (
-    <Link href={href} aria-label={rotulo ?? nome} className={`flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 text-sm font-semibold transition-colors hover:bg-white/15 ${className}`}>
+    <Link href={href} onClick={aoClicar} aria-label={rotulo ?? nome} className={`flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 text-sm font-semibold transition-colors hover:bg-white/15 ${className}`}>
       <span className="relative">
         {children}
         {!!n && <span className="absolute -top-2.5 -right-2.5 grid h-5 min-w-5 place-items-center rounded-full bg-red px-1 text-[11px] font-bold tabular-nums">{n}</span>}
@@ -56,7 +56,7 @@ export function Header() {
             <button type="button" onClick={() => setBusca((b) => !b)} aria-expanded={busca} aria-label="Pesquisar" className="grid size-11 place-items-center rounded-lg hover:bg-white/15 lg:hidden"><Search aria-hidden size={23} /></button>
             <Atalho href="/conta" nome={conta ? conta.nome.split(" ")[0] : "Minha conta"} rotulo="Minha conta" className="max-sm:hidden"><CircleUserRound size={23} aria-hidden /></Atalho>
             <Atalho href="/favoritos" nome="Favoritos" n={favoritos.length} rotulo={`Favoritos, ${favoritos.length} itens`} className="max-xs:hidden"><Heart size={23} aria-hidden /></Atalho>
-            <Atalho href="/carrinho" nome="Carrinho" n={quantidade} rotulo={`Carrinho, ${quantidade} itens`}><ShoppingCart size={23} aria-hidden /></Atalho>
+            <Atalho href="/carrinho" nome="Carrinho" n={quantidade} rotulo={`Carrinho, ${quantidade} ${quantidade === 1 ? "item" : "itens"}`} aoClicar={(e) => { if (e.metaKey || e.ctrlKey || ["/carrinho", "/checkout"].includes(location.pathname)) return; e.preventDefault(); abrirSacola(true); }}><ShoppingCart size={23} aria-hidden /></Atalho>
           </div>
         </div>
         {busca && <div className="caixa relative pb-3 lg:hidden"><SearchBar autoFocus aoIr={() => setBusca(false)} /></div>}

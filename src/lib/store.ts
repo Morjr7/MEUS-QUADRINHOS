@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { buscarPorId, precoFinal } from "./catalogo";
+import type { Pagamento, Totais } from "./comercial";
 
 /** Estado persistido em localStorage e sincronizado entre abas. */
 function criarStore<T>(chave: string, inicial: T) {
@@ -148,6 +149,14 @@ export async function entrar(email: string, senha: string) {
   sessao.set(() => c.email);
   return null;
 }
+/** Retorna uma mensagem de erro, ou null se deu certo. */
+export async function trocarSenha(atual: string, nova: string) {
+  const c = contas.get().find((x) => x.email === sessao.get());
+  if (!c || (await derivar(atual, c.sal)) !== c.hash) return "A senha atual não confere.";
+  const hash = await derivar(nova, c.sal);
+  contas.set((l) => l.map((x) => (x.email === c.email ? { ...x, hash } : x)));
+  return null;
+}
 export const sair = () => sessao.set(() => null);
 export const atualizarConta = (muda: Partial<Pick<Conta, "nome" | "telefone" | "enderecos">>) =>
   contas.set((l) => l.map((c) => (c.email === sessao.get() ? { ...c, ...muda } : c)));
@@ -159,20 +168,48 @@ export function excluirConta() {
 }
 
 /* ---------- pedidos ---------- */
+export type StatusPedido = "aguardando" | "pago" | "separacao" | "enviado" | "entregue" | "cancelado";
 export interface Pedido {
-  numero: string; data: string; conta: string | null; email: string;
+  numero: string; data: string; conta: string | null; nome: string; email: string;
   itens: { id: number; nome: string; qtd: number; preco: number }[];
-  subtotal: number; descontos: number; frete: number; total: number;
-  envio: string; pagamento: string; endereco: Endereco; status: "andamento" | "cancelado";
+  totais: Totais; cupom: string | null; envio: string; pagamento: Pagamento; parcelas: number; endereco: Endereco; status: StatusPedido;
 }
-export const pedidos = criarStore<Pedido[]>("mq:pedidos", []);
-export function registrarPedido(p: Omit<Pedido, "numero" | "data" | "conta" | "status">) {
-  const numero = `DEMO-${Date.now().toString(36).toUpperCase()}`;
-  pedidos.set((l) => [{ ...p, numero, data: new Date().toISOString(), conta: sessao.get(), status: "andamento" }, ...l]);
-  return numero;
+export const pedidos = criarStore<Pedido[]>("mq:pedidos:2", []);
+export const registrarPedido = (p: Omit<Pedido, "data" | "conta" | "status">) =>
+  pedidos.set((l) => [{ ...p, data: new Date().toISOString(), conta: sessao.get(), status: "aguardando" }, ...l]);
+export const mudarStatus = (numero: string, status: StatusPedido) =>
+  pedidos.set((l) => l.map((p) => (p.numero === numero ? { ...p, status } : p)));
+/** Coloca de volta no carrinho o que ainda tem estoque. */
+export function comprarDeNovo(p: Pedido) {
+  let n = 0;
+  for (const i of p.itens) {
+    const max = maximo(i.id);
+    if (!max) continue;
+    n++;
+    carrinho.set((c) => (c.some((x) => x.id === i.id) ? c : [...c, { id: i.id, qtd: Math.min(i.qtd, max) }]));
+  }
+  avisar({ texto: n ? "Itens de volta no carrinho" : "Itens esgotados", detalhe: n < p.itens.length ? "Alguns títulos não têm mais estoque." : undefined, link: n ? { href: "/carrinho", nome: "Ver carrinho" } : undefined });
 }
-export const cancelarPedido = (numero: string) =>
-  pedidos.set((l) => l.map((p) => (p.numero === numero ? { ...p, status: "cancelado" } : p)));
+
+/* ---------- cupom, vistos, comparação, sacola ---------- */
+export const cupomAtivo = criarStore<string | null>("mq:cupom", null);
+const vistos = criarStore<number[]>("mq:vistos", []);
+export const useVistos = vistos.use;
+export const marcarVisto = (id: number) => vistos.set((v) => [id, ...v.filter((x) => x !== id)].slice(0, 12));
+const comparar = criarStore<number[]>("mq:comparar", []);
+export const useComparar = comparar.use;
+export const MAX_COMPARAR = 4;
+export const limparComparar = () => comparar.set(() => []);
+export function alternarComparar(id: number) {
+  const l = comparar.get();
+  if (l.includes(id)) return comparar.set((c) => c.filter((x) => x !== id));
+  if (l.length >= MAX_COMPARAR) return avisar({ texto: "Comparação cheia", detalhe: `Compare até ${MAX_COMPARAR} HQs por vez.`, link: { href: "/comparar", nome: "Ver comparação" } });
+  comparar.set((c) => [...c, id]);
+}
+let sacola = false;
+const ouvintesSacola = new Set<() => void>();
+export const abrirSacola = (v: boolean) => { sacola = v; ouvintesSacola.forEach((f) => f()); };
+export const useSacola = () => useSyncExternalStore((f) => { ouvintesSacola.add(f); return () => void ouvintesSacola.delete(f); }, () => sacola, () => false);
 
 /* ---------- avaliações do visitante ---------- */
 export interface Avaliacao { produto: number; email: string; autor: string; nota: number; texto: string; data: string }

@@ -5,6 +5,7 @@ import { nomeDe } from "@/data/taxonomia";
 import { desconto, disponibilidade, moeda, precoFinal } from "@/lib/catalogo";
 import type { Produto } from "@/lib/types";
 import { BotaoCarrinho, FavoriteButton } from "./Acoes";
+import { BotaoComparar } from "./Comparador";
 
 export function Etiqueta({ produto: p }: { produto: Produto }) {
   const off = desconto(p);
@@ -58,6 +59,7 @@ export function ProductCard({ produto: p, lista, nivel: H = "h3" }: { produto: P
             <BotaoCarrinho produto={p} className="flex-1" />
             {lista && <FavoriteButton produto={p} className="shrink-0" />}
           </div>
+          <BotaoComparar produto={p} className="-mb-2 w-full justify-center" />
         </div>
       </div>
     </article>

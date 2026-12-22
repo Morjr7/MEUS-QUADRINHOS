@@ -6,7 +6,8 @@ import { ListaFavoritos } from "@/components/produto/ListaFavoritos";
 import { CamposEndereco, enderecoVazio, validarEndereco } from "@/components/ui/CamposEndereco";
 import { Campo } from "@/components/ui/basicos";
 import { moeda } from "@/lib/catalogo";
-import { atualizarConta, avisar, cadastrar, cancelarPedido, entrar, excluirConta, pedidos, sair, useConta, usePronto, type Conta as TConta, type Pedido } from "@/lib/store";
+import { atualizarConta, avisar, cadastrar, comprarDeNovo, entrar, excluirConta, pedidos, sair, trocarSenha, useConta, usePronto, type Conta as TConta, type Pedido } from "@/lib/store";
+import { nomesStatus } from "@/components/pedido/PaginaPedido";
 import { emailValido, focarErro } from "@/lib/validar";
 
 export function Conta() {
@@ -58,9 +59,9 @@ function Acesso() {
 
 function CartaoPedido({ p }: { p: Pedido }) {
   return (
-    <li className="painel p-5"><div className="flex flex-wrap justify-between gap-3"><div><h3 className="font-semibold">{p.numero}</h3><p className="text-sm text-mute">{new Date(p.data).toLocaleDateString("pt-BR")} · {p.pagamento} · Envio {p.envio.toLowerCase()}</p></div><p className={`text-sm font-semibold ${p.status === "andamento" ? "text-blue-soft" : "text-mute"}`}>{p.status === "andamento" ? "Em andamento (teste)" : "Cancelado"}</p></div>
+    <li className="painel p-5"><div className="flex flex-wrap justify-between gap-3"><div><h3 className="font-semibold">{p.numero}</h3><p className="text-sm text-mute">{new Date(p.data).toLocaleDateString("pt-BR")}</p></div><p className={`text-sm font-semibold ${p.status === "cancelado" ? "text-mute" : "text-blue-soft"}`}>{nomesStatus[p.status]}</p></div>
       <ul className="my-4 space-y-1 text-sm text-[#d0d0d0]">{p.itens.map((i) => <li key={i.id}>{i.qtd}x {i.nome}</li>)}</ul>
-      <div className="flex items-center justify-between"><strong>{moeda(p.total)}</strong>{p.status === "andamento" && <button type="button" onClick={() => cancelarPedido(p.numero)} className="link min-h-11 text-sm">Cancelar pedido</button>}</div></li>
+      <div className="flex flex-wrap items-center justify-between gap-3"><strong>{moeda(p.totais.total)}</strong><div className="flex gap-2"><button type="button" onClick={() => comprarDeNovo(p)} className="btn-linha">Comprar de novo</button><Link href={`/pedido?n=${p.numero}`} className="btn">{p.status === "aguardando" ? "Pagar" : "Acompanhar"}</Link></div></div></li>
   );
 }
 
@@ -72,7 +73,7 @@ function Painel({ conta }: { conta: TConta }) {
   const [end, setEnd] = useState<typeof enderecoVazio | null>(null);
   const [excluir, setExcluir] = useState(false);
   const meus = pedidos.use().filter((p) => p.conta === conta.email);
-  const lista = aba === "Pedidos em andamento" ? meus.filter((p) => p.status === "andamento") : meus;
+  const lista = aba === "Pedidos em andamento" ? meus.filter((p) => !["entregue", "cancelado"].includes(p.status)) : meus;
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
       <nav aria-label="Área do cliente" className="painel p-2"><ul className="flex gap-1 overflow-x-auto lg:block">{abas.map((a) => <li key={a} className="shrink-0"><button type="button" aria-current={a === aba ? "true" : undefined} onClick={() => setAba(a)} className={`min-h-11 w-full rounded-lg px-4 text-left text-sm font-semibold whitespace-nowrap ${a === aba ? "bg-red" : "hover:bg-n4"}`}>{a}</button></li>)}</ul></nav>
@@ -91,8 +92,23 @@ function Painel({ conta }: { conta: TConta }) {
             : <button type="button" onClick={() => setEnd(enderecoVazio)} className="btn">Adicionar endereço</button>}</div>}
         {aba === "Favoritos" && <ListaFavoritos />}
         {aba === "Configurações" && <div className="painel max-w-xl space-y-6 p-5 sm:p-6"><div><h3 className="font-semibold">Sair deste navegador</h3><p className="mt-1 mb-3 text-sm text-[#c4c4c4]">Seus dados continuam guardados para a próxima vez.</p><button type="button" onClick={sair} className="btn-linha">Sair da conta</button></div>
+          <TrocaSenha />
           <div className="border-t border-line pt-5"><h3 className="font-semibold">Excluir conta</h3><p className="mt-1 mb-3 text-sm text-[#c4c4c4]">Apaga seus dados, endereços e pedidos deste navegador. Não dá para desfazer.</p>{excluir ? <div className="flex flex-wrap gap-3"><button type="button" onClick={excluirConta} className="btn">Excluir definitivamente</button><button type="button" onClick={() => setExcluir(false)} className="btn-linha">Manter conta</button></div> : <button type="button" onClick={() => setExcluir(true)} className="btn-linha">Excluir conta</button>}</div></div>}
       </section>
     </div>
+  );
+}
+
+function TrocaSenha() {
+  const [erros, setErros] = useState<Record<string, string>>({});
+  return (
+    <form noValidate className="space-y-4 border-t border-line pt-5" onSubmit={async (e) => {
+      e.preventDefault();
+      const f = e.currentTarget, d = new FormData(f), nova = String(d.get("nova"));
+      if (nova.length < 8) return setErros({ nova: "Use pelo menos 8 caracteres." });
+      const erro = await trocarSenha(String(d.get("atual")), nova).catch(() => "Não foi possível trocar a senha neste navegador.");
+      setErros(erro ? { atual: erro } : {});
+      if (!erro) { f.reset(); avisar({ texto: "Senha alterada" }); }
+    }}><h3 className="font-semibold">Trocar senha</h3><Campo rotulo="Senha atual" name="atual" type="password" autoComplete="current-password" erro={erros.atual} /><Campo rotulo="Nova senha" name="nova" type="password" autoComplete="new-password" erro={erros.nova} /><button className="btn-linha">Alterar senha</button></form>
   );
 }

@@ -1,26 +1,25 @@
-/**
- * Pontos de integração. Hoje tudo é demonstração: nenhuma cobrança é feita e nada é enviado.
- * Substitua cada função por uma chamada ao seu backend (rota em src/app/api) quando contratar os serviços.
- */
-import { registrarPedido, type Pedido } from "./store";
+import type { Totais } from "./comercial";
+import { registrarPedido, type Endereco, type Pedido } from "./store";
 
-export interface Frete { id: string; nome: string; prazo: string; valor: number }
-
-/** TODO integração: cotação real (Correios, Melhor Envio etc.) a partir do CEP e do peso. */
-export async function cotarFrete(_cep: string): Promise<Frete[]> {
-  return [
-    { id: "economico", nome: "Econômico", prazo: "6 a 10 dias úteis", valor: 14.9 },
-    { id: "expresso", nome: "Expresso", prazo: "2 a 4 dias úteis", valor: 27.9 },
-  ];
+async function postar<T>(url: string, corpo: unknown): Promise<T & { erro?: string }> {
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+    return await r.json();
+  } catch {
+    return { erro: "Sem conexão com a loja. Confira a internet e tente de novo." } as T & { erro?: string };
+  }
 }
 
-export const formasPagamento = [
-  { id: "pix", nome: "Pix", detalhe: "O QR Code virá do gateway de pagamento." },
-  { id: "cartao", nome: "Cartão de crédito", detalhe: "Os dados do cartão serão digitados no ambiente seguro do gateway, nunca nesta página." },
-  { id: "boleto", nome: "Boleto", detalhe: "O boleto será emitido pelo gateway." },
-];
-
-/** TODO integração: criar a cobrança no gateway (servidor) antes de registrar o pedido. */
-export async function finalizarPedido(p: Omit<Pedido, "numero" | "data" | "conta" | "status">) {
-  return registrarPedido(p);
+export interface NovoPedido {
+  itens: { id: number; qtd: number }[]; cupom: string | null; envio: string; pagamento: Pedido["pagamento"];
+  nome: string; email: string; telefone: string; endereco: Endereco; parcelas: number;
 }
+/** O servidor confere tudo e devolve os valores oficiais; o navegador guarda uma cópia para consulta. */
+export async function finalizarPedido(p: NovoPedido) {
+  const r = await postar<{ numero: string; totais: Totais; cupom: string | null; itens: Pedido["itens"]; link: string | null }>("/api/pedidos", p);
+  if (r.erro) return { erro: r.erro };
+  registrarPedido({ numero: r.numero, email: p.email, nome: p.nome, itens: r.itens, totais: r.totais, cupom: r.cupom, envio: p.envio, pagamento: p.pagamento, parcelas: p.parcelas, endereco: p.endereco });
+  return { numero: r.numero, link: r.link };
+}
+
+export const enviarMensagem = (corpo: Record<string, string>) => postar<{ enviado?: boolean }>("/api/contato", corpo);

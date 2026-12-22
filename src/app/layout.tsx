@@ -2,9 +2,11 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource/barlow-condensed/latin-800-italic.css";
 import type { Metadata, Viewport } from "next";
 import { Definicoes } from "@/components/arte/Definicoes";
+import { Sacola } from "@/components/carrinho/Sacola";
 import { Avisos } from "@/components/layout/Avisos";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { BarraComparar } from "@/components/produto/Comparador";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -26,6 +28,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header />
         <main id="conteudo" className="flex-1">{children}</main>
         <Footer />
+        <BarraComparar />
+        <Sacola />
         <Avisos />
       </body>
     </html>
