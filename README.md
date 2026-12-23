@@ -49,9 +49,9 @@ A lista está em `.env.example`. No computador, copie para `.env.local`. Nunca e
 | Variável | Para quê |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Endereço público, usado em links, sitemap e retorno do pagamento |
-| `MERCADOPAGO_ACCESS_TOKEN` | Criar a cobrança no Mercado Pago |
-| `RESEND_API_KEY` | Enviar os e-mails de contato e newsletter |
-| `CONTATO_PARA` | E-mail que recebe as mensagens |
+| `MERCADOPAGO_ACCESS_TOKEN` | Criar a cobrança no Mercado Pago e confirmar o pagamento na página do pedido |
+| `RESEND_API_KEY` | Enviar os e-mails de contato, newsletter e aviso de novo pedido |
+| `CONTATO_PARA` | E-mail que recebe as mensagens e os pedidos |
 | `CONTATO_DE` | Remetente, em domínio verificado no Resend |
 
 Sem as variáveis de e-mail, os formulários avisam que a mensagem ainda não foi enviada.
@@ -67,7 +67,7 @@ Sem as variáveis de e-mail, os formulários avisam que a mensagem ainda não fo
 1. Dados reais em `produtos.json`: preço, estoque, formato, páginas, ISBN e classificação.
 2. Banco de dados e login no servidor, no lugar de `store.ts`, com baixa de estoque.
 3. Conta no Mercado Pago, `MERCADOPAGO_ACCESS_TOKEN` cadastrado e uma compra de teste completa. A integração ainda não foi testada com uma conta real.
-4. Aviso automático de pagamento (webhook) para atualizar o pedido. Até lá, confira os pagamentos no painel do Mercado Pago.
+4. Aviso automático de pagamento (webhook), junto com o banco de dados. Hoje a página do pedido consulta o Mercado Pago enquanto está aberta; a loja deve conferir o pagamento no painel antes de enviar.
 5. Cotação de frete real no lugar da tabela de `comercial.ts`.
 6. Dados da empresa, termos, privacidade e trocas revisados por um profissional.
 7. Licença para usar personagens da Marvel e da DC na logo, nos banners e nas capas (`src/components/arte/Herois.tsx` e `Motivo.tsx`).

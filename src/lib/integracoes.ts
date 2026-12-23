@@ -23,10 +23,22 @@ export async function finalizarPedido(p: NovoPedido) {
   return { numero: r.numero, link: r.link };
 }
 
-/** Hoje preenche só o estado. TODO integração: buscar rua, bairro e cidade em um serviço de CEP. */
+/** Rua, bairro, cidade e estado pelo CEP. Sem resposta do serviço, preenche ao menos o estado. */
 export async function enderecoPorCep(cep: string): Promise<Partial<Endereco> | null> {
   const uf = ufDoCep(cep);
+  try {
+    const r = await fetch(`/api/cep/${cep.replace(/\D/g, "")}`);
+    if (r.ok) return Object.fromEntries(Object.entries(await r.json()).filter(([, v]) => v));
+  } catch {}
   return uf ? { uf } : null;
+}
+
+/** Situação do pagamento no provedor; null quando não há o que consultar. */
+export async function consultarPagamento(numero: string): Promise<{ status?: "aguardando" | "pago" | "cancelado" | null; recusado?: boolean } | null> {
+  try {
+    const r = await fetch(`/api/pedidos/status?n=${encodeURIComponent(numero)}`);
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
 }
 
 export const enviarMensagem = (corpo: Record<string, string>) => postar<{ enviado?: boolean }>("/api/contato", corpo);

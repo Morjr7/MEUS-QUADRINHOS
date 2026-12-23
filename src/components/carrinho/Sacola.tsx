@@ -16,7 +16,7 @@ export function Sacola() {
   const t = useTotais();
   const fechar = () => abrirSacola(false);
   return (
-    <Gaveta lado="dir" aberta={aberta} fechar={fechar} titulo={`Sacola${quantidade ? ` (${quantidade})` : ""}`} rodape={itens.length > 0 && (
+    <Gaveta lado="dir" aberta={aberta} fechar={fechar} titulo={`Carrinho${quantidade ? ` (${quantidade})` : ""}`} rodape={itens.length > 0 && (
       <><div className="mb-3 flex items-baseline justify-between"><span>Total</span><strong className="text-2xl tabular-nums">{moeda(t.total)}</strong></div>
         <Link href="/checkout" onClick={fechar} className="btn min-h-13 w-full text-base">Finalizar compra</Link>
         <Link href="/carrinho" onClick={fechar} className="btn-linha mt-2 w-full">Ver carrinho completo</Link></>)}>
@@ -28,7 +28,7 @@ export function Sacola() {
               <p className="mt-0.5 text-sm font-bold tabular-nums">{moeda(precoFinal(p) * qtd)}</p>
               <div className="mt-2 flex items-center justify-between"><Quantidade valor={qtd} max={maximo(id)} mudar={(n) => mudarQtd(id, n)} nome={p.nome} /><button type="button" onClick={() => remover(id)} aria-label={`Remover ${p.nome}`} className="grid size-11 place-items-center text-mute hover:text-red-soft"><Trash2 size={18} aria-hidden /></button></div></div>
           </li>))}</ul></>
-        : <div className="py-14 text-center"><SeloMQ className="mx-auto w-40 text-n6" /><p className="titulo mt-5 text-3xl">Sacola vazia</p><p className="mt-2 text-sm text-[#c4c4c4]">Seu próximo universo está no catálogo.</p><Link href="/catalogo" onClick={fechar} className="btn mt-6">Explorar catálogo</Link></div>}
+        : <div className="py-14 text-center"><SeloMQ className="mx-auto w-40 text-n6" /><p className="titulo mt-5 text-3xl">Carrinho vazio</p><p className="mt-2 text-sm text-[#c4c4c4]">Seu próximo universo está no catálogo.</p><Link href="/catalogo" onClick={fechar} className="btn mt-6">Explorar catálogo</Link></div>}
     </Gaveta>
   );
 }

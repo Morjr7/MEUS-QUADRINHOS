@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useRef } from "react";
 import type { Endereco } from "@/lib/store";
 import { enderecoPorCep } from "@/lib/integracoes";
 import { cepValido, mascaraCep, ufs } from "@/lib/validar";
@@ -15,11 +17,14 @@ export function validarEndereco(e: Endereco) {
   return x;
 }
 export function CamposEndereco({ e, set, erros }: { e: Endereco; set: (e: Endereco) => void; erros: Record<string, string> }) {
+  // A consulta demora um pouco: ao chegar, parte do que está na tela agora e ignora respostas de um CEP antigo.
+  const agora = useRef(e);
+  useEffect(() => { agora.current = e; });
   const c = (k: keyof Endereco, rotulo: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <Campo rotulo={rotulo} name={k} value={e[k]} erro={erros[k]} onChange={(ev) => {
       const novo = { ...e, [k]: k === "cep" ? mascaraCep(ev.target.value) : ev.target.value };
       set(novo);
-      if (k === "cep" && cepValido(novo.cep)) void enderecoPorCep(novo.cep).then((x) => x && set({ ...novo, ...x }));
+      if (k === "cep" && cepValido(novo.cep)) void enderecoPorCep(novo.cep).then((x) => x && agora.current.cep === novo.cep && set({ ...agora.current, ...x }));
     }} {...extra} />
   );
   return (

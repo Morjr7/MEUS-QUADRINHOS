@@ -43,7 +43,7 @@ const sinonimos: [RegExp, string][] = [
   [/\bspider ?man\b|\bspider\b|\bpeter parker\b/g, "homem aranha"], [/\bhomem morcego\b|\bbruce wayne\b/g, "batman"],
   [/\bhomem de aco\b|\bclark kent\b|\bsuper homem\b/g, "superman"], [/\bwonder woman\b/g, "mulher maravilha"], [/\bdaredevil\b/g, "demolidor"],
   [/\biron man\b/g, "homem de ferro"], [/\bcaptain america\b/g, "capitao america"], [/\bavengers\b/g, "vingadores"], [/\bjustice league\b/g, "liga da justica"],
-  [/\bjoker\b/g, "coringa"], [/\bxmen\b|\bwolverine\b/g, "x men"], [/\bvision\b/g, "visao"], [/\binvincible\b/g, "invencivel"], [/\bthe\b/g, ""],
+  [/\bjoker\b/g, "coringa"], [/\bxmen\b/g, "x men"], [/\bvision\b/g, "visao"], [/\binvincible\b/g, "invencivel"], [/\bthe\b/g, ""],
 ];
 
 /** Até uma letra trocada, faltando, sobrando ou invertida. */

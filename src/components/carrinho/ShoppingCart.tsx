@@ -24,15 +24,15 @@ export function ShoppingCart() {
         {itens.map(({ id, qtd, produto: p }) => (
           <li key={id} className="flex gap-4 py-5 sm:gap-6">
             <Link href={`/produto/${p.slug}`} tabIndex={-1} aria-hidden="true" className="w-20 shrink-0 sm:w-28"><Capa produto={p} className="w-full rounded-md" /></Link>
-            <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-8 gap-y-3">
-              <div className="min-w-0 basis-full sm:flex-1 sm:basis-52">
+            <div className="relative flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-3 sm:gap-x-8">
+              <div className="min-w-0 basis-full pr-10 sm:flex-1 sm:basis-52 sm:pr-0">
                 <h2 className="font-semibold sm:text-lg"><Link href={`/produto/${p.slug}`} className="hover:underline">{p.nome}</Link></h2>
                 <p className="mt-0.5 text-sm text-mute">{nomeDe(p.editora)}</p>
                 <p className="mt-1 text-sm tabular-nums">{p.precoPromocional && <s className="mr-2 text-mute">{moeda(p.preco)}</s>}{moeda(precoFinal(p))} cada</p>
               </div>
               <Quantidade valor={qtd} max={maximo(id)} mudar={(n) => mudarQtd(id, n)} nome={p.nome} />
-              <p className="text-lg font-bold tabular-nums sm:w-28 sm:text-right">{moeda(precoFinal(p) * qtd)}</p>
-              <button type="button" onClick={() => remover(id)} aria-label={`Remover ${p.nome}`} className="grid size-11 place-items-center rounded-lg text-mute hover:bg-n4 hover:text-red-soft"><Trash2 size={20} aria-hidden /></button>
+              <p className="ml-auto text-base font-bold tabular-nums sm:text-lg sm:w-28 sm:text-right">{moeda(precoFinal(p) * qtd)}</p>
+              <button type="button" onClick={() => remover(id)} aria-label={`Remover ${p.nome}`} className="absolute -top-2 -right-2 grid size-11 sm:static sm:mr-0 shrink-0 place-items-center rounded-lg text-mute hover:bg-n4 hover:text-red-soft"><Trash2 size={20} aria-hidden /></button>
             </div>
           </li>
         ))}

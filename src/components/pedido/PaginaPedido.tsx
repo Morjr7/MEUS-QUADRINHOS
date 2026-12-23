@@ -2,12 +2,13 @@
 import { Barcode, Check, Copy, CreditCard, MapPin, PackageCheck, QrCode, RotateCcw, Truck, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Capa } from "@/components/arte/Capa";
 import { Linhas } from "@/components/carrinho/Resumo";
 import { Vazio } from "@/components/ui/basicos";
 import { buscarPorId, moeda } from "@/lib/catalogo";
 import { formasPagamento, fretes } from "@/lib/comercial";
+import { consultarPagamento } from "@/lib/integracoes";
 import { site } from "@/lib/site";
 import { avisar, comprarDeNovo, mudarStatus, pedidos, usePronto, type Pedido, type StatusPedido } from "@/lib/store";
 
@@ -43,19 +44,42 @@ export function PaginaPedido() {
         <aside className="painel space-y-6 p-6"><h3 className="titulo text-3xl">Resumo</h3><Linhas t={p.totais} cupom={p.cupom} />
           <div className="border-t border-line pt-5 text-sm"><p className="font-semibold">Pagamento</p><p className="mt-1 text-[#c4c4c4]">{formasPagamento.find((f) => f.id === p.pagamento)?.nome}{p.parcelas > 1 && `, ${p.parcelas}x de ${moeda(p.totais.total / p.parcelas)}`}</p></div>
           <div className="text-sm"><p className="font-semibold">Entrega {fretes.find((f) => f.id === p.envio)?.nome.toLowerCase()}</p><p className="mt-1 break-words text-[#c4c4c4]">{p.nome}<br />{p.endereco.rua}, {p.endereco.numero}{p.endereco.complemento && `, ${p.endereco.complemento}`}<br />{p.endereco.bairro}, {p.endereco.cidade}/{p.endereco.uf}<br />CEP {p.endereco.cep}</p></div>
-          {p.status === "aguardando" && <button type="button" onClick={() => mudarStatus(p.numero, "cancelado")} className="link min-h-11 text-sm">Cancelar pedido</button>}
+          {site.demo && p.status === "aguardando" && <button type="button" onClick={() => mudarStatus(p.numero, "cancelado")} className="link min-h-11 text-sm">Cancelar pedido</button>}
           <Link href="/contato" className="btn-linha w-full">Preciso de ajuda</Link></aside>
       </div>
     </div>
   );
 }
 
-function Pagar({ p }: { p: Pedido }) {
-  const [indo, setIndo] = useState(false);
-  if (!site.demo) return (
-    <section className="painel p-5"><h3 className="titulo text-3xl">Pagamento</h3><p className="mt-3">Assim que o provedor confirmar o pagamento, você recebe um e-mail dele com o comprovante.</p>
+/** Loja de verdade: consulta o provedor ao abrir, a cada 10 segundos e quando a pessoa volta para a aba. */
+function PagarDeVerdade({ p }: { p: Pedido }) {
+  const [recusado, setRecusado] = useState(false);
+  const { numero } = p;
+  useEffect(() => {
+    let vivo = true, vezes = 0;
+    const ver = async () => {
+      if (document.hidden) return;
+      const r = await consultarPagamento(numero);
+      if (!vivo || !r?.status) return;
+      setRecusado(!!r.recusado);
+      if (r.status !== "aguardando") mudarStatus(numero, r.status);
+    };
+    void ver();
+    const t = setInterval(() => { if (++vezes > 60) clearInterval(t); else void ver(); }, 10_000);
+    document.addEventListener("visibilitychange", ver);
+    return () => { vivo = false; clearInterval(t); document.removeEventListener("visibilitychange", ver); };
+  }, [numero]);
+  return (
+    <section className="painel p-5"><h3 className="titulo text-3xl">Pagamento</h3>
+      <p role="status" className="mt-3">{recusado ? "O pagamento foi recusado. Você pode tentar de novo ou usar outra forma." : "Aguardando a confirmação do pagamento. Esta página se atualiza sozinha."}</p>
+      <p className="mt-2 text-sm text-[#c4c4c4]">O Pix costuma ser confirmado em instantes. O boleto pode levar até 3 dias úteis.</p>
       {p.link && <a href={p.link} className="btn mt-4">Ir para o pagamento</a>}</section>
   );
+}
+
+function Pagar({ p }: { p: Pedido }) {
+  const [indo, setIndo] = useState(false);
+  if (!site.demo) return <PagarDeVerdade p={p} />;
   const codigo = `DEMONSTRACAO-SEM-VALOR-${p.numero}`;
   const copiar = () => navigator.clipboard?.writeText(codigo).then(() => avisar({ texto: "Código copiado", detalhe: "É só um exemplo: não serve para pagar." }), () => avisar({ texto: "Não deu para copiar", detalhe: "Selecione o código e copie manualmente." }));
   const Icone = { pix: QrCode, cartao: CreditCard, boleto: Barcode }[p.pagamento];

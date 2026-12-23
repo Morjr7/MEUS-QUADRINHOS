@@ -1,6 +1,8 @@
 import { randomBytes } from "node:crypto";
-import { buscarPorId, precoFinal } from "@/lib/catalogo";
+import { after } from "next/server";
+import { buscarPorId, moeda, precoFinal } from "@/lib/catalogo";
 import { acharCupom, calcular, formasPagamento, fretes, validarItens } from "@/lib/comercial";
+import { enviarEmail } from "@/lib/email";
 import { site } from "@/lib/site";
 import { cepValido, emailValido, telefoneValido, ufs } from "@/lib/validar";
 
@@ -73,6 +75,15 @@ export async function POST(req: Request) {
     });
     const d = (await r.json()) as { init_point?: string };
     if (!r.ok || !d.init_point) throw new Error(`Mercado Pago respondeu ${r.status}`);
+    // A loja recebe os dados para separar e enviar. O pagamento precisa ser conferido no Mercado Pago antes do envio.
+    after(() => enviarEmail({
+      assunto: `Novo pedido ${numero}: ${moeda(totais.total)}`, responderPara: email,
+      texto: [`Pedido ${numero}`, "Situação: aguardando pagamento. Confira no Mercado Pago antes de enviar.", "",
+        ...resposta.itens.map((i) => `${i.qtd}x ${i.nome} (${moeda(i.preco)} cada)`), "",
+        `Total: ${moeda(totais.total)}`, `Pagamento: ${pagamento.nome}`, `Envio: ${envio.nome}`, `Cupom: ${cupom ?? "nenhum"}`, "",
+        nome, email, telefone, `${endereco.rua}, ${endereco.numero}${endereco.complemento && `, ${endereco.complemento}`}`,
+        `${endereco.bairro}, ${endereco.cidade}/${endereco.uf}`, `CEP ${endereco.cep}`].join("\n"),
+    }));
     return Response.json({ ...resposta, link: d.init_point });
   } catch (x) {
     console.error("Falha ao criar cobrança", numero, x instanceof Error ? x.message : x);

@@ -47,7 +47,7 @@ export const ajuda: Record<string, Ajuda> = {
     { q: "7. Seus direitos", r: ["Nada nestes termos reduz os direitos garantidos pelo Código de Defesa do Consumidor."] }] },
   privacidade: { titulo: "Política de privacidade", sub: "O que o site guarda e como apagar.", icone: "privacidade", provisorio: true, itens: [
     { q: "O que fica no seu navegador", r: ["Carrinho, favoritos, comparação, títulos vistos, cupom, conta, endereços, avaliações e pedidos ficam no armazenamento local do navegador."] },
-    { q: "O que é enviado ao servidor", r: ["Ao confirmar um pedido, os itens, seus dados de contato e o endereço são enviados para conferência. Nesta versão, o servidor não guarda essas informações.", "Quando o pagamento estiver ligado, os dados do pedido também irão para o provedor de pagamento."] },
+    { q: "O que é enviado ao servidor", r: ["Ao confirmar um pedido, os itens, seus dados de contato e o endereço são enviados para conferência. Nesta versão, o servidor não guarda essas informações.", "Quando o pagamento estiver ligado, os dados do pedido também irão para o provedor de pagamento e, por e-mail, para a loja.", "O CEP digitado no endereço é consultado no serviço ViaCEP para preencher rua, bairro e cidade. Só o número do CEP é enviado."] },
     { q: "Contato e newsletter", r: ["Nome, e-mail e mensagem são usados só para responder a você ou enviar as novidades que pediu."] },
     { q: "Dados de cartão", r: ["Nenhuma página pede número de cartão. Isso acontecerá no ambiente do provedor de pagamento."] },
     { q: "Como apagar seus dados", r: ["Em Minha conta, abra Configurações e escolha Excluir conta. Limpar os dados do site no navegador apaga todo o resto."], link: { href: "/conta", nome: "Abrir minha conta" } },

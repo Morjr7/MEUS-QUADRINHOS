@@ -22,7 +22,7 @@ export function BarraInferior() {
         {item("/", "Início", House, path === "/")}
         {item("/catalogo", "Catálogo", LayoutGrid, path === "/catalogo" || path.startsWith("/produto"))}
         {item("/favoritos", "Favoritos", Heart, path === "/favoritos", favoritos)}
-        <li><button type="button" onClick={() => abrirSacola(true)} aria-expanded={sacola} aria-label={quantidade ? `Abrir sacola, ${quantidade} ${quantidade > 1 ? "itens" : "item"}` : "Abrir sacola"} className={`${base} ${path === "/carrinho" ? "text-red-soft" : "text-[#d0d0d0]"}`}><span className="relative"><ShoppingCart size={22} aria-hidden />{selo(quantidade)}</span>Sacola</button></li>
+        <li><button type="button" onClick={() => abrirSacola(true)} aria-expanded={sacola} aria-label={quantidade ? `Abrir carrinho, ${quantidade} ${quantidade > 1 ? "itens" : "item"}` : "Abrir carrinho"} className={`${base} ${path === "/carrinho" ? "text-red-soft" : "text-[#d0d0d0]"}`}><span className="relative"><ShoppingCart size={22} aria-hidden />{selo(quantidade)}</span>Carrinho</button></li>
         {item("/conta", "Conta", CircleUserRound, path === "/conta")}
       </ul>
     </nav>
