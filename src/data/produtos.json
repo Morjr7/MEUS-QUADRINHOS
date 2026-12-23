@@ -1730,5 +1730,635 @@
       "motivo": "explosao",
       "tinta": "papel"
     }
+  },
+  {
+    "id": 55,
+    "slug": "quarteto-fantastico-a-vinda-de-galactus",
+    "nome": "Quarteto Fantástico: A Vinda de Galactus",
+    "editora": "marvel",
+    "roteirista": "Stan Lee",
+    "ilustrador": "Jack Kirby",
+    "ano": 1966,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "O Surfista Prateado encontra a Terra, e seu mestre chega para devorá-la. O Quarteto Fantástico precisa deter uma força da natureza que mal nota a existência humana.",
+    "formato": "capa-dura",
+    "preco": 89.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 55,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "planeta",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 56,
+    "slug": "vingadores-a-guerra-kree-skrull",
+    "nome": "Vingadores: A Guerra Kree-Skrull",
+    "editora": "marvel",
+    "roteirista": "Roy Thomas",
+    "ilustrador": "Sal Buscema, Neal Adams e John Buscema",
+    "ano": 1971,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "A Terra vira campo de batalha entre dois impérios alienígenas, e os Vingadores tentam impedir a guerra enquanto o medo cresce entre os humanos.",
+    "formato": "encadernado",
+    "preco": 99.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 56,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "escudo",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 57,
+    "slug": "homem-aranha-a-morte-de-gwen-stacy",
+    "nome": "Homem-Aranha: A Morte de Gwen Stacy",
+    "editora": "marvel",
+    "roteirista": "Gerry Conway",
+    "ilustrador": "Gil Kane",
+    "ano": 1973,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "universo-marvel"
+    ],
+    "descricao": "O Duende Verde sequestra Gwen Stacy e obriga o Homem-Aranha a um confronto no alto de uma ponte. O desfecho marcou Peter Parker para sempre.",
+    "formato": "edicao-unica",
+    "preco": 49.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 57,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "aranha",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 58,
+    "slug": "homem-de-ferro-o-demonio-na-garrafa",
+    "nome": "Homem de Ferro: O Demônio na Garrafa",
+    "editora": "marvel",
+    "roteirista": "David Michelinie e Bob Layton",
+    "ilustrador": "John Romita Jr. e Carmine Infantino",
+    "ano": 1979,
+    "categorias": [
+      "super-herois"
+    ],
+    "personagens": [
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Enquanto um rival sabota sua armadura, Tony Stark perde o controle sobre a bebida e descobre que o adversário mais difícil é ele mesmo.",
+    "formato": "encadernado",
+    "preco": 79.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 58,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "ferro",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 59,
+    "slug": "eu-wolverine",
+    "nome": "Eu, Wolverine",
+    "editora": "marvel",
+    "roteirista": "Chris Claremont",
+    "ilustrador": "Frank Miller",
+    "ano": 1982,
+    "categorias": [
+      "super-herois",
+      "aventura"
+    ],
+    "personagens": [
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Logan vai ao Japão atrás de Mariko e acaba enfrentando o pai dela, um chefe do crime. Para reconquistar a honra, precisa provar que é mais do que um animal.",
+    "formato": "capa-dura",
+    "preco": 69.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 59,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "garras",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 60,
+    "slug": "x-men-deus-ama-o-homem-mata",
+    "nome": "X-Men: Deus Ama, o Homem Mata",
+    "editora": "marvel",
+    "roteirista": "Chris Claremont",
+    "ilustrador": "Brent Anderson",
+    "ano": 1982,
+    "categorias": [
+      "super-herois",
+      "graphic-novels"
+    ],
+    "personagens": [
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Um pregador usa a fé para incitar o ódio contra os mutantes, e os X-Men se veem obrigados a lutar ao lado de Magneto.",
+    "formato": "capa-dura",
+    "preco": 64.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 60,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "garras",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 61,
+    "slug": "guerras-secretas",
+    "nome": "Guerras Secretas",
+    "editora": "marvel",
+    "roteirista": "Jim Shooter",
+    "ilustrador": "Mike Zeck e Bob Layton",
+    "ano": 1984,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "x-men",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Uma entidade todo-poderosa leva heróis e vilões a um planeta distante e faz uma promessa: quem derrotar os inimigos terá o que desejar.",
+    "formato": "encadernado",
+    "preco": 119.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 61,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "explosao",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 62,
+    "slug": "elektra-assassina",
+    "nome": "Elektra Assassina",
+    "editora": "marvel",
+    "roteirista": "Frank Miller",
+    "ilustrador": "Bill Sienkiewicz",
+    "ano": 1986,
+    "categorias": [
+      "super-herois",
+      "graphic-novels",
+      "suspense"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "Elektra tenta impedir que uma entidade maligna chegue à presidência dos Estados Unidos, com um agente da SHIELD preso ao seu jogo.",
+    "formato": "capa-dura",
+    "preco": 89.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 62,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "espada",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 63,
+    "slug": "arma-x",
+    "nome": "Arma X",
+    "editora": "marvel",
+    "roteirista": "Barry Windsor-Smith",
+    "ilustrador": "Barry Windsor-Smith",
+    "ano": 1991,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "suspense"
+    ],
+    "personagens": [
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Logan é capturado por um projeto secreto que reveste seus ossos de metal e tenta apagar o homem para deixar apenas a arma.",
+    "formato": "capa-dura",
+    "preco": 74.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 63,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "garras",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 64,
+    "slug": "demolidor-o-homem-sem-medo",
+    "nome": "Demolidor: O Homem Sem Medo",
+    "editora": "marvel",
+    "roteirista": "Frank Miller",
+    "ilustrador": "John Romita Jr.",
+    "ano": 1993,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "A origem de Matt Murdock recontada: o acidente, a morte do pai, o treinamento com Stick e o encontro com Elektra.",
+    "formato": "encadernado",
+    "preco": 69.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 64,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "demolidor",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 65,
+    "slug": "x-men-era-do-apocalipse",
+    "nome": "X-Men: Era do Apocalipse",
+    "editora": "marvel",
+    "roteirista": "Scott Lobdell, Fabian Nicieza e outros",
+    "ilustrador": "Andy Kubert, Joe Madureira e outros",
+    "ano": 1995,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Charles Xavier morre antes de fundar os X-Men, e Apocalipse domina a América do Norte. Cabe a Magneto liderar a resistência.",
+    "formato": "box",
+    "preco": 229.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 65,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "caveira",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 66,
+    "slug": "demolidor-diabo-da-guarda",
+    "nome": "Demolidor: Diabo da Guarda",
+    "editora": "marvel",
+    "roteirista": "Kevin Smith",
+    "ilustrador": "Joe Quesada",
+    "ano": 1998,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "Matt Murdock recebe a guarda de um bebê que pode ser o salvador ou o anticristo, e sua fé e sua sanidade são postas à prova.",
+    "formato": "encadernado",
+    "preco": 74.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 66,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "demolidor",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 67,
+    "slug": "novos-x-men-e-de-extincao",
+    "nome": "Novos X-Men: E de Extinção",
+    "editora": "marvel",
+    "roteirista": "Grant Morrison",
+    "ilustrador": "Frank Quitely",
+    "ano": 2001,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "A misteriosa Cassandra Nova lança Sentinelas contra Genosha, e os X-Men precisam se reinventar diante de um massacre.",
+    "formato": "encadernado",
+    "preco": 59.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 67,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "garras",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 68,
+    "slug": "surpreendentes-x-men-superdotados",
+    "nome": "Surpreendentes X-Men: Superdotados",
+    "editora": "marvel",
+    "roteirista": "Joss Whedon",
+    "ilustrador": "John Cassaday",
+    "ano": 2004,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Uma cientista anuncia a cura para o gene mutante no mesmo momento em que Ciclope reúne a equipe para voltar a agir como heróis.",
+    "formato": "encadernado",
+    "preco": 64.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 68,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "garras",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 69,
+    "slug": "capitao-america-o-soldado-invernal",
+    "nome": "Capitão América: O Soldado Invernal",
+    "editora": "marvel",
+    "roteirista": "Ed Brubaker",
+    "ilustrador": "Steve Epting",
+    "ano": 2005,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Um assassino lendário da Guerra Fria reaparece, e Steve Rogers descobre que ele tem o rosto de um amigo que julgava morto.",
+    "formato": "capa-dura",
+    "preco": 99.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 69,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "escudo",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 70,
+    "slug": "dinastia-m",
+    "nome": "Dinastia M",
+    "editora": "marvel",
+    "roteirista": "Brian Michael Bendis",
+    "ilustrador": "Olivier Coipel",
+    "ano": 2005,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "x-men",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "A Feiticeira Escarlate refaz a realidade, e os mutantes passam a governar o mundo. Wolverine é um dos poucos que lembram como era antes.",
+    "formato": "encadernado",
+    "preco": 79.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 70,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "cristal",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 71,
+    "slug": "planeta-hulk",
+    "nome": "Planeta Hulk",
+    "editora": "marvel",
+    "roteirista": "Greg Pak",
+    "ilustrador": "Carlo Pagulayan e Aaron Lopresti",
+    "ano": 2006,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "aventura"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "Exilado da Terra por outros heróis, o Hulk cai em um planeta brutal, vira gladiador e lidera uma revolta contra o imperador.",
+    "formato": "encadernado",
+    "preco": 109.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 71,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "planeta",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 72,
+    "slug": "wolverine-o-velho-logan",
+    "nome": "Wolverine: O Velho Logan",
+    "editora": "marvel",
+    "roteirista": "Mark Millar",
+    "ilustrador": "Steve McNiven",
+    "ano": 2008,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "aventura"
+    ],
+    "personagens": [
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Cinquenta anos depois da vitória dos vilões, um Logan pacifista cruza os Estados Unidos ao lado do Gavião Arqueiro para salvar a família.",
+    "formato": "capa-dura",
+    "preco": 94.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 72,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "garras",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 73,
+    "slug": "invasao-secreta",
+    "nome": "Invasão Secreta",
+    "editora": "marvel",
+    "roteirista": "Brian Michael Bendis",
+    "ilustrador": "Leinil Francis Yu",
+    "ano": 2008,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Skrulls disfarçados ocupam o lugar de heróis e autoridades há anos. Quando a invasão começa, ninguém sabe em quem confiar.",
+    "formato": "encadernado",
+    "preco": 89.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 0,
+    "avaliacoes": 0,
+    "vendas": 0,
+    "chegada": 73,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "mascara",
+      "tinta": "noite"
+    }
   }
 ]
