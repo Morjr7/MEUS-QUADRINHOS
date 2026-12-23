@@ -75,7 +75,7 @@ export function Vazio({ titulo, texto, children, nivel: H = "h2" }: { titulo: st
 
 export function GradeCarregando({ n = 8 }: { n?: number }) {
   return (
-    <div role="status" className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+    <div role="status" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 xl:grid-cols-4">
       <span className="sr-only">Carregando produtos</span>
       {Array.from({ length: n }, (_, i) => (
         <div key={i} className="pulsa overflow-hidden rounded-xl border border-line bg-n2">

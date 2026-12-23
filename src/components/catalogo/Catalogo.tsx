@@ -72,7 +72,7 @@ export function Catalogo() {
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <p role="status" className="mr-auto max-sm:basis-[calc(100%-7.5rem)]">Exibindo <strong>{visiveis.length}</strong> de <strong>{resultado.length}</strong> {resultado.length === 1 ? "produto" : "produtos"}</p>
               <button type="button" onClick={() => setGaveta(true)} className="btn-linha px-4 max-sm:order-2 lg:hidden"><Filter size={17} aria-hidden /> Filtros{chips.length > 0 && ` (${chips.length})`}</button>
-              <label className="flex items-center gap-3 text-sm max-sm:order-2 max-sm:flex-1"><span className="max-md:sr-only">Ordenar por:</span>
+              <label className="flex items-center gap-3 text-sm max-sm:order-2 max-sm:flex-1"><span className="max-lg:sr-only">Ordenar por:</span>
                 <select value={ordem} onChange={(e) => mudar({ ordem: e.target.value === "relevancia" ? null : e.target.value })} className="campo sm:w-auto sm:pr-8">{f.q && <option value="relevancia">Mais relevantes</option>}{ordens.map((o) => <option key={o.id} value={o.id}>{o.nome}</option>)}</select>
               </label>
               <div className="flex gap-2" role="group" aria-label="Modo de exibição">

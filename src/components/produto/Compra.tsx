@@ -41,7 +41,7 @@ export function Compra({ produto: p }: { produto: Produto }) {
       <Disponibilidade produto={p} className="mt-3 text-sm" />
       {d === "pre-venda" && <p className="mt-1 text-sm text-[#c4c4c4]">Título em pré-venda. A data de envio será informada pela loja.</p>}
       {!fora && <div className="mt-5 flex items-center gap-4"><span className="text-sm font-medium">Quantidade</span><Quantidade valor={qtd} max={maximo(p.id)} mudar={setQtd} nome={p.nome} /></div>}
-      <div ref={botoes} className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div ref={botoes} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <button type="button" disabled={fora} onClick={() => adicionar(p.id, qtd)} className="btn min-h-13 text-base"><ShoppingCart size={19} aria-hidden /> {fora ? "Esgotado" : rotulo}</button>
         {fora ? <FavoriteButton produto={p} texto className="min-h-13" /> : (
           <button type="button" className="btn-linha min-h-13 border-blue text-base" onClick={() => {

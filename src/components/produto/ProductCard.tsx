@@ -70,7 +70,7 @@ export function ProductCard({ produto: p, lista, nivel: H = "h3" }: { produto: P
 
 export function ProductGrid({ produtos, lista, nivel }: { produtos: Produto[]; lista?: boolean; nivel?: "h2" | "h3" }) {
   return (
-    <ul className={lista ? "space-y-4" : "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"}>
+    <ul className={lista ? "space-y-4" : "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 xl:grid-cols-4"}>
       {produtos.map((p) => <li key={p.id}><ProductCard produto={p} lista={lista} nivel={nivel} /></li>)}
     </ul>
   );
