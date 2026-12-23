@@ -12,7 +12,7 @@ export function HeroBanner({ b, principal, visivel }: { b: Banner; principal: bo
   const T = principal ? "h1" : "h2";
   return (
     <div className="relative isolate flex h-full min-h-[31rem] items-end overflow-hidden sm:items-center lg:min-h-[34rem]">
-      <div className={`absolute inset-x-0 top-0 -z-10 h-[58%] sm:left-[24%] sm:h-full lg:left-0 transition-transform duration-[1200ms] ease-out ${visivel ? "" : "scale-105"}`}><CenaHeroi cena={b.cena} /></div>
+      <div className={`absolute inset-x-0 top-0 -z-10 h-[60%] sm:left-[24%] sm:h-full lg:left-0 transition-transform duration-[1200ms] ease-out ${visivel ? "" : "scale-105"}`}><CenaHeroi cena={b.cena} /></div>
       {b.capas && (
         <div aria-hidden="true" className="absolute top-8 right-[8%] -z-10 flex sm:top-1/2 sm:right-[4%] sm:-translate-y-1/2 lg:right-[7%]">
           {b.capas.map((p, i) => (
@@ -21,7 +21,7 @@ export function HeroBanner({ b, principal, visivel }: { b: Banner; principal: bo
         </div>
       )}
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink via-42% to-transparent to-75% sm:bg-linear-to-r sm:from-24% sm:via-ink/75 sm:via-46% sm:to-68% lg:from-0% lg:via-ink/80 lg:via-35% lg:to-60%" />
-      <div className="caixa pt-56 pb-20 sm:py-16">
+      <div className="caixa pt-68 pb-18 sm:py-16">
         <div className="sm:max-w-88 md:max-w-96 lg:max-w-lg lg:pl-10 xl:max-w-2xl">
           <T className="titulo text-[clamp(2.9rem,7vw,6rem)]">{b.titulo} <span className="block text-red">{b.destaque}</span></T>
           <p className="mt-4 max-w-md text-base sm:max-w-80 lg:max-w-md text-[#e0e0e0] sm:text-lg">{b.texto}</p>
