@@ -48,7 +48,7 @@ export default async function Pagina({ params }: P) {
       </div>
       <Migalhas itens={[{ nome: "Início", href: "/" }, { nome: "Personagens", href: "/personagens" }, { nome: h.nome }]} />
 
-      <div className="caixa grid gap-10 py-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <div className="caixa grid grid-cols-[minmax(0,1fr)] gap-10 py-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <section>
           <h2 className="titulo text-4xl sm:text-5xl">Quem é</h2>
           <div className="mt-5 max-w-prose space-y-4 text-lg leading-relaxed text-[#dedede]">{h.bio.map((p) => <p key={p}>{p}</p>)}</div>

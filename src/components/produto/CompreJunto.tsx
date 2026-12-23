@@ -16,7 +16,7 @@ export function CompreJunto({ produtos }: { produtos: Produto[] }) {
       <div className="caixa">
         <h2 id="junto" className="titulo text-4xl sm:text-5xl">Compre junto</h2>
         <p className="mt-2 text-[#c4c4c4]">Histórias que combinam com esta. Desmarque o que não quiser levar.</p>
-        <div className="mt-6 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
           <ul className="grid gap-4 md:grid-cols-3 md:gap-8">
             {produtos.map((p, i) => {
               const on = sel.includes(p.id);

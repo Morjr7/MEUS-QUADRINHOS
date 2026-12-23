@@ -14,7 +14,7 @@ export function Destaque({ produto: p }: { produto: Produto }) {
         <path d="M0 0H760L560 640H0Z" fill="#0476bc" /><path d={raios(360, 320, 900, 36, 0.45, 170)} fill="#000" opacity=".55" clipPath="polygon(0 0, 760px 0, 560px 640px, 0 640px)" />
         <path d="M0 0H300L100 640H0Z" fill="url(#pt-preto)" opacity=".5" /><path d="M760 0H1600V640H560Z" fill="#080808" /><path d="M760 0H776L576 640H560Z" fill="#fff" />
       </svg>
-      <div className="caixa grid items-center gap-10 py-14 lg:grid-cols-[5fr_7fr] lg:py-20">
+      <div className="caixa grid grid-cols-[minmax(0,1fr)] items-center gap-10 py-14 lg:grid-cols-[5fr_7fr] lg:py-20">
         <Link href={`/produto/${p.slug}`} tabIndex={-1} aria-hidden="true" className="mx-auto block w-56 -rotate-4 border-4 border-white shadow-2xl shadow-black transition-transform duration-300 hover:rotate-0 sm:w-72 xl:w-80"><Capa produto={p} sizes="320px" /></Link>
         <div className="rounded-xl bg-ink/85 p-5 sm:p-8 lg:bg-transparent lg:p-0 lg:pl-32">
           <h2 id="destaque" className="titulo text-5xl sm:text-6xl xl:text-7xl"><Link href={`/produto/${p.slug}`} className="hover:text-blue-soft">{p.nome}</Link></h2>

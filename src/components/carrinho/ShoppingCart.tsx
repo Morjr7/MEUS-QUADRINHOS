@@ -19,7 +19,7 @@ export function ShoppingCart() {
   if (!pronto) return <div role="status" className="caixa py-12"><span className="sr-only">Carregando carrinho</span><div className="pulsa h-72 rounded-xl bg-n3" /></div>;
   if (!itens.length) return <Vazio titulo="Seu carrinho está vazio" texto="Escolha uma história no catálogo e ela aparece aqui."><Link href="/catalogo" className="btn">Explorar catálogo</Link></Vazio>;
   return (
-    <div className="caixa grid items-start gap-8 py-10 lg:grid-cols-[1fr_24rem]">
+    <div className="caixa grid grid-cols-[minmax(0,1fr)] items-start gap-8 py-10 lg:grid-cols-[1fr_24rem]">
       <ul className="divide-y divide-line border-y border-line">
         {itens.map(({ id, qtd, produto: p }) => (
           <li key={id} className="flex gap-4 py-5 sm:gap-6">

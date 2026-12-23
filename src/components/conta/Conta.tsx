@@ -75,7 +75,7 @@ function Painel({ conta }: { conta: TConta }) {
   const meus = pedidos.use().filter((p) => p.conta === conta.email);
   const lista = aba === "Pedidos em andamento" ? meus.filter((p) => !["entregue", "cancelado"].includes(p.status)) : meus;
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
       <nav aria-label="Área do cliente" className="painel p-2"><ul className="flex gap-1 overflow-x-auto lg:block">{abas.map((a) => <li key={a} className="shrink-0"><button type="button" aria-current={a === aba ? "true" : undefined} onClick={() => setAba(a)} className={`min-h-11 w-full rounded-lg px-4 text-left text-sm font-semibold whitespace-nowrap ${a === aba ? "bg-red" : "hover:bg-n4"}`}>{a}</button></li>)}</ul></nav>
       <section aria-labelledby="aba-t">
         <h2 id="aba-t" className="titulo mb-6 text-4xl">{aba}</h2>

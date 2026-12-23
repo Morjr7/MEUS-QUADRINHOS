@@ -34,7 +34,7 @@ export function Quiz() {
     <section className="caixa py-14">
       <div className="relative isolate overflow-hidden rounded-xl border-4 border-white bg-red">
         <div aria-hidden="true" className="reticula absolute inset-y-0 right-0 -z-10 w-2/3 -scale-x-100 text-black opacity-40" />
-        <div className="grid min-h-96 items-center gap-8 p-5 sm:p-10 lg:grid-cols-[2fr_3fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] min-h-96 items-center gap-8 p-5 sm:p-10 lg:grid-cols-[2fr_3fr]">
           <div>
             <p className="titulo text-5xl sm:text-6xl">Não sabe o que ler?</p>
             <p className="mt-4 max-w-sm text-lg">Responda três perguntas e receba três HQs do catálogo.</p>

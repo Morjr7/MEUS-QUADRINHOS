@@ -13,7 +13,7 @@ export function Avaliacoes({ produto: p }: { produto: Produto }) {
   const [texto, setTexto] = useState("");
   const [erro, setErro] = useState("");
   return (
-    <section aria-labelledby="av" className="grid gap-8 lg:grid-cols-[20rem_1fr]">
+    <section aria-labelledby="av" className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[20rem_1fr]">
       <div>
         <h2 id="av" className="titulo text-4xl">Avaliações</h2>
         {p.nota > 0 ? <><p className="titulo mt-4 text-7xl">{p.nota.toLocaleString("pt-BR", { minimumFractionDigits: 1 })}</p><Estrelas nota={p.nota} total={p.avaliacoes} className="mt-2" /><p className="mt-2 text-sm text-mute">Nota de demonstração, sem relação com vendas reais.</p></> : <p className="mt-3 text-mute">Este título ainda não tem nota.</p>}

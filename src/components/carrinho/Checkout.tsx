@@ -104,7 +104,7 @@ function Fluxo() {
         <li key={e} aria-current={i === etapa ? "step" : undefined}><button type="button" disabled={i >= etapa} onClick={() => setEtapa(i)} className="min-h-11 w-full py-2 text-left disabled:cursor-default">
           <span className={`block h-1.5 -skew-x-12 ${i < etapa ? "bg-blue" : i === etapa ? "bg-red" : "bg-n6"}`} /><span className={`mt-2 block text-sm ${i === etapa ? "font-bold" : "text-mute"}`}>{i + 1}<span className="max-sm:sr-only">. {e}</span></span></button></li>))}</ol>
       <details className="expande painel group mb-5 px-5 lg:hidden"><summary className="flex min-h-14 items-center gap-2 font-semibold">Resumo do pedido <ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180" /><strong className="ml-auto tabular-nums">{moeda(t.total)}</strong></summary><div className="border-t border-line py-5">{pedido}</div></details>
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[1fr_24rem]">
         <form noValidate onSubmit={(e) => { e.preventDefault(); void avancar(); }} className="painel min-w-0 p-5 sm:p-7">
           <h2 ref={titulo} tabIndex={-1} className="titulo mb-6 text-4xl outline-none">{etapas[etapa]}</h2>
           {etapa === 0 && <div className="grid gap-4 sm:grid-cols-2">

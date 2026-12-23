@@ -34,7 +34,7 @@ export function PaginaPedido() {
             <span className={`relative grid size-12 shrink-0 place-items-center rounded-full border-2 ${i < atual ? "border-blue bg-blue" : i === atual ? "border-red bg-red" : "border-n6 bg-n2 text-mute"}`}><I size={21} aria-hidden /></span>
             <span className={`text-sm ${i === atual ? "font-bold" : i > atual ? "text-mute" : ""}`}>{nomesStatus[id]}</span>
           </li>))}</ol>)}
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-8">
           {p.status === "aguardando" && <Pagar p={p} />}
           {site.demo && atual > 0 && atual < 4 && <div className="rounded-lg border border-blue bg-blue/15 p-4 text-sm"><p>Demonstração: avance o pedido para ver como o cliente acompanha a entrega.</p><button type="button" onClick={() => mudarStatus(p.numero, passos[atual + 1].id)} className="btn-linha mt-3">Avançar para “{nomesStatus[passos[atual + 1].id]}”</button></div>}
@@ -72,7 +72,7 @@ function PagarDeVerdade({ p }: { p: Pedido }) {
   return (
     <section className="painel p-5"><h3 className="titulo text-3xl">Pagamento</h3>
       <p role="status" className="mt-3">{recusado ? "O pagamento foi recusado. Você pode tentar de novo ou usar outra forma." : "Aguardando a confirmação do pagamento. Esta página se atualiza sozinha."}</p>
-      <p className="mt-2 text-sm text-[#c4c4c4]">O Pix costuma ser confirmado em instantes. O boleto pode levar até 3 dias úteis.</p>
+      <p className="mt-2 text-sm text-[#c4c4c4]">O Pix costuma ser confirmado em instantes. O boleto pode levar até 2 dias úteis.</p>
       {p.link && <a href={p.link} className="btn mt-4">Ir para o pagamento</a>}</section>
   );
 }

@@ -36,7 +36,7 @@ export default async function Pagina({ params }: P) {
     <>
       {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
       <BannerPagina titulo={a.titulo} sub={a.sub} />
-      <div className="caixa grid gap-10 py-12 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="caixa grid grid-cols-[minmax(0,1fr)] gap-10 py-12 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <nav aria-label="Ajuda" className="max-lg:order-2 max-lg:border-t max-lg:border-line max-lg:pt-8 lg:sticky lg:top-40 lg:self-start">
           <ul>{Object.entries(ajuda).map(([s, x]) => { const I = icones[x.icone]; return <li key={s}><Link href={`/ajuda/${s}`} aria-current={s === slug ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold ${s === slug ? "bg-red" : "text-[#c4c4c4] hover:bg-n4 hover:text-white"}`}><I size={18} aria-hidden /> {x.titulo}</Link></li>; })}</ul>
         </nav>

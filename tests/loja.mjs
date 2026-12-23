@@ -88,6 +88,8 @@ await Promise.all([
     await p.getByRole("button", { name: "Simular pagamento" }).click(); await ate("pagamento simulado", async () => (await p.locator("[aria-current=step]").innerText()).includes("Pagamento aprovado"));
     await nav(p, "/rastrear"); await p.locator("main").getByLabel("Número do pedido").fill(n.toLowerCase()); await p.locator("main").getByLabel("E-mail").fill("errado@x.com"); await p.locator("main form button").click(); await ate("rastreio nega e-mail errado", () => p.getByText("Não achamos esse pedido").isVisible());
     await p.locator("main").getByLabel("E-mail").fill("ana@exemplo.com"); await p.locator("main form button").click(); await p.waitForURL("**/pedido?n=*"); ok("rastreio", true);
+    for (const w of [320, 768]) { await p.setViewportSize({ width: w, height: 800 }); await ate(`pedido sem rolagem lateral ${w}`, () => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 1500); }
+    await p.setViewportSize({ width: 1440, height: 900 });
     await p.getByRole("button", { name: "Comprar de novo" }).click(); await ate("comprar de novo", () => p.locator("header").getByRole("link", { name: "Carrinho, 1 item" }).isVisible());
   }),
   cena("conta", async (p) => {
@@ -98,6 +100,11 @@ await Promise.all([
     await p.locator("#atual").fill("teste1234"); await m.getByRole("button", { name: "Alterar senha" }).click(); await ate("troca de senha", () => p.getByText("Senha alterada").isVisible());
     await m.getByRole("button", { name: "Sair da conta" }).click(); await p.locator("#email").fill("bia@exemplo.com"); await p.locator("#senha").fill("teste1234"); await enviar(); await ate("senha antiga recusada", () => p.getByText("não conferem").isVisible());
     await p.locator("#senha").fill("novasenha1"); await enviar(); await ate("entra com a nova", () => m.getByRole("heading", { name: "Dados pessoais" }).isVisible()); await foto(p, "conta");
+    await p.setViewportSize({ width: 320, height: 800 });
+    for (const aba of ["Dados pessoais", "Pedidos em andamento", "Histórico de compras", "Endereços", "Favoritos", "Configurações"]) {
+      await m.getByRole("navigation", { name: "Área do cliente" }).getByRole("button", { name: aba }).click();
+      await ate(`conta sem rolagem lateral: ${aba}`, () => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 1500);
+    }
   }),
   cena("favoritos-e-comparar", async (p) => {
     await nav(p, "/catalogo"); await p.waitForSelector("main article");
