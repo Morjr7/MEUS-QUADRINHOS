@@ -68,7 +68,7 @@ export function Compra({ produto: p }: { produto: Produto }) {
         </div>
       </form>
       {barra && !fora && (
-        <div role="region" aria-label="Compra rápida" className="aviso fixed inset-x-0 bottom-16 z-20 flex items-center gap-3 border-t border-blue bg-n1 px-4 py-2.5 lg:hidden">
+        <div role="region" aria-label="Compra rápida" className="aviso fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 [@media(width>=40rem)_and_(height<30rem)]:bottom-0 flex items-center gap-3 border-t border-blue bg-n1 px-4 py-2.5 lg:hidden">
           <div className="min-w-0 flex-1"><p className="truncate text-xs text-[#c4c4c4]">{p.nome}</p><p className="text-lg leading-tight font-bold tabular-nums">{moeda(precoFinal(p))}</p></div>
           <button type="button" onClick={() => adicionar(p.id, qtd)} aria-label={`${rotulo}: ${p.nome}`} className="btn shrink-0"><ShoppingCart size={18} aria-hidden /> {d === "pre-venda" ? "Reservar" : "Comprar"}</button>
         </div>

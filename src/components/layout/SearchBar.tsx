@@ -53,7 +53,7 @@ export function SearchBar({ aoIr, autoFocus }: { aoIr?: () => void; autoFocus?: 
       }}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setAberta(false)}
     >
-      <div className="flex h-12 items-center rounded-xl border-2 border-red bg-ink/90 focus-within:border-blue-soft">
+      <div className="flex h-12 items-center rounded-xl border-2 border-red bg-ink/90 focus-within:border-blue-soft focus-within:ring-2 focus-within:ring-blue-soft">
         <button type="submit" aria-label="Pesquisar" className="grid h-full w-12 shrink-0 place-items-center"><Search size={22} aria-hidden /></button>
         <input
           type="search" value={q} autoFocus={autoFocus} autoComplete="off" enterKeyHint="search"

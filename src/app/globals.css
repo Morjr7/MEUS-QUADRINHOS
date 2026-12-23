@@ -37,6 +37,11 @@
 @layer base {
   body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
   @media (width >= 64rem) { body { padding-bottom: 0; } }
+  /* Celular deitado: o cabeçalho já tem os atalhos, e a altura é pouca. */
+  @media (width >= 40rem) and (width < 64rem) and (height < 30rem) {
+    body { padding-bottom: 0; }
+    .barra-inferior { display: none; }
+  }
 }
 
 @layer components {

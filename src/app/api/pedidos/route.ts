@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { buscarPorId, moeda, precoFinal } from "@/lib/catalogo";
 import { acharCupom, calcular, formasPagamento, fretes, validarItens } from "@/lib/comercial";
 import { enviarEmail } from "@/lib/email";
+import { muitasTentativas, passouDoLimite } from "@/lib/limite";
 import { site } from "@/lib/site";
 import { cepValido, emailValido, telefoneValido, ufs } from "@/lib/validar";
 
@@ -14,6 +15,7 @@ const texto = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice
  * Com MERCADOPAGO_ACCESS_TOKEN e site.demo = false, cria a cobrança no Checkout Pro e devolve o link de pagamento.
  */
 export async function POST(req: Request) {
+  if (passouDoLimite(req, "pedidos", 60)) return muitasTentativas();
   let b: Record<string, unknown>;
   try {
     const bruto = await req.text();

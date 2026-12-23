@@ -3,15 +3,23 @@ import { useSyncExternalStore } from "react";
 import { buscarPorId, precoFinal } from "./catalogo";
 import type { Pagamento, Totais } from "./comercial";
 
-/** Estado persistido em localStorage e sincronizado entre abas. */
-function criarStore<T>(chave: string, inicial: T) {
+type Bruto = Record<string, unknown>;
+/** Lista de objetos que têm os campos esperados; o resto é descartado. */
+const objetos = <T,>(campos: Record<string, "string" | "number" | "object">) => (v: unknown) =>
+  (Array.isArray(v) ? v : []).filter((x: Bruto | null) => x && typeof x === "object" && Object.entries(campos).every(([k, t]) => typeof x[k] === t && x[k] !== null)) as T[];
+/** Ids de produtos que ainda existem, sem repetição. */
+const ids = (v: unknown) => [...new Set((Array.isArray(v) ? v : []).filter((x): x is number => !!buscarPorId(x)))];
+const textoOuNada = (v: unknown) => (typeof v === "string" ? v : null);
+
+/** Estado persistido em localStorage e sincronizado entre abas. `limpar` descarta o que estiver corrompido ou antigo. */
+function criarStore<T>(chave: string, inicial: T, limpar: (v: unknown) => T) {
   let valor = inicial;
   let carregado = false;
   const ouvintes = new Set<() => void>();
   const ler = () => {
     try {
       const bruto = localStorage.getItem(chave);
-      valor = bruto ? (JSON.parse(bruto) as T) : inicial;
+      valor = bruto ? limpar(JSON.parse(bruto)) : inicial;
     } catch {
       valor = inicial;
     }
@@ -71,7 +79,8 @@ export const useAvisos = () =>
 export interface ItemCarrinho { id: number; qtd: number }
 const LIMITE = 10;
 export const maximo = (id: number) => Math.min(LIMITE, buscarPorId(id)?.estoque ?? 0);
-const carrinho = criarStore<ItemCarrinho[]>("mq:carrinho", []);
+const carrinho = criarStore<ItemCarrinho[]>("mq:carrinho", [], (v) =>
+  objetos<ItemCarrinho>({ id: "number", qtd: "number" })(v).filter((i, n, l) => buscarPorId(i.id) && Number.isInteger(i.qtd) && i.qtd > 0 && l.findIndex((x) => x.id === i.id) === n).map((i) => ({ id: i.id, qtd: Math.min(i.qtd, LIMITE) })));
 
 export const useCarrinho = () => {
   const itens = carrinho.use().flatMap((i) => {
@@ -103,7 +112,7 @@ export const remover = (id: number) => carrinho.set((c) => c.filter((i) => i.id 
 export const esvaziar = () => carrinho.set(() => []);
 
 /* ---------- favoritos ---------- */
-const favoritos = criarStore<number[]>("mq:favoritos", []);
+const favoritos = criarStore<number[]>("mq:favoritos", [], ids);
 export const useFavoritos = favoritos.use;
 export function alternarFavorito(id: number) {
   const tem = favoritos.get().includes(id);
@@ -118,8 +127,8 @@ export function alternarFavorito(id: number) {
 /* ---------- conta (demonstração, só neste navegador) ---------- */
 export interface Endereco { cep: string; rua: string; numero: string; complemento: string; bairro: string; cidade: string; uf: string }
 export interface Conta { nome: string; email: string; telefone: string; sal: string; hash: string; enderecos: Endereco[] }
-const contas = criarStore<Conta[]>("mq:contas", []);
-const sessao = criarStore<string | null>("mq:sessao", null);
+const contas = criarStore<Conta[]>("mq:contas", [], objetos<Conta>({ nome: "string", email: "string", telefone: "string", sal: "string", hash: "string", enderecos: "object" }));
+const sessao = criarStore<string | null>("mq:sessao", null, textoOuNada);
 
 async function derivar(senha: string, sal: string) {
   const enc = new TextEncoder();
@@ -184,7 +193,7 @@ export interface Pedido {
   /** Página de pagamento do provedor, para retomar depois. */
   link?: string;
 }
-export const pedidos = criarStore<Pedido[]>("mq:pedidos:2", []);
+export const pedidos = criarStore<Pedido[]>("mq:pedidos:2", [], objetos<Pedido>({ numero: "string", data: "string", email: "string", itens: "object", totais: "object", endereco: "object", status: "string" }));
 export const registrarPedido = (p: Omit<Pedido, "data" | "conta" | "status">) =>
   pedidos.set((l) => [{ ...p, data: new Date().toISOString(), conta: sessao.get(), status: "aguardando" }, ...l]);
 export const mudarStatus = (numero: string, status: StatusPedido) =>
@@ -202,11 +211,11 @@ export function comprarDeNovo(p: Pedido) {
 }
 
 /* ---------- cupom, vistos, comparação, sacola ---------- */
-export const cupomAtivo = criarStore<string | null>("mq:cupom", null);
-const vistos = criarStore<number[]>("mq:vistos", []);
+export const cupomAtivo = criarStore<string | null>("mq:cupom", null, textoOuNada);
+const vistos = criarStore<number[]>("mq:vistos", [], ids);
 export const useVistos = vistos.use;
 export const marcarVisto = (id: number) => vistos.set((v) => [id, ...v.filter((x) => x !== id)].slice(0, 12));
-const comparar = criarStore<number[]>("mq:comparar", []);
+const comparar = criarStore<number[]>("mq:comparar", [], (v) => ids(v).slice(0, 4));
 export const useComparar = comparar.use;
 export const MAX_COMPARAR = 4;
 export const limparComparar = () => comparar.set(() => []);
@@ -223,6 +232,6 @@ export const useSacola = () => useSyncExternalStore((f) => { ouvintesSacola.add(
 
 /* ---------- avaliações do visitante ---------- */
 export interface Avaliacao { produto: number; email: string; autor: string; nota: number; texto: string; data: string }
-export const avaliacoes = criarStore<Avaliacao[]>("mq:avaliacoes", []);
+export const avaliacoes = criarStore<Avaliacao[]>("mq:avaliacoes", [], objetos<Avaliacao>({ produto: "number", email: "string", autor: "string", nota: "number", texto: "string", data: "string" }));
 export const avaliar = (a: Avaliacao) =>
   avaliacoes.set((l) => [a, ...l.filter((x) => !(x.produto === a.produto && x.email === a.email))]);

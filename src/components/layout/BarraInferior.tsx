@@ -17,7 +17,7 @@ export function BarraInferior() {
       {on && <span aria-hidden="true" className="absolute top-0 h-0.75 w-9 -skew-x-12 bg-red" />}<span className="relative"><I size={22} aria-hidden />{selo(n)}</span>{nome}</Link></li>
   );
   return (
-    <nav aria-label="Atalhos" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav aria-label="Atalhos" className="barra-inferior fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink pb-[env(safe-area-inset-bottom)] lg:hidden">
       <ul className="grid grid-cols-5">
         {item("/", "Início", House, path === "/")}
         {item("/catalogo", "Catálogo", LayoutGrid, path === "/catalogo" || path.startsWith("/produto"))}

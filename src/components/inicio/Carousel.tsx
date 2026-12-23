@@ -12,19 +12,19 @@ export function HeroBanner({ b, principal, visivel }: { b: Banner; principal: bo
   const T = principal ? "h1" : "h2";
   return (
     <div className="relative isolate flex h-full min-h-[31rem] items-end overflow-hidden sm:items-center lg:min-h-[34rem]">
-      <div className={`absolute inset-x-0 top-0 -z-10 h-[58%] sm:h-full transition-transform duration-[1200ms] ease-out ${visivel ? "" : "scale-105"}`}><CenaHeroi cena={b.cena} /></div>
+      <div className={`absolute inset-x-0 top-0 -z-10 h-[58%] sm:left-[24%] sm:h-full lg:left-0 transition-transform duration-[1200ms] ease-out ${visivel ? "" : "scale-105"}`}><CenaHeroi cena={b.cena} /></div>
       {b.capas && (
-        <div aria-hidden="true" className="absolute top-8 right-[8%] -z-10 flex sm:top-1/2 sm:right-[7%] sm:-translate-y-1/2">
+        <div aria-hidden="true" className="absolute top-8 right-[8%] -z-10 flex sm:top-1/2 sm:right-[4%] sm:-translate-y-1/2 lg:right-[7%]">
           {b.capas.map((p, i) => (
-            <div key={p.id} style={{ rotate: `${(i - 1) * 9}deg`, translate: `0 ${i === 1 ? -14 : 12}px`, zIndex: i === 1 ? 1 : 0 }} className="-ml-10 w-28 border-3 border-white shadow-2xl shadow-black sm:w-40 lg:w-56"><Capa produto={p} /></div>
+            <div key={p.id} style={{ rotate: `${(i - 1) * 9}deg`, translate: `0 ${i === 1 ? -14 : 12}px`, zIndex: i === 1 ? 1 : 0 }} className="-ml-10 w-28 border-3 border-white shadow-2xl shadow-black sm:w-32 lg:w-56"><Capa produto={p} /></div>
           ))}
         </div>
       )}
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink via-42% to-transparent to-75% sm:bg-linear-to-r sm:via-ink/80 sm:via-35% sm:to-60%" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink via-42% to-transparent to-75% sm:bg-linear-to-r sm:from-24% sm:via-ink/75 sm:via-46% sm:to-68% lg:from-0% lg:via-ink/80 lg:via-35% lg:to-60%" />
       <div className="caixa pt-56 pb-20 sm:py-16">
-        <div className="max-w-2xl lg:pl-10">
-          <T className="titulo text-[clamp(2.9rem,7vw,6rem)]">{b.titulo} <span className="text-red">{b.destaque}</span></T>
-          <p className="mt-4 max-w-md text-base text-[#e0e0e0] sm:text-lg">{b.texto}</p>
+        <div className="sm:max-w-88 md:max-w-96 lg:max-w-lg lg:pl-10 xl:max-w-2xl">
+          <T className="titulo text-[clamp(2.9rem,7vw,6rem)]">{b.titulo} <span className="block text-red">{b.destaque}</span></T>
+          <p className="mt-4 max-w-md text-base sm:max-w-80 lg:max-w-md text-[#e0e0e0] sm:text-lg">{b.texto}</p>
           <Link href={b.href} className="btn titulo mt-7 min-h-13 -skew-x-6 rounded-none px-8 text-2xl">{b.botao}</Link>
         </div>
       </div>
@@ -45,7 +45,7 @@ export function Carousel({ banners }: { banners: Banner[] }) {
     return () => clearTimeout(t);
   }, [i, parado, sobre, banners.length]);
 
-  const seta = "absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-ink/80 transition-colors hover:border-red hover:bg-red md:grid";
+  const seta = "absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-ink/80 transition-colors hover:border-red hover:bg-red lg:grid";
   return (
     <section aria-roledescription="carrossel" aria-label="Destaques da loja" className="relative border-b border-red"
       onMouseEnter={() => setSobre(true)} onMouseLeave={() => setSobre(false)} onFocus={() => setSobre(true)} onBlur={() => setSobre(false)}

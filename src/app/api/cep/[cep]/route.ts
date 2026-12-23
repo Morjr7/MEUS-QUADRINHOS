@@ -1,9 +1,11 @@
+import { muitasTentativas, passouDoLimite } from "@/lib/limite";
 import { ufs } from "@/lib/validar";
 
 const curto = (v: unknown) => (typeof v === "string" ? v.slice(0, 120) : "");
 
 /** Consulta o CEP no ViaCEP pelo servidor. Se o serviço falhar, a pessoa só preenche à mão. */
-export async function GET(_: Request, { params }: { params: Promise<{ cep: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ cep: string }> }) {
+  if (passouDoLimite(req, "cep", 40)) return muitasTentativas();
   const cep = (await params).cep.replace(/\D/g, "");
   if (cep.length !== 8) return Response.json({ erro: "CEP inválido." }, { status: 400 });
   try {

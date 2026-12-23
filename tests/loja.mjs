@@ -137,6 +137,20 @@ await Promise.all([
     await ate("barra aparece ao rolar", async () => { await p.evaluate(() => scrollTo(0, 2600)); return r.isVisible(); }); await r.getByRole("button").click();
     await ate("barra adiciona", () => p.getByText("Produto adicionado ao carrinho!").isVisible()); await foto(p, "m-barra");
   }, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }),
+  cena("dados-corrompidos", async (p) => {
+    const ruim = { a: [null] };
+    await semear(p, { "mq:favoritos": ruim, "mq:contas": ruim, "mq:sessao": ruim, "mq:cupom": ruim, "mq:pedidos:2": [null, ruim], "mq:vistos": ["x", 3], "mq:comparar": [9999], "mq:avaliacoes": ruim, "mq:carrinho": [null, { id: 9999, qtd: 1 }, { id: 2, qtd: -4 }, { id: 65, qtd: 9999 }] });
+    for (const u of ["/", "/favoritos", "/comparar", "/conta", "/checkout", "/pedido?n=x"]) { await nav(p, u); await ate(`abre com dados corrompidos ${u}`, () => p.locator("main h1").first().isVisible()); }
+    await nav(p, "/carrinho"); await ate("carrinho descarta itens inválidos", async () => (await p.locator("main ul > li").count()) === 1);
+  }),
+  cena("celular-deitado", async (p) => {
+    await nav(p, "/"); ok("barra inferior some com pouca altura", !(await p.getByRole("navigation", { name: "Atalhos" }).isVisible()));
+    ok("título do banner visível", await p.locator("h1").isVisible());
+  }, { viewport: { width: 667, height: 375 }, hasTouch: true, isMobile: true }),
+  cena("api", async (p) => {
+    const st = async (u) => (await p.request.get(U + u)).status();
+    ok("CEP inválido recusado", (await st("/api/cep/123")) === 400); ok("status inválido recusado", (await st("/api/pedidos/status?n=x")) === 400); ok("status de demonstração", (await st("/api/pedidos/status?n=DEMO-1A2B3C4D")) === 200);
+  }),
   cena("links", async (p) => {
     const vistos = new Set(["/"]), fila = ["/"];
     while (fila.length) await Promise.all(fila.splice(0, 10).map(async (u) => {

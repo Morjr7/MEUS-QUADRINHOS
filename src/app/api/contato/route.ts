@@ -1,8 +1,10 @@
 import { enviarEmail } from "@/lib/email";
+import { muitasTentativas, passouDoLimite } from "@/lib/limite";
 import { emailValido } from "@/lib/validar";
 
 /** Recebe contato, newsletter e "avise-me". Envia por e-mail (Resend) quando as variáveis estiverem configuradas. */
 export async function POST(req: Request) {
+  if (passouDoLimite(req, "contato", 20)) return muitasTentativas();
   let b: Record<string, unknown>;
   try { b = JSON.parse((await req.text()).slice(0, 10_000)); } catch { return Response.json({ erro: "Mensagem inválida." }, { status: 400 }); }
   const t = (k: string, max: number) => (typeof b?.[k] === "string" ? (b[k] as string).trim().slice(0, max) : "");

@@ -1,9 +1,11 @@
+import { muitasTentativas, passouDoLimite } from "@/lib/limite";
 import { site } from "@/lib/site";
 
 const semCache = { "Cache-Control": "no-store" };
 
 /** Pergunta ao Mercado Pago como está o pagamento de um pedido. Devolve só a situação, sem dados pessoais. */
 export async function GET(req: Request) {
+  if (passouDoLimite(req, "status", 30)) return muitasTentativas();
   const n = new URL(req.url).searchParams.get("n") ?? "";
   if (!/^(MQ|DEMO)-[0-9A-F]{8}$/.test(n)) return Response.json({ erro: "Pedido inválido." }, { status: 400, headers: semCache });
   const token = process.env.MERCADOPAGO_ACCESS_TOKEN;
