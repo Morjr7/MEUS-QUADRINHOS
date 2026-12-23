@@ -1,9 +1,11 @@
 import dados from "@/data/produtos.json";
 import { faixas, nomeDe } from "@/data/taxonomia";
+import { site } from "./site";
 import type { Disponibilidade, Produto } from "./types";
 
 /** Fonte única de produtos. Troque por uma API ou banco sem mexer nos componentes. */
-export const produtos = dados as Produto[];
+// As notas e avaliações do arquivo são fictícias: fora da demonstração elas nunca aparecem.
+export const produtos = site.demo ? (dados as Produto[]) : (dados as Produto[]).map((p) => ({ ...p, nota: 0, avaliacoes: 0 }));
 
 const porSlug = new Map(produtos.map((p) => [p.slug, p]));
 const porId = new Map(produtos.map((p) => [p.id, p]));

@@ -37,8 +37,7 @@ Abra http://localhost:3000. Para produção: `npm run build` e `npm start`.
 1. Entre em [vercel.com](https://vercel.com) com a sua conta do GitHub.
 2. Clique em **Add New > Project**, escolha **MEUS-QUADRINHOS** e clique em **Import**.
 3. Não mude as configurações e clique em **Deploy**. A loja de demonstração já funciona sem nenhuma variável.
-4. Copie o endereço criado e cadastre em **Settings > Environment Variables** como `NEXT_PUBLIC_SITE_URL`.
-5. Em **Deployments**, escolha **Redeploy** para aplicar.
+4. Se usar um domínio próprio, cadastre o endereço em **Settings > Environment Variables** como `NEXT_PUBLIC_SITE_URL` e escolha **Redeploy** em **Deployments**. Sem isso, a loja usa o endereço que a Vercel criou.
 
 O plano gratuito da Vercel é para uso pessoal e não comercial. Para vender, confira o plano adequado.
 
@@ -71,4 +70,4 @@ Sem as variáveis de e-mail, os formulários avisam que a mensagem ainda não fo
 5. Cotação de frete real no lugar da tabela de `comercial.ts`.
 6. Dados da empresa, termos, privacidade e trocas revisados por um profissional.
 7. Licença para usar personagens da Marvel e da DC na logo, nos banners e nas capas (`src/components/arte/Herois.tsx` e `Motivo.tsx`).
-8. `demo: false` em `src/lib/site.ts`. Isso liga a cobrança e libera os buscadores.
+8. `demo: false` em `src/lib/site.ts`. Isso liga a cobrança, libera os buscadores e esconde as notas fictícias.

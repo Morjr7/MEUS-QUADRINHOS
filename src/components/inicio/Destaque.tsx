@@ -19,7 +19,7 @@ export function Destaque({ produto: p }: { produto: Produto }) {
         <div className="rounded-xl bg-ink/85 p-5 sm:p-8 lg:bg-transparent lg:p-0 lg:pl-32">
           <h2 id="destaque" className="titulo text-5xl sm:text-6xl xl:text-7xl"><Link href={`/produto/${p.slug}`} className="hover:text-blue-soft">{p.nome}</Link></h2>
           <p className="mt-3 text-[#d0d0d0]">{p.roteirista === p.ilustrador ? p.roteirista : `${p.roteirista} e ${p.ilustrador}`}</p>
-          <Estrelas nota={p.nota} total={p.avaliacoes} className="mt-3" />
+          <Estrelas nota={p.nota} total={p.avaliacoes || undefined} className="mt-3" />
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#e4e4e4]">{p.descricao}</p>
           <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-5"><Preco produto={p} grande /><div className="flex gap-3"><BotaoCarrinho produto={p} className="min-h-13 px-8 text-base" /><FavoriteButton produto={p} className="size-13" /></div></div>
         </div>
