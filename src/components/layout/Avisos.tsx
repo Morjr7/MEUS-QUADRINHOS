@@ -1,12 +1,14 @@
 "use client";
 import { Check, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { fecharAviso, useAvisos } from "@/lib/store";
 
 export function Avisos() {
   const avisos = useAvisos();
+  const comBarra = usePathname().startsWith("/produto/"); // barra fixa de compra no celular
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-3 sm:left-auto sm:w-96">
+    <div aria-live="polite" className={`pointer-events-none fixed inset-x-4 ${comBarra ? "bottom-[calc(9rem+env(safe-area-inset-bottom))]" : "bottom-[calc(5rem+env(safe-area-inset-bottom))]"} lg:bottom-4 z-50 flex flex-col items-end gap-3 sm:left-auto sm:w-96`}>
       {avisos.map((a) => (
         <div key={a.id} className="aviso pointer-events-auto flex w-full items-start gap-3 rounded-xl border border-blue bg-n2 p-4 shadow-2xl shadow-black">
           <span className="grid size-9 shrink-0 -skew-x-6 place-items-center bg-red"><Check size={20} aria-hidden /></span>

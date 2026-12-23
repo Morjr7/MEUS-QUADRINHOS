@@ -27,35 +27,57 @@ export const normalizar = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 const indice = new Map(
-  produtos.map((p) => [
-    p.id,
-    {
-      nome: normalizar(p.nome),
-      texto: normalizar(
-        [p.nome, p.roteirista, p.ilustrador, nomeDe(p.editora), nomeDe(p.formato),
-          ...p.categorias.map(nomeDe), ...p.personagens.map(nomeDe)].join(" "),
-      ),
-    },
-  ]),
+  produtos.map((p) => {
+    const nome = normalizar(p.nome);
+    const texto = normalizar(
+      [p.nome, p.roteirista, p.ilustrador, nomeDe(p.editora), nomeDe(p.formato),
+        ...p.categorias.map(nomeDe), ...p.personagens.map(nomeDe)].join(" "),
+    );
+    const tudo = `${texto} ${normalizar(p.descricao)}`;
+    return [p.id, { nome, texto, junto: texto.replaceAll(" ", ""), tudo, palavras: [...new Set(tudo.split(" "))] }];
+  }),
 );
 
-/** Relevância da busca; 0 = não corresponde. Todas as palavras digitadas precisam aparecer. */
-function relevancia(p: Produto, termos: string[]) {
-  const { nome, texto } = indice.get(p.id)!;
-  if (!termos.every((t) => texto.includes(t))) return 0;
-  const frase = termos.join(" ");
-  if (nome.startsWith(frase)) return 3;
-  return nome.includes(frase) ? 2 : 1;
-}
+/** Nomes em inglês e apelidos que as pessoas digitam. */
+const sinonimos: [RegExp, string][] = [
+  [/\bspider ?man\b|\bspider\b|\bpeter parker\b/g, "homem aranha"], [/\bhomem morcego\b|\bbruce wayne\b/g, "batman"],
+  [/\bhomem de aco\b|\bclark kent\b|\bsuper homem\b/g, "superman"], [/\bwonder woman\b/g, "mulher maravilha"], [/\bdaredevil\b/g, "demolidor"],
+  [/\biron man\b/g, "homem de ferro"], [/\bcaptain america\b/g, "capitao america"], [/\bavengers\b/g, "vingadores"], [/\bjustice league\b/g, "liga da justica"],
+  [/\bjoker\b/g, "coringa"], [/\bxmen\b|\bwolverine\b/g, "x men"], [/\bvision\b/g, "visao"], [/\binvincible\b/g, "invencivel"], [/\bthe\b/g, ""],
+];
 
+/** Até uma letra trocada, faltando, sobrando ou invertida. */
+function quaseIgual(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (i === a.length && i === b.length) return true;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i)
+    || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+const parecida = (termo: string, palavra: string) =>
+  palavra.startsWith(termo) || (termo.length >= 5 && (quaseIgual(termo, palavra) || quaseIgual(termo, palavra.slice(0, termo.length))));
+
+/**
+ * Procura do mais exato ao mais tolerante e para no primeiro nível com resultado:
+ * título e dados da HQ, sinopse, e por fim palavras com um erro de digitação.
+ */
 export function pesquisar(consulta: string) {
-  const termos = normalizar(consulta).split(" ").filter(Boolean);
-  if (!termos.length) return [];
-  return produtos
-    .map((p) => ({ p, r: relevancia(p, termos) }))
-    .filter((x) => x.r)
-    .sort((a, b) => b.r - a.r || b.p.vendas - a.p.vendas)
-    .map((x) => x.p);
+  let q = normalizar(consulta);
+  if (!q) return [];
+  q = sinonimos.reduce((s, [de, para]) => s.replace(de, para), q).replace(/\s+/g, " ").trim() || q;
+  const termos = q.split(" ");
+  type Entrada = NonNullable<ReturnType<typeof indice.get>>;
+  const niveis: ((x: Entrada) => number)[] = [
+    (x) => (x.nome.startsWith(q) ? 4 : ` ${x.nome}`.includes(` ${q}`) ? 3 : termos.every((t) => x.texto.includes(t)) ? 2 : q.length > 4 && x.junto.includes(q.replaceAll(" ", "")) ? 1 : 0),
+    (x) => (termos.every((t) => ` ${x.tudo}`.includes(` ${t}`)) ? 1 : 0),
+    (x) => (termos.every((t) => x.palavras.some((w) => parecida(t, w))) ? 1 : 0),
+  ];
+  for (const nivel of niveis) {
+    const achados = produtos.map((p) => ({ p, r: nivel(indice.get(p.id)!) })).filter((x) => x.r);
+    if (achados.length) return achados.sort((a, b) => b.r - a.r || b.p.vendas - a.p.vendas).map((x) => x.p);
+  }
+  return [];
 }
 
 export const gruposFiltro = [

@@ -23,21 +23,52 @@ Abra http://localhost:3000. Para produção: `npm run build` e `npm start`.
 | Cores e fontes | `src/app/globals.css` |
 | Busca, filtros e ordenação | `src/lib/catalogo.ts` |
 | Carrinho, favoritos, conta e pedidos | `src/lib/store.ts` |
-| Frete e pagamento | `src/lib/integracoes.ts` |
+| Ajuda, termos e privacidade | `src/data/ajuda.ts` |
+| Frete, cupons, Pix e parcelas | `src/lib/comercial.ts` |
+| Pedido e pagamento (servidor) | `src/app/api/pedidos/route.ts` |
+| Contato e newsletter (servidor) | `src/app/api/contato/route.ts` |
 
 **Capas reais:** coloque a imagem autorizada em `public/capas/` e adicione `"imagens": ["/capas/arquivo.webp"]` ao produto. Ela substitui a arte ilustrativa em todo o site.
+
+**Cupons de exemplo:** `HEROI10` (10% nos produtos) e `FRETEGRATIS` (frete econômico a partir de R$ 100).
+
+## Colocar no ar na Vercel
+
+1. Entre em [vercel.com](https://vercel.com) com a sua conta do GitHub.
+2. Clique em **Add New > Project**, escolha **MEUS-QUADRINHOS** e clique em **Import**.
+3. Não mude as configurações e clique em **Deploy**. A loja de demonstração já funciona sem nenhuma variável.
+4. Copie o endereço criado e cadastre em **Settings > Environment Variables** como `NEXT_PUBLIC_SITE_URL`.
+5. Em **Deployments**, escolha **Redeploy** para aplicar.
+
+O plano gratuito da Vercel é para uso pessoal e não comercial. Para vender, confira o plano adequado.
+
+## Variáveis
+
+A lista está em `.env.example`. No computador, copie para `.env.local`. Nunca envie chaves para o GitHub.
+
+| Variável | Para quê |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Endereço público, usado em links, sitemap e retorno do pagamento |
+| `MERCADOPAGO_ACCESS_TOKEN` | Criar a cobrança no Mercado Pago |
+| `RESEND_API_KEY` | Enviar os e-mails de contato e newsletter |
+| `CONTATO_PARA` | E-mail que recebe as mensagens |
+| `CONTATO_DE` | Remetente, em domínio verificado no Resend |
+
+Sem as variáveis de e-mail, os formulários avisam que a mensagem ainda não foi enviada.
 
 ## O que é demonstração
 
 - Preços, estoque, formatos, notas e etiquetas são fictícios. Os títulos da editora "Independentes" também.
-- Conta, pedidos e avaliações ficam no `localStorage` do navegador. Não há servidor nem banco de dados, e esse login não serve para produção.
-- Frete tem valores fixos. Pagamento, contato e newsletter não enviam nada.
+- Conta, pedidos e avaliações ficam no `localStorage` do navegador. Não há banco de dados, e esse login não serve para produção.
+- O frete tem valores fixos e o pagamento é simulado na página do pedido.
 
-## Antes de abrir a loja
+## Antes de vender de verdade
 
-1. Banco de dados e autenticação no servidor, no lugar de `store.ts`.
-2. Gateway de pagamento e cotação de frete em `integracoes.ts`, com preços recalculados no servidor.
-3. Envio do formulário de contato e da newsletter (procure por `TODO integração`).
-4. Dados editoriais reais: páginas, ISBN, classificação, preços e capas autorizadas.
-5. Revisão jurídica da política de privacidade e de trocas, e do uso de personagens da Marvel e da DC na logo, nos banners e nas capas (`src/components/arte/Herois.tsx` e `Motivo.tsx`).
-6. `NEXT_PUBLIC_SITE_URL` definido e `demo: false` em `src/lib/site.ts`, o que também libera os buscadores.
+1. Dados reais em `produtos.json`: preço, estoque, formato, páginas, ISBN e classificação.
+2. Banco de dados e login no servidor, no lugar de `store.ts`, com baixa de estoque.
+3. Conta no Mercado Pago, `MERCADOPAGO_ACCESS_TOKEN` cadastrado e uma compra de teste completa. A integração ainda não foi testada com uma conta real.
+4. Aviso automático de pagamento (webhook) para atualizar o pedido. Até lá, confira os pagamentos no painel do Mercado Pago.
+5. Cotação de frete real no lugar da tabela de `comercial.ts`.
+6. Dados da empresa, termos, privacidade e trocas revisados por um profissional.
+7. Licença para usar personagens da Marvel e da DC na logo, nos banners e nas capas (`src/components/arte/Herois.tsx` e `Motivo.tsx`).
+8. `demo: false` em `src/lib/site.ts`. Isso liga a cobrança e libera os buscadores.

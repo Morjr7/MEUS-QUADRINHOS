@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { buscarPorId, precoFinal } from "@/lib/catalogo";
 import { acharCupom, calcular, formasPagamento, fretes, validarItens } from "@/lib/comercial";
 import { site } from "@/lib/site";
-import { cepValido, emailValido, ufs } from "@/lib/validar";
+import { cepValido, emailValido, telefoneValido, ufs } from "@/lib/validar";
 
 const erro = (mensagem: string, status = 400) => Response.json({ erro: mensagem }, { status });
 const texto = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -31,13 +31,15 @@ export async function POST(req: Request) {
     cep: texto(e.cep, 9), rua: texto(e.rua), numero: texto(e.numero, 20), complemento: texto(e.complemento),
     bairro: texto(e.bairro), cidade: texto(e.cidade), uf: texto(e.uf, 2),
   };
-  if (!nome || !emailValido(email) || telefone.replace(/\D/g, "").length < 10) return erro("Confira seus dados de identificação.");
+  if (!nome || !emailValido(email) || !telefoneValido(telefone)) return erro("Confira seus dados de identificação.");
   if (!cepValido(endereco.cep) || !endereco.rua || !endereco.numero || !endereco.bairro || !endereco.cidade || !ufs.includes(endereco.uf)) return erro("Confira o endereço de entrega.");
   const envio = fretes.find((f) => f.id === b.envio);
   const pagamento = formasPagamento.find((f) => f.id === b.pagamento);
   if (!envio || !pagamento) return erro("Escolha o envio e o pagamento.");
 
-  const cupom = acharCupom(texto(b.cupom, 30))?.codigo ?? null;
+  const pedido = acharCupom(texto(b.cupom, 30));
+  const produtos = itens.reduce((s, i) => s + precoFinal(buscarPorId(i.id)!) * i.qtd, 0);
+  const cupom = pedido && produtos >= pedido.minimo ? pedido.codigo : null;
   const totais = calcular(itens, { cupom, envio: envio.id, pagamento: pagamento.id });
   const numero = `${site.demo ? "DEMO" : "MQ"}-${randomBytes(4).toString("hex").toUpperCase()}`;
   const resposta = {

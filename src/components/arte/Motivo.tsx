@@ -1,5 +1,6 @@
 import type { Motivo as Nome } from "@/lib/types";
 import { Batman, HomemAranha, Superman } from "./Herois";
+import { MotivoExtra } from "./MotivosExtras";
 import { espiral, estouro, janelas, predios, raios } from "./tracos";
 
 export interface Cores { fundo: string; forma: string; destaque: string; tinta: string }
@@ -291,5 +292,7 @@ export function Motivo({ nome, c }: { nome: Nome; c: Cores }) {
           <path d="M112 352V392M131 354V392M150 354V392M169 354V392M188 352V392" stroke={c.tinta} strokeWidth="6" />
         </g>
       );
+    default:
+      return <MotivoExtra nome={nome} c={c} />;
   }
 }

@@ -6,6 +6,7 @@ import { Quantidade } from "@/components/produto/Quantidade";
 import { Vazio } from "@/components/ui/basicos";
 import { nomeDe } from "@/data/taxonomia";
 import { moeda, precoFinal } from "@/lib/catalogo";
+import { validarItens } from "@/lib/comercial";
 import { cupomAtivo, maximo, mudarQtd, remover, useCarrinho, usePronto } from "@/lib/store";
 import { CampoCupom, FreteGratis, Linhas, useTotais } from "./Resumo";
 
@@ -14,6 +15,7 @@ export function ShoppingCart() {
   const { itens } = useCarrinho();
   const cupom = cupomAtivo.use();
   const t = useTotais();
+  const problema = validarItens(itens.map(({ id, qtd }) => ({ id, qtd })));
   if (!pronto) return <div role="status" className="caixa py-12"><span className="sr-only">Carregando carrinho</span><div className="pulsa h-72 rounded-xl bg-n3" /></div>;
   if (!itens.length) return <Vazio titulo="Seu carrinho está vazio" texto="Escolha uma história no catálogo e ela aparece aqui."><Link href="/catalogo" className="btn">Explorar catálogo</Link></Vazio>;
   return (
@@ -37,7 +39,7 @@ export function ShoppingCart() {
       </ul>
       <aside aria-label="Resumo do pedido" className="painel p-6 lg:sticky lg:top-40">
         <h2 className="titulo mb-5 text-3xl">Resumo</h2><div className="mb-6 space-y-5"><FreteGratis t={t} /><CampoCupom t={t} /></div><Linhas t={t} cupom={cupom} />
-        <Link href="/checkout" className="btn mt-6 min-h-13 w-full text-base">Finalizar compra</Link>
+        {problema ? <p role="alert" className="mt-6 rounded-lg border border-red bg-red/15 p-3 text-sm">{problema} Ajuste ou remova o item para continuar.</p> : <Link href="/checkout" className="btn mt-6 min-h-13 w-full text-base">Finalizar compra</Link>}
         <Link href="/catalogo" className="btn-linha mt-3 w-full">Continuar comprando</Link>
       </aside>
     </div>

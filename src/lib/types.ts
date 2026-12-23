@@ -2,7 +2,8 @@ export type Motivo =
   | "cidade" | "espiral" | "mascara" | "raio" | "espada" | "planeta" | "olho"
   | "explosao" | "onda" | "montanha" | "chama" | "capa" | "teia" | "cristal" | "janela" | "caveira"
   | "aranha" | "morcego" | "superman" | "escudo" | "martelo" | "ferro" | "garras" | "amazona"
-  | "demolidor" | "joias" | "rorschach" | "fawkes" | "coringa";
+  | "demolidor" | "joias" | "rorschach" | "fawkes" | "coringa"
+  | "hulk" | "pantera" | "wolverine" | "deadpool" | "flash" | "lanterna" | "visao" | "alien" | "palha" | "ninja" | "motosserra" | "sonho" | "caderno" | "capsula" | "tridente" | "capitao" | "warlock" | "diabo" | "surfista" | "coruja" | "esferas" | "luto" | "elektra" | "carta" | "pegaso" | "tita" | "espiao";
 
 export type Tinta = "vermelho" | "azul" | "preto" | "papel" | "duo" | "noite";
 

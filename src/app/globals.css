@@ -34,6 +34,11 @@
 @utility titulo { font-family: var(--font-display); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; }
 @utility caixa { width: 100%; max-width: 1580px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2.25rem); }
 
+@layer base {
+  body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  @media (width >= 64rem) { body { padding-bottom: 0; } }
+}
+
 @layer components {
   .btn {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-red px-5 text-sm font-semibold text-white transition-colors duration-200;

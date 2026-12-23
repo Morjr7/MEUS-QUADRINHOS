@@ -52,7 +52,10 @@ export function PaginaPedido() {
 
 function Pagar({ p }: { p: Pedido }) {
   const [indo, setIndo] = useState(false);
-  if (!site.demo) return <p className="painel p-5">Assim que o pagamento for confirmado pelo provedor, você recebe um e-mail dele com o comprovante.</p>;
+  if (!site.demo) return (
+    <section className="painel p-5"><h3 className="titulo text-3xl">Pagamento</h3><p className="mt-3">Assim que o provedor confirmar o pagamento, você recebe um e-mail dele com o comprovante.</p>
+      {p.link && <a href={p.link} className="btn mt-4">Ir para o pagamento</a>}</section>
+  );
   const codigo = `DEMONSTRACAO-SEM-VALOR-${p.numero}`;
   const copiar = () => navigator.clipboard?.writeText(codigo).then(() => avisar({ texto: "Código copiado", detalhe: "É só um exemplo: não serve para pagar." }), () => avisar({ texto: "Não deu para copiar", detalhe: "Selecione o código e copie manualmente." }));
   const Icone = { pix: QrCode, cartao: CreditCard, boleto: Barcode }[p.pagamento];

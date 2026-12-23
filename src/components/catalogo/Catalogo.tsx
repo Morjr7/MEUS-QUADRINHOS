@@ -1,7 +1,7 @@
 "use client";
-import { Filter, FunnelX, LayoutGrid, List, X } from "lucide-react";
+import { Filter, FunnelX, LayoutGrid, List, Plus, Search, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { startTransition, useMemo, useOptimistic, useRef, useState } from "react";
+import { startTransition, useEffect, useMemo, useOptimistic, useRef, useState } from "react";
 import { ProductGrid } from "@/components/produto/ProductCard";
 import { Gaveta } from "@/components/ui/Gaveta";
 import { Vazio } from "@/components/ui/basicos";
@@ -19,24 +19,27 @@ export function Catalogo() {
   const topo = useRef<HTMLDivElement>(null);
   const [gaveta, setGaveta] = useState(false);
   const f = useMemo(() => lerFiltros(sp), [sp]);
-  const ordem = ordens.some((o) => o.id === sp.get("ordem")) ? sp.get("ordem")! : "mais-vendidos";
+  const ordem = ordens.some((o) => o.id === sp.get("ordem")) ? sp.get("ordem")! : f.q ? "relevancia" : "mais-vendidos";
   const lista = sp.get("ver") === "lista";
-  const resultado = useMemo(() => ordenar(filtrar(f), ordem), [f, ordem]);
+  const resultado = useMemo(() => ordem === "relevancia" ? filtrar(f) : ordenar(filtrar(f), ordem), [f, ordem]);
   const paginas = Math.max(1, Math.ceil(resultado.length / POR_PAGINA));
   const pagina = Math.min(paginas, Math.max(1, Math.trunc(Number(sp.get("pagina"))) || 1));
-  const visiveis = resultado.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
+  /** "Carregar mais" soma páginas: mostra de `de` até `pagina`. */
+  const de = Math.min(pagina, Math.max(1, Math.trunc(Number(sp.get("de"))) || pagina));
+  const visiveis = resultado.slice((de - 1) * POR_PAGINA, pagina * POR_PAGINA);
 
-  const navegar = (novo: string) =>
+  const navegar = (novo: string, trocar = false) =>
     startTransition(() => {
       setQs(novo);
-      window.history.pushState(null, "", novo ? `/catalogo?${novo}` : "/catalogo");
+      window.history[trocar ? "replaceState" : "pushState"](null, "", novo ? `/catalogo?${novo}` : "/catalogo");
     });
   /** Atualiza a URL sem recarregar. Mudar filtro sempre volta à página 1. */
-  const mudar: Mudar = (m) => {
+  const mudar = (m: Parameters<Mudar>[0], trocar = false) => {
     const n = new URLSearchParams(sp);
     n.delete("pagina");
+    n.delete("de");
     for (const [k, v] of Object.entries(m)) if (v) n.set(k, v); else n.delete(k);
-    navegar(n.toString().replaceAll("%2C", ","));
+    navegar(n.toString().replaceAll("%2C", ","), trocar);
   };
   const limpar = () => navegar("");
 
@@ -60,16 +63,17 @@ export function Catalogo() {
         <div className="gap-6 bg-ink lg:grid lg:grid-cols-[272px_minmax(0,1fr)]">
           <aside aria-label="Filtros" className="hidden self-start rounded-b-xl border border-t-0 border-blue bg-n1 p-5 lg:block">
             <h2 className="titulo mb-3 flex items-center gap-3 border-b border-[#3d3d3d] pb-4 text-3xl"><Filter size={26} fill="currentColor" aria-hidden className="text-red" /> Filtros</h2>
-            <ProductFilters f={f} mudar={mudar} />
+            <ProductFilters f={f} mudar={(m) => mudar(m)} />
             <div className="mt-3">{botaoLimpar}</div>
           </aside>
 
           <div ref={topo} className="min-w-0 scroll-mt-36 px-0 py-5 pb-14 sm:px-4 lg:pl-0">
-            <div className="flex flex-wrap items-center gap-3">
-              <p role="status" className="mr-auto max-sm:w-full">Exibindo <strong>{visiveis.length}</strong> de <strong>{resultado.length}</strong> {resultado.length === 1 ? "produto" : "produtos"}</p>
-              <button type="button" onClick={() => setGaveta(true)} className="btn-linha px-4 lg:hidden"><Filter size={17} aria-hidden /> Filtros{chips.length > 0 && ` (${chips.length})`}</button>
-              <label className="flex items-center gap-3 text-sm max-sm:flex-1"><span className="max-md:sr-only">Ordenar por:</span>
-                <select value={ordem} onChange={(e) => mudar({ ordem: e.target.value })} className="campo sm:w-auto sm:pr-8">{ordens.map((o) => <option key={o.id} value={o.id}>{o.nome}</option>)}</select>
+            <BuscaCatalogo q={f.q} buscar={(q) => mudar({ q: q || null }, true)} />
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <p role="status" className="mr-auto max-sm:basis-[calc(100%-7.5rem)]">Exibindo <strong>{visiveis.length}</strong> de <strong>{resultado.length}</strong> {resultado.length === 1 ? "produto" : "produtos"}</p>
+              <button type="button" onClick={() => setGaveta(true)} className="btn-linha px-4 max-sm:order-2 lg:hidden"><Filter size={17} aria-hidden /> Filtros{chips.length > 0 && ` (${chips.length})`}</button>
+              <label className="flex items-center gap-3 text-sm max-sm:order-2 max-sm:flex-1"><span className="max-md:sr-only">Ordenar por:</span>
+                <select value={ordem} onChange={(e) => mudar({ ordem: e.target.value === "relevancia" ? null : e.target.value })} className="campo sm:w-auto sm:pr-8">{f.q && <option value="relevancia">Mais relevantes</option>}{ordens.map((o) => <option key={o.id} value={o.id}>{o.nome}</option>)}</select>
               </label>
               <div className="flex gap-2" role="group" aria-label="Modo de exibição">
                 <button type="button" aria-pressed={!lista} aria-label="Ver em grade" onClick={() => mudar({ ver: null })} className={botaoVer(!lista)}><LayoutGrid size={20} aria-hidden /></button>
@@ -90,6 +94,9 @@ export function Catalogo() {
                 </Vazio>
               )}
             </div>
+            {pagina < paginas && (
+              <div className="mt-8 text-center"><button type="button" onClick={() => mudar({ de: String(de), pagina: String(pagina + 1) }, true)} className="btn-linha min-h-13 px-8 text-base"><Plus size={18} aria-hidden /> Carregar mais {Math.min(POR_PAGINA, resultado.length - pagina * POR_PAGINA)} HQs</button></div>
+            )}
             <Pagination pagina={pagina} total={paginas} ir={(n) => { mudar({ pagina: n > 1 ? String(n) : null }); topo.current?.scrollIntoView(); }} />
           </div>
         </div>
@@ -99,8 +106,27 @@ export function Catalogo() {
           <button type="button" onClick={limpar} disabled={!chips.length} className="btn-linha px-2 disabled:opacity-40">Limpar filtros</button>
           <button type="button" onClick={() => setGaveta(false)} className="btn px-2">Ver {resultado.length} {resultado.length === 1 ? "HQ" : "HQs"}</button>
         </div>}>
-        <ProductFilters f={f} mudar={mudar} />
+        <ProductFilters f={f} mudar={(m) => mudar(m)} />
       </Gaveta>
     </div>
+  );
+}
+
+/** Busca dentro do catálogo, somada aos filtros. Atualiza enquanto a pessoa digita. */
+function BuscaCatalogo({ q, buscar }: { q: string; buscar: (q: string) => void }) {
+  const campo = useRef<HTMLInputElement>(null);
+  const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const ultima = useRef(buscar);
+  useEffect(() => { ultima.current = buscar; });
+  useEffect(() => () => clearTimeout(espera.current), []);
+  // Acompanha mudanças vindas de fora (limpar filtros, voltar), sem atrapalhar quem está digitando.
+  useEffect(() => { if (campo.current && document.activeElement !== campo.current) campo.current.value = q; }, [q]);
+  const agora = () => { clearTimeout(espera.current); ultima.current(campo.current!.value.trim()); };
+  return (
+    <form role="search" aria-label="Buscar no catálogo" onSubmit={(e) => { e.preventDefault(); agora(); }} className="relative">
+      <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-blue-soft" />
+      <input ref={campo} type="search" defaultValue={q} aria-label="Buscar dentro do catálogo" placeholder="Filtrar por título, autor ou personagem" autoComplete="off" enterKeyHint="search"
+        onChange={() => { clearTimeout(espera.current); espera.current = setTimeout(agora, 300); }} className="campo pl-10!" />
+    </form>
   );
 }

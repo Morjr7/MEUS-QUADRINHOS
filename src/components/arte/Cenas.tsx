@@ -1,7 +1,7 @@
 import { Batman, HomemAranha, Superman } from "./Herois";
 import { estouro, janelas, predios, raios } from "./tracos";
 
-const V = "#e62429", A = "#0476bc";
+const V = "#e62429", A = "#0476bc", K = "#000";
 
 /** Espadachim em silhueta. Área 400 × 420. */
 export function Espadachim() {
@@ -99,18 +99,23 @@ export function CenaHeroi({ cena }: { cena: Cena }) {
 }
 
 /** Faixa do cabeçalho e dos banners internos. */
+/** Desenhada em px e presa à direita do conteúdo: os rostos caem sempre no espaço livre entre busca e botões. */
 export function FaixaTopo() {
   return (
-    <svg viewBox="0 0 1600 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden="true">
-      <path d="M690 0H1230L1080 190H610Z" fill={A} />
-      <path d="M690 0H880L760 190H610Z" fill="url(#pt-preto)" opacity=".8" />
-      <path d="M930 0H948L850 190H812ZM760 0H768L700 190H680Z" fill="#000" />
-      <path d="M1230 0H1600V190H1080Z" fill={V} />
-      <path d="M1230 0H1262L1130 190H1080Z" fill="#000" />
-      <path d="M1420 0H1600V190H1500Z" fill="url(#pt-preto)" opacity=".6" />
-      <g transform="translate(1004 22) scale(.55)"><Batman /></g>
-      <g transform="translate(1262 -30) scale(.68)"><HomemAranha /></g>
-    </svg>
+    <div className="caixa absolute inset-0" aria-hidden="true">
+      <div className="relative h-full">
+        <svg viewBox="0 0 900 176" width="900" height="176" className="absolute top-0 right-0 overflow-visible">
+          <path d="M300 0H640L560 176H190Z" fill={A} />
+          <path d="M300 0H440L330 176H190Z" fill="url(#pt-preto)" opacity=".8" />
+          <path d="M452 0H468L386 176H354Z" fill={K} />
+          <path d="M620 0H2400V176H530Z" fill={V} />
+          <path d="M620 0H640L560 176H530Z" fill={K} />
+          <path d="M850 0H2400V176H900Z" fill="url(#pt-preto)" opacity=".6" />
+          <g transform="translate(352 12) scale(.46)"><Batman /></g>
+          <g transform="translate(632 -8) scale(.52)"><HomemAranha /></g>
+        </svg>
+      </div>
+    </div>
   );
 }
 

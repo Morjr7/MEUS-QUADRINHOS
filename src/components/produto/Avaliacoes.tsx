@@ -17,6 +17,9 @@ export function Avaliacoes({ produto: p }: { produto: Produto }) {
       <div>
         <h2 id="av" className="titulo text-4xl">Avaliações</h2>
         {p.nota > 0 ? <><p className="titulo mt-4 text-7xl">{p.nota.toLocaleString("pt-BR", { minimumFractionDigits: 1 })}</p><Estrelas nota={p.nota} total={p.avaliacoes} className="mt-2" /><p className="mt-2 text-sm text-mute">Nota de demonstração, sem relação com vendas reais.</p></> : <p className="mt-3 text-mute">Este título ainda não tem nota.</p>}
+      
+        {lista.length > 0 && <div className="mt-6"><h3 className="text-sm font-semibold">Avaliações feitas neste navegador</h3><ul className="mt-2 space-y-1.5">{[5, 4, 3, 2, 1].map((n) => { const q = lista.filter((a) => a.nota === n).length; return (
+          <li key={n} className="flex items-center gap-3 text-sm tabular-nums"><span className="w-20">{n} {n > 1 ? "estrelas" : "estrela"}</span><span aria-hidden="true" className="h-2 flex-1 -skew-x-12 bg-n6"><span className="block h-full bg-red" style={{ width: `${(q / lista.length) * 100}%` }} /></span><span className="w-5 text-right">{q}</span></li>); })}</ul></div>}
       </div>
       <div className="space-y-6">
         {conta ? (

@@ -198,7 +198,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "olho",
+      "motivo": "sonho",
       "tinta": "noite"
     }
   },
@@ -289,8 +289,8 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "onda",
-      "tinta": "vermelho"
+      "motivo": "palha",
+      "tinta": "azul"
     }
   },
   {
@@ -320,8 +320,8 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "explosao",
-      "tinta": "vermelho"
+      "motivo": "capsula",
+      "tinta": "preto"
     }
   },
   {
@@ -467,7 +467,8 @@
     "personagens": [
       "superman",
       "liga-da-justica",
-      "universo-dc"
+      "universo-dc",
+      "mulher-maravilha"
     ],
     "descricao": "Em um futuro dominado por meta-humanos sem limites, Superman deixa o exílio para tentar conter uma geração que perdeu o rumo.",
     "formato": "capa-dura",
@@ -570,7 +571,9 @@
     "personagens": [
       "superman",
       "liga-da-justica",
-      "universo-dc"
+      "universo-dc",
+      "flash",
+      "mulher-maravilha"
     ],
     "descricao": "Uma onda de antimatéria devora universos inteiros. Heróis de todas as Terras se unem em uma batalha que redefiniu a continuidade da DC.",
     "formato": "box",
@@ -605,7 +608,8 @@
     ],
     "personagens": [
       "liga-da-justica",
-      "universo-dc"
+      "universo-dc",
+      "mulher-maravilha"
     ],
     "descricao": "A princesa Diana deixa Themyscira rumo ao mundo dos homens para impedir os planos de Ares, em uma origem fortemente ligada à mitologia grega.",
     "formato": "encadernado",
@@ -639,7 +643,11 @@
     "personagens": [
       "batman",
       "liga-da-justica",
-      "universo-dc"
+      "universo-dc",
+      "mulher-maravilha",
+      "aquaman",
+      "flash",
+      "lanterna-verde"
     ],
     "descricao": "Ra's al Ghul derruba a Liga da Justiça usando planos de contingência criados por alguém de dentro da própria equipe: Batman.",
     "formato": "encadernado",
@@ -707,7 +715,8 @@
     ],
     "personagens": [
       "x-men",
-      "universo-marvel"
+      "universo-marvel",
+      "wolverine"
     ],
     "descricao": "Em um futuro onde mutantes são caçados por Sentinelas, a consciência de Kitty Pryde volta no tempo para impedir o assassinato que deu início a tudo.",
     "formato": "edicao-unica",
@@ -772,7 +781,9 @@
     "personagens": [
       "homem-aranha",
       "vingadores",
-      "universo-marvel"
+      "universo-marvel",
+      "homem-de-ferro",
+      "capitao-america"
     ],
     "descricao": "Uma lei obriga super-humanos a se registrarem no governo. Homem de Ferro e Capitão América lideram lados opostos do conflito.",
     "formato": "encadernado",
@@ -788,7 +799,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "ferro",
+      "motivo": "capitao",
       "tinta": "duo"
     }
   },
@@ -807,7 +818,9 @@
     ],
     "personagens": [
       "vingadores",
-      "universo-marvel"
+      "universo-marvel",
+      "thor",
+      "hulk"
     ],
     "descricao": "Com as seis Joias do Infinito reunidas em sua manopla, Thanos se torna praticamente um deus, e os heróis da Terra precisam enfrentá-lo.",
     "formato": "box",
@@ -875,7 +888,9 @@
     ],
     "personagens": [
       "vingadores",
-      "universo-marvel"
+      "universo-marvel",
+      "capitao-america",
+      "thor"
     ],
     "descricao": "Uma versão contemporânea dos Vingadores, montada pelo governo como força militar em um mundo que desconfia de seus heróis.",
     "formato": "encadernado",
@@ -941,7 +956,8 @@
     ],
     "personagens": [
       "vingadores",
-      "universo-marvel"
+      "universo-marvel",
+      "thor"
     ],
     "descricao": "Três versões de Thor, em épocas diferentes, cruzam o caminho de Gorr, um assassino que jurou exterminar todos os deuses.",
     "formato": "encadernado",
@@ -991,8 +1007,8 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "janela",
-      "tinta": "vermelho"
+      "motivo": "visao",
+      "tinta": "preto"
     }
   },
   {
@@ -1021,7 +1037,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "espiral",
+      "motivo": "ninja",
       "tinta": "vermelho"
     }
   },
@@ -1083,8 +1099,8 @@
     "lancamento": true,
     "ficticio": false,
     "arte": {
-      "motivo": "caveira",
-      "tinta": "vermelho"
+      "motivo": "motosserra",
+      "tinta": "azul"
     }
   },
   {
@@ -1236,7 +1252,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "caveira",
+      "motivo": "caderno",
       "tinta": "papel"
     }
   },
@@ -1358,7 +1374,7 @@
     "lancamento": false,
     "ficticio": false,
     "arte": {
-      "motivo": "chama",
+      "motivo": "diabo",
       "tinta": "duo"
     }
   },
@@ -1728,6 +1744,1000 @@
     "ficticio": true,
     "arte": {
       "motivo": "explosao",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 55,
+    "slug": "alien-volume-1",
+    "nome": "Alien: Volume 1",
+    "editora": "marvel",
+    "roteirista": "Phillip Kennedy Johnson",
+    "ilustrador": "Salvador Larroca",
+    "ano": 2021,
+    "categorias": [
+      "terror",
+      "ficcao-cientifica",
+      "suspense"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "Aposentado da Weyland-Yutani, o chefe de segurança Gabriel Cruz precisa voltar à estação onde quase perdeu a vida quando o próprio filho a coloca em perigo.",
+    "formato": "encadernado",
+    "preco": 89.9,
+    "estoque": 22,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 81,
+    "vendas": 298,
+    "chegada": 203,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": false,
+    "arte": {
+      "motivo": "alien",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 56,
+    "slug": "warlock-renascimento",
+    "nome": "Warlock: Renascimento",
+    "editora": "marvel",
+    "roteirista": "Ron Marz",
+    "ilustrador": "Ron Lim",
+    "ano": 2023,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "aventura"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "Um novo ser, criado para ser a versão aperfeiçoada de Adam Warlock, surge para tomar o lugar dele. O herói cósmico precisa provar por que ainda é necessário.",
+    "formato": "encadernado",
+    "preco": 84.9,
+    "estoque": 18,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 53,
+    "vendas": 329,
+    "chegada": 202,
+    "maisVendido": false,
+    "lancamento": true,
+    "ficticio": false,
+    "arte": {
+      "motivo": "warlock",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 57,
+    "slug": "homem-aranha-tormento",
+    "nome": "Homem-Aranha: Tormento",
+    "editora": "marvel",
+    "roteirista": "Todd McFarlane",
+    "ilustrador": "Todd McFarlane",
+    "ano": 1990,
+    "categorias": [
+      "super-herois",
+      "suspense",
+      "terror"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "universo-marvel"
+    ],
+    "descricao": "O Lagarto está mais feroz do que nunca, controlado por uma força sinistra. O primeiro arco da revista escrita e desenhada por Todd McFarlane.",
+    "formato": "encadernado",
+    "preco": 69.9,
+    "estoque": 15,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 86,
+    "vendas": 317,
+    "chegada": 57,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "aranha",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 58,
+    "slug": "homem-aranha-de-volta-ao-preto",
+    "nome": "Homem-Aranha: De Volta ao Preto",
+    "editora": "marvel",
+    "roteirista": "J. Michael Straczynski",
+    "ilustrador": "Ron Garney",
+    "ano": 2007,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "homem-aranha",
+      "universo-marvel"
+    ],
+    "descricao": "Com tia May entre a vida e a morte, Peter Parker volta a vestir o uniforme preto e caça os responsáveis pelo atentado.",
+    "formato": "encadernado",
+    "preco": 64.9,
+    "precoPromocional": 54.9,
+    "estoque": 13,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 83,
+    "vendas": 26,
+    "chegada": 58,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "teia",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 59,
+    "slug": "batman-a-corte-das-corujas",
+    "nome": "Batman: A Corte das Corujas",
+    "editora": "dc-comics",
+    "roteirista": "Scott Snyder",
+    "ilustrador": "Greg Capullo",
+    "ano": 2011,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "batman",
+      "universo-dc"
+    ],
+    "descricao": "Batman acredita conhecer cada canto de Gotham. Até descobrir que uma sociedade secreta controla a cidade há séculos.",
+    "formato": "capa-dura",
+    "preco": 89.9,
+    "estoque": 24,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 39,
+    "vendas": 302,
+    "chegada": 59,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "coruja",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 60,
+    "slug": "batman-silencio",
+    "nome": "Batman: Silêncio",
+    "editora": "dc-comics",
+    "roteirista": "Jeph Loeb",
+    "ilustrador": "Jim Lee",
+    "ano": 2002,
+    "categorias": [
+      "super-herois",
+      "suspense"
+    ],
+    "personagens": [
+      "batman",
+      "universo-dc"
+    ],
+    "descricao": "Um inimigo de rosto enfaixado conhece os segredos de Bruce Wayne e usa toda a galeria de vilões contra ele.",
+    "formato": "capa-dura",
+    "preco": 149.9,
+    "precoPromocional": 127.9,
+    "estoque": 11,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 30,
+    "vendas": 387,
+    "chegada": 60,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "morcego",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 61,
+    "slug": "superman-o-legado-das-estrelas",
+    "nome": "Superman: O Legado das Estrelas",
+    "editora": "dc-comics",
+    "roteirista": "Mark Waid",
+    "ilustrador": "Leinil Francis Yu",
+    "ano": 2003,
+    "categorias": [
+      "super-herois",
+      "aventura"
+    ],
+    "personagens": [
+      "superman",
+      "universo-dc"
+    ],
+    "descricao": "A origem do Homem de Aço recontada: o jovem Clark Kent viaja pelo mundo em busca do seu lugar antes de se tornar Superman.",
+    "formato": "encadernado",
+    "preco": 94.9,
+    "estoque": 10,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 75,
+    "vendas": 448,
+    "chegada": 61,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "superman",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 62,
+    "slug": "a-morte-do-superman",
+    "nome": "A Morte do Superman",
+    "editora": "dc-comics",
+    "roteirista": "Dan Jurgens e outros",
+    "ilustrador": "Dan Jurgens e outros",
+    "ano": 1992,
+    "categorias": [
+      "super-herois",
+      "colecionaveis"
+    ],
+    "personagens": [
+      "superman",
+      "liga-da-justica",
+      "universo-dc"
+    ],
+    "descricao": "Apocalypse avança destruindo tudo no caminho, e só um herói pode detê-lo. A batalha em Metrópolis que parou o mundo dos quadrinhos.",
+    "formato": "box",
+    "preco": 189.9,
+    "estoque": 5,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 56,
+    "vendas": 347,
+    "chegada": 62,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "luto",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 63,
+    "slug": "homem-de-ferro-o-demonio-na-garrafa",
+    "nome": "Homem de Ferro: O Demônio na Garrafa",
+    "editora": "marvel",
+    "roteirista": "David Michelinie e Bob Layton",
+    "ilustrador": "John Romita Jr.",
+    "ano": 1979,
+    "categorias": [
+      "super-herois"
+    ],
+    "personagens": [
+      "homem-de-ferro",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Tony Stark enfrenta o adversário mais difícil da sua vida: a dependência do álcool. Uma das histórias mais marcantes do herói.",
+    "formato": "encadernado",
+    "preco": 74.9,
+    "estoque": 12,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 35,
+    "vendas": 345,
+    "chegada": 63,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "ferro",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 64,
+    "slug": "homem-de-ferro-extremis",
+    "nome": "Homem de Ferro: Extremis",
+    "editora": "marvel",
+    "roteirista": "Warren Ellis",
+    "ilustrador": "Adi Granov",
+    "ano": 2005,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "homem-de-ferro",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Uma tecnologia capaz de reescrever o corpo humano cai em mãos erradas, e Tony Stark precisa se reinventar para vencê-la.",
+    "formato": "capa-dura",
+    "preco": 79.9,
+    "precoPromocional": 67.9,
+    "estoque": 14,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 72,
+    "vendas": 219,
+    "chegada": 64,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "ferro",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 65,
+    "slug": "capitao-america-o-soldado-invernal",
+    "nome": "Capitão América: O Soldado Invernal",
+    "editora": "marvel",
+    "roteirista": "Ed Brubaker",
+    "ilustrador": "Steve Epting",
+    "ano": 2005,
+    "categorias": [
+      "super-herois",
+      "suspense",
+      "aventura"
+    ],
+    "personagens": [
+      "capitao-america",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Um assassino lendário da Guerra Fria ressurge, e Steve Rogers descobre que ele pode ser alguém que julgava morto.",
+    "formato": "capa-dura",
+    "preco": 109.9,
+    "estoque": 16,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 14,
+    "vendas": 101,
+    "chegada": 65,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "capitao",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 66,
+    "slug": "pantera-negra-uma-nacao-sob-nossos-pes",
+    "nome": "Pantera Negra: Uma Nação Sob Nossos Pés",
+    "editora": "marvel",
+    "roteirista": "Ta-Nehisi Coates",
+    "ilustrador": "Brian Stelfreeze",
+    "ano": 2016,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "pantera-negra",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Wakanda está à beira de uma revolução. T'Challa precisa descobrir que tipo de rei seu povo ainda aceita.",
+    "formato": "encadernado",
+    "preco": 69.9,
+    "estoque": 19,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 44,
+    "vendas": 419,
+    "chegada": 66,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "pantera",
+      "tinta": "duo"
+    }
+  },
+  {
+    "id": 67,
+    "slug": "planeta-hulk",
+    "nome": "Planeta Hulk",
+    "editora": "marvel",
+    "roteirista": "Greg Pak",
+    "ilustrador": "Carlo Pagulayan",
+    "ano": 2006,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "aventura"
+    ],
+    "personagens": [
+      "hulk",
+      "vingadores",
+      "universo-marvel"
+    ],
+    "descricao": "Exilado da Terra pelos próprios heróis, Hulk cai em um mundo brutal, vira gladiador e lidera uma revolta.",
+    "formato": "capa-dura",
+    "preco": 129.9,
+    "precoPromocional": 109.9,
+    "estoque": 9,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 40,
+    "vendas": 262,
+    "chegada": 67,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "hulk",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 68,
+    "slug": "hulk-cinza",
+    "nome": "Hulk: Cinza",
+    "editora": "marvel",
+    "roteirista": "Jeph Loeb",
+    "ilustrador": "Tim Sale",
+    "ano": 2003,
+    "categorias": [
+      "super-herois"
+    ],
+    "personagens": [
+      "hulk",
+      "universo-marvel"
+    ],
+    "descricao": "Bruce Banner relembra seus primeiros dias como o monstro cinzento e o que sentia por Betty Ross.",
+    "formato": "capa-dura",
+    "preco": 79.9,
+    "estoque": 8,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 60,
+    "vendas": 222,
+    "chegada": 68,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "hulk",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 69,
+    "slug": "eu-wolverine",
+    "nome": "Eu, Wolverine",
+    "editora": "marvel",
+    "roteirista": "Chris Claremont",
+    "ilustrador": "Frank Miller",
+    "ano": 1982,
+    "categorias": [
+      "super-herois",
+      "aventura"
+    ],
+    "personagens": [
+      "wolverine",
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Logan vai ao Japão atrás de Mariko, a mulher que ama, e enfrenta a honra, a Yakuza e o próprio lado selvagem.",
+    "formato": "capa-dura",
+    "preco": 64.9,
+    "estoque": 21,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 23,
+    "vendas": 469,
+    "chegada": 69,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "wolverine",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 70,
+    "slug": "wolverine-arma-x",
+    "nome": "Wolverine: Arma X",
+    "editora": "marvel",
+    "roteirista": "Barry Windsor-Smith",
+    "ilustrador": "Barry Windsor-Smith",
+    "ano": 1991,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "terror"
+    ],
+    "personagens": [
+      "wolverine",
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Sequestrado por um programa secreto, Logan tem o esqueleto revestido de adamantium em um experimento que foge do controle.",
+    "formato": "capa-dura",
+    "preco": 74.9,
+    "estoque": 7,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 18,
+    "vendas": 38,
+    "chegada": 70,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "garras",
+      "tinta": "preto"
+    }
+  },
+  {
+    "id": 71,
+    "slug": "wolverine-o-velho-logan",
+    "nome": "Wolverine: O Velho Logan",
+    "editora": "marvel",
+    "roteirista": "Mark Millar",
+    "ilustrador": "Steve McNiven",
+    "ano": 2008,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "aventura"
+    ],
+    "personagens": [
+      "wolverine",
+      "x-men",
+      "universo-marvel"
+    ],
+    "descricao": "Cinquenta anos depois da vitória dos vilões, um Logan que jurou não lutar mais cruza os Estados Unidos ao lado do Gavião Arqueiro.",
+    "formato": "encadernado",
+    "preco": 99.9,
+    "precoPromocional": 84.9,
+    "estoque": 17,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 69,
+    "vendas": 131,
+    "chegada": 71,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "wolverine",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 72,
+    "slug": "deadpool-mata-o-universo-marvel",
+    "nome": "Deadpool Mata o Universo Marvel",
+    "editora": "marvel",
+    "roteirista": "Cullen Bunn",
+    "ilustrador": "Dalibor Talajic",
+    "ano": 2012,
+    "categorias": [
+      "super-herois",
+      "terror"
+    ],
+    "personagens": [
+      "deadpool",
+      "universo-marvel"
+    ],
+    "descricao": "Algo se quebra na mente de Deadpool, e ele decide eliminar todos os heróis e vilões, um por um.",
+    "formato": "encadernado",
+    "preco": 54.9,
+    "estoque": 26,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 61,
+    "vendas": 418,
+    "chegada": 72,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "deadpool",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 73,
+    "slug": "flash-ponto-de-ignicao",
+    "nome": "Flash: Ponto de Ignição",
+    "editora": "dc-comics",
+    "roteirista": "Geoff Johns",
+    "ilustrador": "Andy Kubert",
+    "ano": 2011,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "flash",
+      "liga-da-justica",
+      "universo-dc"
+    ],
+    "descricao": "Barry Allen acorda em um mundo sem Liga da Justiça, no qual a mãe está viva e ele nunca se tornou o Flash.",
+    "formato": "encadernado",
+    "preco": 79.9,
+    "estoque": 20,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 59,
+    "vendas": 279,
+    "chegada": 73,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "flash",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 74,
+    "slug": "lanterna-verde-renascimento",
+    "nome": "Lanterna Verde: Renascimento",
+    "editora": "dc-comics",
+    "roteirista": "Geoff Johns",
+    "ilustrador": "Ethan Van Sciver",
+    "ano": 2004,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica"
+    ],
+    "personagens": [
+      "lanterna-verde",
+      "liga-da-justica",
+      "universo-dc"
+    ],
+    "descricao": "Hal Jordan volta para enfrentar a entidade do medo que o corrompeu e recuperar seu lugar na Tropa.",
+    "formato": "encadernado",
+    "preco": 74.9,
+    "estoque": 13,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 79,
+    "vendas": 199,
+    "chegada": 74,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "lanterna",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 75,
+    "slug": "aquaman-as-profundezas",
+    "nome": "Aquaman: As Profundezas",
+    "editora": "dc-comics",
+    "roteirista": "Geoff Johns",
+    "ilustrador": "Ivan Reis",
+    "ano": 2011,
+    "categorias": [
+      "super-herois",
+      "aventura"
+    ],
+    "personagens": [
+      "aquaman",
+      "liga-da-justica",
+      "universo-dc"
+    ],
+    "descricao": "Criaturas famintas emergem do fundo do mar, e Aquaman tem de salvar uma cidade que não o leva a sério. Com arte do brasileiro Ivan Reis.",
+    "formato": "encadernado",
+    "preco": 69.9,
+    "precoPromocional": 57.9,
+    "estoque": 15,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 80,
+    "vendas": 138,
+    "chegada": 75,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "tridente",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 76,
+    "slug": "surfista-prateado-parabola",
+    "nome": "Surfista Prateado: Parábola",
+    "editora": "marvel",
+    "roteirista": "Stan Lee",
+    "ilustrador": "Moebius",
+    "ano": 1988,
+    "categorias": [
+      "super-herois",
+      "ficcao-cientifica",
+      "graphic-novels"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "Galactus chega à Terra e é adorado como um deus. O Surfista Prateado precisa abrir os olhos da humanidade.",
+    "formato": "edicao-especial",
+    "preco": 79.9,
+    "estoque": 6,
+    "preVenda": false,
+    "nota": 4,
+    "avaliacoes": 9,
+    "vendas": 458,
+    "chegada": 76,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "surfista",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 77,
+    "slug": "elektra-assassina",
+    "nome": "Elektra Assassina",
+    "editora": "marvel",
+    "roteirista": "Frank Miller",
+    "ilustrador": "Bill Sienkiewicz",
+    "ano": 1986,
+    "categorias": [
+      "super-herois",
+      "graphic-novels",
+      "edicoes-especiais"
+    ],
+    "personagens": [
+      "universo-marvel"
+    ],
+    "descricao": "A ninja Elektra tenta impedir a ascensão de um candidato dominado por uma força demoníaca, em páginas pintadas por Bill Sienkiewicz.",
+    "formato": "capa-dura",
+    "preco": 119.9,
+    "estoque": 7,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 83,
+    "vendas": 363,
+    "chegada": 77,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "elektra",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 78,
+    "slug": "dragon-ball-volume-1",
+    "nome": "Dragon Ball: Volume 1",
+    "editora": "panini",
+    "roteirista": "Akira Toriyama",
+    "ilustrador": "Akira Toriyama",
+    "ano": 1984,
+    "categorias": [
+      "mangas",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Goku, um garoto com cauda e força incomum, conhece Bulma e parte em busca das sete esferas do dragão.",
+    "formato": "capa-cartao",
+    "preco": 34.9,
+    "estoque": 42,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 47,
+    "vendas": 297,
+    "chegada": 78,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "esferas",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 79,
+    "slug": "vagabond-volume-1",
+    "nome": "Vagabond: Volume 1",
+    "editora": "panini",
+    "roteirista": "Takehiko Inoue",
+    "ilustrador": "Takehiko Inoue",
+    "ano": 1998,
+    "categorias": [
+      "mangas",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "A jornada do espadachim Miyamoto Musashi em busca de ser invencível, inspirada no romance de Eiji Yoshikawa.",
+    "formato": "capa-cartao",
+    "preco": 44.9,
+    "estoque": 23,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 89,
+    "vendas": 128,
+    "chegada": 79,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "espada",
+      "tinta": "papel"
+    }
+  },
+  {
+    "id": 80,
+    "slug": "attack-on-titan-volume-1",
+    "nome": "Attack on Titan: Volume 1",
+    "editora": "panini",
+    "roteirista": "Hajime Isayama",
+    "ilustrador": "Hajime Isayama",
+    "ano": 2009,
+    "categorias": [
+      "mangas",
+      "terror",
+      "fantasia"
+    ],
+    "personagens": [],
+    "descricao": "A humanidade vive atrás de muralhas gigantes para escapar dos titãs, até o dia em que um deles aparece acima do muro.",
+    "formato": "capa-cartao",
+    "preco": 36.9,
+    "precoPromocional": 30.9,
+    "estoque": 29,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 42,
+    "vendas": 83,
+    "chegada": 80,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "tita",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 81,
+    "slug": "spy-x-family-volume-1",
+    "nome": "Spy x Family: Volume 1",
+    "editora": "panini",
+    "roteirista": "Tatsuya Endo",
+    "ilustrador": "Tatsuya Endo",
+    "ano": 2019,
+    "categorias": [
+      "mangas",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Um espião precisa montar uma família falsa para cumprir sua missão. Ele só não sabe que a esposa é assassina e a filha lê mentes.",
+    "formato": "capa-cartao",
+    "preco": 34.9,
+    "estoque": 37,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 67,
+    "vendas": 457,
+    "chegada": 81,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "espiao",
+      "tinta": "vermelho"
+    }
+  },
+  {
+    "id": 82,
+    "slug": "monster-volume-1",
+    "nome": "Monster: Volume 1",
+    "editora": "panini",
+    "roteirista": "Naoki Urasawa",
+    "ilustrador": "Naoki Urasawa",
+    "ano": 1994,
+    "categorias": [
+      "mangas",
+      "suspense"
+    ],
+    "personagens": [],
+    "descricao": "O neurocirurgião Kenzo Tenma salva a vida de um menino. Anos depois, descobre que ele se tornou um assassino.",
+    "formato": "encadernado",
+    "preco": 64.9,
+    "estoque": 12,
+    "preVenda": false,
+    "nota": 3.5,
+    "avaliacoes": 17,
+    "vendas": 196,
+    "chegada": 82,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "caveira",
+      "tinta": "azul"
+    }
+  },
+  {
+    "id": 83,
+    "slug": "os-cavaleiros-do-zodiaco-volume-1",
+    "nome": "Os Cavaleiros do Zodíaco: Volume 1",
+    "editora": "jbc",
+    "roteirista": "Masami Kurumada",
+    "ilustrador": "Masami Kurumada",
+    "ano": 1986,
+    "categorias": [
+      "mangas",
+      "aventura",
+      "fantasia"
+    ],
+    "personagens": [],
+    "descricao": "Seiya conquista a armadura de Pégaso e entra na batalha dos jovens guerreiros que protegem a deusa Atena.",
+    "formato": "edicao-especial",
+    "preco": 54.9,
+    "estoque": 18,
+    "preVenda": false,
+    "nota": 5,
+    "avaliacoes": 58,
+    "vendas": 479,
+    "chegada": 83,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "pegaso",
+      "tinta": "noite"
+    }
+  },
+  {
+    "id": 84,
+    "slug": "sakura-card-captors-volume-1",
+    "nome": "Sakura Card Captors: Volume 1",
+    "editora": "jbc",
+    "roteirista": "CLAMP",
+    "ilustrador": "CLAMP",
+    "ano": 1996,
+    "categorias": [
+      "mangas",
+      "fantasia",
+      "aventura"
+    ],
+    "personagens": [],
+    "descricao": "Sakura abre sem querer um livro mágico e precisa recuperar todas as cartas que escaparam dele.",
+    "formato": "edicao-especial",
+    "preco": 49.9,
+    "estoque": 20,
+    "preVenda": false,
+    "nota": 4.5,
+    "avaliacoes": 8,
+    "vendas": 170,
+    "chegada": 84,
+    "maisVendido": false,
+    "lancamento": false,
+    "ficticio": false,
+    "arte": {
+      "motivo": "carta",
       "tinta": "papel"
     }
   }

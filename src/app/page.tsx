@@ -4,25 +4,38 @@ import { Capa, tintas } from "@/components/arte/Capa";
 import { Motivo } from "@/components/arte/Motivo";
 import { Carousel } from "@/components/inicio/Carousel";
 import { CardEditora } from "@/components/inicio/CardEditora";
+import { Destaque } from "@/components/inicio/Destaque";
+import { Herois } from "@/components/inicio/Herois";
+import { Quiz } from "@/components/inicio/Quiz";
+import { Vantagens } from "@/components/inicio/Vantagens";
 import { CardNoticia } from "@/components/noticias/CardNoticia";
 import { BotaoCarrinho } from "@/components/produto/Acoes";
 import { Prateleira } from "@/components/produto/Prateleira";
 import { Disponibilidade, Etiqueta, Preco } from "@/components/produto/ProductCard";
+import { VistosRecentemente } from "@/components/produto/Vistos";
 import { CabecaSecao } from "@/components/ui/basicos";
 import { banners } from "@/data/banners";
 import { noticias } from "@/data/noticias";
 import { categorias, editoras, nomeDe } from "@/data/taxonomia";
-import { desconto, ordenar, produtos } from "@/lib/catalogo";
+import { buscarPorSlug, desconto, ordenar, produtos } from "@/lib/catalogo";
 
 export default function Inicio() {
   const ofertas = produtos.filter((p) => p.precoPromocional && p.estoque > 0).sort((a, b) => desconto(b) - desconto(a)).slice(0, 5);
   return (
     <>
       <Carousel banners={banners} />
+      <Vantagens />
 
       <section className="caixa py-14">
         <CabecaSecao titulo="Os mais vendidos" sub="As histórias que estão conquistando os leitores." href="/catalogo?ordem=mais-vendidos" acao="Ver todos" />
         <Prateleira produtos={ordenar(produtos, "mais-vendidos").slice(0, 10)} rotulo="Os mais vendidos" />
+      </section>
+
+      <Herois />
+
+      <section className="caixa py-14">
+        <CabecaSecao titulo="Recém-chegados" sub="Descubra as novidades que acabaram de chegar." href="/catalogo?ordem=lancamentos" acao="Ver lançamentos" />
+        <Prateleira produtos={ordenar(produtos, "lancamentos").slice(0, 10)} rotulo="Recém-chegados" />
       </section>
 
       <section className="border-y border-line bg-n1 py-14">
@@ -34,10 +47,7 @@ export default function Inicio() {
         </div>
       </section>
 
-      <section className="caixa py-14">
-        <CabecaSecao titulo="Recém-chegados" sub="Descubra as novidades que acabaram de chegar." href="/catalogo?ordem=lancamentos" acao="Ver lançamentos" />
-        <Prateleira produtos={ordenar(produtos, "lancamentos").slice(0, 10)} rotulo="Recém-chegados" />
-      </section>
+      <Destaque produto={buscarPorSlug("watchmen")!} />
 
       <section className="border-y border-red bg-n1 py-14">
         <div className="caixa">
@@ -63,11 +73,11 @@ export default function Inicio() {
 
       <section className="caixa py-14">
         <CabecaSecao titulo="Escolha seu gênero" sub="Do soco na cara ao silêncio de uma página inteira." />
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
+        <ul className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-5">
           {categorias.filter((c) => c.id !== "suspense").map((c) => {
             const t = tintas[c.arte.tinta];
             return (
-              <li key={c.id}>
+              <li key={c.id} className="w-[42%] shrink-0 snap-start sm:w-auto">
                 <Link href={`/catalogo?categoria=${c.id}`} className="group relative flex aspect-4/5 flex-col justify-end overflow-hidden rounded-xl border border-[#3d3d3d] transition-colors hover:border-blue-soft">
                   <svg viewBox="0 90 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 size-full transition-transform duration-300 group-hover:scale-105">
                     <rect width="300" height="450" fill={t.fundo} /><Motivo nome={c.arte.motivo} c={t} />
@@ -82,6 +92,9 @@ export default function Inicio() {
           })}
         </ul>
       </section>
+
+      <Quiz />
+      <VistosRecentemente />
 
       <section className="border-t border-line bg-n1 py-14">
         <div className="caixa">

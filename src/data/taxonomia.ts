@@ -29,6 +29,10 @@ export const categorias: (Opcao & { arte: { motivo: Motivo; tinta: Tinta } })[] 
 
 export const personagens: Opcao[] = [
   op("homem-aranha", "Homem-Aranha"), op("batman", "Batman"), op("superman", "Superman"),
+  op("mulher-maravilha", "Mulher-Maravilha"),
+  op("homem-de-ferro", "Homem de Ferro"), op("capitao-america", "Capitão América"), op("thor", "Thor"), op("hulk", "Hulk"),
+  op("wolverine", "Wolverine"), op("pantera-negra", "Pantera Negra"), op("deadpool", "Deadpool"), op("flash", "Flash"),
+  op("lanterna-verde", "Lanterna Verde"), op("aquaman", "Aquaman"),
   op("x-men", "X-Men"), op("vingadores", "Vingadores"), op("liga-da-justica", "Liga da Justiça"),
   op("universo-marvel", "Universo Marvel"), op("universo-dc", "Universo DC"),
 ];

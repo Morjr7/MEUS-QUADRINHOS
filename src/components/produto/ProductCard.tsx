@@ -3,6 +3,7 @@ import { Capa } from "@/components/arte/Capa";
 import { Estrelas } from "@/components/ui/basicos";
 import { nomeDe } from "@/data/taxonomia";
 import { desconto, disponibilidade, moeda, precoFinal } from "@/lib/catalogo";
+import { regras } from "@/lib/comercial";
 import type { Produto } from "@/lib/types";
 import { BotaoCarrinho, FavoriteButton } from "./Acoes";
 import { BotaoComparar } from "./Comparador";
@@ -54,7 +55,8 @@ export function ProductCard({ produto: p, lista, nivel: H = "h3" }: { produto: P
         </div>
         <div className={lista ? "shrink-0 md:w-48" : "mt-auto pt-2"}>
           <Preco produto={p} />
-          <Disponibilidade produto={p} className="mt-0.5 mb-3" />
+          <p className="mt-0.5 text-xs text-[#c4c4c4] tabular-nums">{moeda(precoFinal(p) * (1 - regras.descontoPix))} no Pix</p>
+          <Disponibilidade produto={p} className="mt-1.5 mb-3" />
           <div className="flex gap-2">
             <BotaoCarrinho produto={p} className="flex-1" />
             {lista && <FavoriteButton produto={p} className="shrink-0" />}

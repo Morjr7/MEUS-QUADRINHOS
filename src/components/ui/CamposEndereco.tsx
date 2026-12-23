@@ -1,4 +1,5 @@
 import type { Endereco } from "@/lib/store";
+import { enderecoPorCep } from "@/lib/integracoes";
 import { cepValido, mascaraCep, ufs } from "@/lib/validar";
 import { Campo } from "./basicos";
 
@@ -15,7 +16,11 @@ export function validarEndereco(e: Endereco) {
 }
 export function CamposEndereco({ e, set, erros }: { e: Endereco; set: (e: Endereco) => void; erros: Record<string, string> }) {
   const c = (k: keyof Endereco, rotulo: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
-    <Campo rotulo={rotulo} name={k} value={e[k]} erro={erros[k]} onChange={(ev) => set({ ...e, [k]: k === "cep" ? mascaraCep(ev.target.value) : ev.target.value })} {...extra} />
+    <Campo rotulo={rotulo} name={k} value={e[k]} erro={erros[k]} onChange={(ev) => {
+      const novo = { ...e, [k]: k === "cep" ? mascaraCep(ev.target.value) : ev.target.value };
+      set(novo);
+      if (k === "cep" && cepValido(novo.cep)) void enderecoPorCep(novo.cep).then((x) => x && set({ ...novo, ...x }));
+    }} {...extra} />
   );
   return (
     <div className="grid gap-4 sm:grid-cols-6">

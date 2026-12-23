@@ -1,16 +1,17 @@
 "use client";
-import { Barcode, CreditCard, FlaskConical, LockKeyhole, QrCode } from "lucide-react";
+import { Barcode, ChevronDown, CreditCard, FlaskConical, LockKeyhole, QrCode } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Capa } from "@/components/arte/Capa";
 import { CamposEndereco, enderecoVazio, validarEndereco } from "@/components/ui/CamposEndereco";
 import { Campo, Vazio } from "@/components/ui/basicos";
 import { moeda, precoFinal } from "@/lib/catalogo";
-import { calcular, formasPagamento, fretes, parcelas, type Pagamento } from "@/lib/comercial";
+import { calcular, formasPagamento, fretes, parcelas, validarItens, type Pagamento } from "@/lib/comercial";
 import { finalizarPedido } from "@/lib/integracoes";
 import { site } from "@/lib/site";
-import { cupomAtivo, esvaziar, useCarrinho, useConta, usePronto } from "@/lib/store";
-import { emailValido, focarErro } from "@/lib/validar";
+import { cupomAtivo, esvaziar, guardarRascunho, lerRascunho, useCarrinho, useConta, usePronto } from "@/lib/store";
+import { emailValido, focarErro, mascaraTelefone, telefoneValido } from "@/lib/validar";
 import { CampoCupom, Linhas } from "./Resumo";
 
 const etapas = ["Identificação", "Endereço", "Envio", "Pagamento", "Revisão"];
@@ -28,23 +29,30 @@ export function Checkout() {
   return pronto ? <Fluxo /> : <div className="caixa py-12"><div role="status" className="pulsa h-96 rounded-xl bg-n3"><span className="sr-only">Carregando</span></div></div>;
 }
 
+interface Rascunho { etapa: number; quem: { nome: string; email: string; telefone: string }; end: typeof enderecoVazio; envio: string; pag: Pagamento | ""; vezes: number }
+
 function Fluxo() {
   const conta = useConta();
   const router = useRouter();
   const { itens } = useCarrinho();
   const cupom = cupomAtivo.use();
-  const [etapa, setEtapa] = useState(0);
-  const [quem, setQuem] = useState({ nome: conta?.nome ?? "", email: conta?.email ?? "", telefone: conta?.telefone ?? "" });
-  const [end, setEnd] = useState(conta?.enderecos[0] ?? enderecoVazio);
-  const [envio, setEnvio] = useState("");
-  const [pag, setPag] = useState<Pagamento | "">("");
-  const [vezes, setVezes] = useState(1);
+  const [r0] = useState(() => lerRascunho<Rascunho>());
+  const [etapa, setEtapa] = useState(() => Math.min(4, Math.max(0, Number(r0.etapa) || 0)));
+  const [quem, setQuem] = useState({ nome: r0.quem?.nome || conta?.nome || "", email: r0.quem?.email || conta?.email || "", telefone: r0.quem?.telefone || mascaraTelefone(conta?.telefone ?? "") });
+  const [end, setEnd] = useState(r0.end?.cep ? { ...enderecoVazio, ...r0.end } : (conta?.enderecos[0] ?? enderecoVazio));
+  const [envio, setEnvio] = useState(r0.envio ?? "");
+  const [pag, setPag] = useState<Pagamento | "">(r0.pag ?? "");
+  const [vezes, setVezes] = useState(r0.vezes ?? 1);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [enviando, setEnviando] = useState(false);
   const titulo = useRef<HTMLHeadingElement>(null);
   const primeira = useRef(true);
   const frete = fretes.find((f) => f.id === envio);
 
+  const concluido = useRef(false);
+  useEffect(() => {
+    if (!concluido.current) guardarRascunho({ etapa, quem, end, envio, pag, vezes } satisfies Rascunho);
+  }, [etapa, quem, end, envio, pag, vezes]);
   useEffect(() => {
     if (primeira.current) { primeira.current = false; return; }
     titulo.current?.focus({ preventScroll: true });
@@ -62,7 +70,7 @@ function Fluxo() {
     if (etapa === 0) {
       if (quem.nome.trim().split(/\s+/).length < 2) x.nome = "Informe nome e sobrenome.";
       if (!emailValido(quem.email)) x.email = "Digite um e-mail válido, como nome@exemplo.com.";
-      if (quem.telefone.replace(/\D/g, "").length < 10) x.telefone = "Informe o telefone com DDD.";
+      if (!telefoneValido(quem.telefone)) x.telefone = "Informe o telefone com DDD.";
     }
     if (etapa === 1) x = validarEndereco(end);
     if (etapa === 2 && !frete) x.opcao = "Escolha uma forma de envio.";
@@ -70,9 +78,13 @@ function Fluxo() {
     setErros(x);
     if (Object.keys(x).length) return focarErro(x);
     if (etapa < 4) return setEtapa(etapa + 1);
+    const indisponivel = validarItens(itens.map(({ id, qtd }) => ({ id, qtd })));
+    if (indisponivel) return setErros({ opcao: `${indisponivel} Ajuste o carrinho para continuar.` });
     setEnviando(true);
     const r = await finalizarPedido({ ...quem, email: quem.email.trim().toLowerCase(), endereco: end, cupom, envio, pagamento: pag as Pagamento, parcelas: pag === "cartao" ? n : 1, itens: itens.map(({ id, qtd }) => ({ id, qtd })) });
     if (r.erro) { setEnviando(false); return setErros({ opcao: r.erro }); }
+    concluido.current = true;
+    guardarRascunho(null);
     router.push(`/pedido?n=${r.numero}`);
     esvaziar();
     cupomAtivo.set(() => null);
@@ -80,19 +92,25 @@ function Fluxo() {
   };
   const revisar = (n: number, nome: string, conteudo: React.ReactNode) => <div className="flex justify-between gap-4 border-b border-line pb-4"><div className="min-w-0 break-words"><h3 className="font-semibold">{nome}</h3><div className="mt-1 text-sm text-[#c4c4c4]">{conteudo}</div></div><button type="button" onClick={() => setEtapa(n)} aria-label={`Alterar ${nome}`} className="link min-h-11 shrink-0 text-sm">Alterar</button></div>;
 
+  const pedido = (
+    <><ul className="mb-5 max-h-64 space-y-3 overflow-y-auto border-b border-line pb-5 text-sm" tabIndex={0} aria-label="Itens do pedido">{itens.map(({ id, qtd, produto: p }) => <li key={id} className="flex gap-3"><span className="w-11 shrink-0"><Capa produto={p} className="w-full rounded-sm" sizes="44px" /></span><span className="min-w-0 flex-1">{p.nome}<span className="block text-mute">{qtd} un.</span></span><span className="shrink-0 tabular-nums">{moeda(precoFinal(p) * qtd)}</span></li>)}</ul><div className="mb-5"><CampoCupom t={t} /></div><Linhas t={t} cupom={cupom} /></>
+  );
+
   return (
     <div className="caixa py-8">
       {site.demo && <p className="mb-8 flex items-center gap-3 rounded-lg border border-blue bg-blue/15 px-4 py-3 text-sm"><FlaskConical size={20} aria-hidden className="shrink-0 text-blue-soft" /> Ambiente de demonstração. Nenhum pagamento é processado; use dados de teste.</p>}
-      <ol aria-label="Etapas da compra" className="mb-8 grid grid-cols-5 gap-1.5 sm:gap-3">{etapas.map((e, i) => (
-        <li key={e} aria-current={i === etapa ? "step" : undefined}><button type="button" disabled={i >= etapa} onClick={() => setEtapa(i)} className="w-full py-2 text-left disabled:cursor-default">
+      <p className="mb-2 text-sm text-mute sm:hidden">Etapa {etapa + 1} de 5: <strong className="text-white">{etapas[etapa]}</strong></p>
+      <ol aria-label="Etapas da compra" className="mb-6 sm:mb-8 grid grid-cols-5 gap-1.5 sm:gap-3">{etapas.map((e, i) => (
+        <li key={e} aria-current={i === etapa ? "step" : undefined}><button type="button" disabled={i >= etapa} onClick={() => setEtapa(i)} className="min-h-11 w-full py-2 text-left disabled:cursor-default">
           <span className={`block h-1.5 -skew-x-12 ${i < etapa ? "bg-blue" : i === etapa ? "bg-red" : "bg-n6"}`} /><span className={`mt-2 block text-sm ${i === etapa ? "font-bold" : "text-mute"}`}>{i + 1}<span className="max-sm:sr-only">. {e}</span></span></button></li>))}</ol>
+      <details className="expande painel group mb-5 px-5 lg:hidden"><summary className="flex min-h-14 items-center gap-2 font-semibold">Resumo do pedido <ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180" /><strong className="ml-auto tabular-nums">{moeda(t.total)}</strong></summary><div className="border-t border-line py-5">{pedido}</div></details>
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
         <form noValidate onSubmit={(e) => { e.preventDefault(); void avancar(); }} className="painel min-w-0 p-5 sm:p-7">
           <h2 ref={titulo} tabIndex={-1} className="titulo mb-6 text-4xl outline-none">{etapas[etapa]}</h2>
           {etapa === 0 && <div className="grid gap-4 sm:grid-cols-2">
             <Campo rotulo="Nome completo" name="nome" autoComplete="name" value={quem.nome} onChange={(e) => setQuem({ ...quem, nome: e.target.value })} erro={erros.nome} className="sm:col-span-2" />
             <Campo rotulo="E-mail" name="email" type="email" autoComplete="email" value={quem.email} onChange={(e) => setQuem({ ...quem, email: e.target.value })} erro={erros.email} />
-            <Campo rotulo="Telefone com DDD" name="telefone" type="tel" autoComplete="tel" value={quem.telefone} onChange={(e) => setQuem({ ...quem, telefone: e.target.value })} erro={erros.telefone} />
+            <Campo rotulo="Telefone com DDD" name="telefone" type="tel" autoComplete="tel" value={quem.telefone} onChange={(e) => setQuem({ ...quem, telefone: mascaraTelefone(e.target.value) })} erro={erros.telefone} />
             {!conta && <p className="text-sm text-[#c4c4c4] sm:col-span-2">Já tem conta? <Link href="/conta?voltar=/checkout" className="link">Entre para preencher mais rápido</Link>.</p>}</div>}
           {etapa === 1 && <CamposEndereco e={end} set={setEnd} erros={erros} />}
           {etapa === 2 && <Opcoes nome="envio" valor={envio} set={setEnvio} itens={fretes.map((f) => { const v = calcular(itens, { cupom, envio: f.id }).frete; return { id: f.id, nome: f.nome, detalhe: f.prazo, fim: v ? moeda(v) : "Grátis" }; })} />}
@@ -108,8 +126,7 @@ function Fluxo() {
           <div className="mt-7 flex flex-wrap gap-3"><button disabled={enviando} className="btn min-h-13 px-8 text-base">{etapa === 4 ? site.demo ? "Confirmar pedido de teste" : "Confirmar e pagar" : "Continuar"}</button>
             {etapa > 0 ? <button type="button" onClick={() => setEtapa(etapa - 1)} className="btn-linha min-h-13">Voltar</button> : <Link href="/carrinho" className="btn-linha min-h-13">Voltar ao carrinho</Link>}</div>
         </form>
-        <aside aria-label="Resumo do pedido" className="painel p-6 lg:sticky lg:top-40"><h2 className="titulo mb-4 text-3xl">Seu pedido</h2>
-          <ul className="mb-5 max-h-64 space-y-3 overflow-y-auto border-b border-line pb-5 text-sm">{itens.map(({ id, qtd, produto: p }) => <li key={id} className="flex justify-between gap-4"><span>{qtd}x {p.nome}</span><span className="shrink-0 tabular-nums">{moeda(precoFinal(p) * qtd)}</span></li>)}</ul><div className="mb-5"><CampoCupom t={t} /></div><Linhas t={t} cupom={cupom} /></aside>
+        <aside aria-label="Resumo do pedido" className="painel hidden p-6 lg:block lg:sticky lg:top-40"><h2 className="titulo mb-4 text-3xl">Seu pedido</h2>{pedido}</aside>
       </div>
     </div>
   );

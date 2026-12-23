@@ -8,7 +8,7 @@ import { Campo } from "@/components/ui/basicos";
 import { moeda } from "@/lib/catalogo";
 import { atualizarConta, avisar, cadastrar, comprarDeNovo, entrar, excluirConta, pedidos, sair, trocarSenha, useConta, usePronto, type Conta as TConta, type Pedido } from "@/lib/store";
 import { nomesStatus } from "@/components/pedido/PaginaPedido";
-import { emailValido, focarErro } from "@/lib/validar";
+import { emailValido, focarErro, mascaraTelefone, telefoneValido } from "@/lib/validar";
 
 export function Conta() {
   const pronto = usePronto();
@@ -83,8 +83,10 @@ function Painel({ conta }: { conta: TConta }) {
           e.preventDefault();
           const d = new FormData(e.currentTarget); const nome = String(d.get("nome")).trim();
           if (nome.split(/\s+/).length < 2) { const x = { nome: "Informe nome e sobrenome." }; setErros(x); return focarErro(x); }
-          setErros({}); atualizarConta({ nome, telefone: String(d.get("telefone")).trim() }); avisar({ texto: "Dados salvos" });
-        }}><Campo rotulo="Nome completo" name="nome" defaultValue={conta.nome} autoComplete="name" erro={erros.nome} /><Campo rotulo="Telefone" name="telefone" type="tel" defaultValue={conta.telefone} autoComplete="tel" /><Campo rotulo="E-mail" name="email" value={conta.email} readOnly dica="O e-mail identifica a conta e não pode ser alterado." /><button className="btn">Salvar dados</button></form>}
+          const telefone = String(d.get("telefone")).trim();
+          if (telefone && !telefoneValido(telefone)) { const x = { telefone: "Informe o telefone com DDD." }; setErros(x); return focarErro(x); }
+          setErros({}); atualizarConta({ nome, telefone }); avisar({ texto: "Dados salvos" });
+        }}><Campo rotulo="Nome completo" name="nome" defaultValue={conta.nome} autoComplete="name" erro={erros.nome} /><Campo rotulo="Telefone" name="telefone" type="tel" defaultValue={mascaraTelefone(conta.telefone)} onInput={(e) => { e.currentTarget.value = mascaraTelefone(e.currentTarget.value); }} erro={erros.telefone} autoComplete="tel" /><Campo rotulo="E-mail" name="email" value={conta.email} readOnly dica="O e-mail identifica a conta e não pode ser alterado." /><button className="btn">Salvar dados</button></form>}
         {(aba === "Pedidos em andamento" || aba === "Histórico de compras") && (lista.length ? <ul className="space-y-4">{lista.map((p) => <CartaoPedido key={p.numero} p={p} />)}</ul> : <p className="text-[#c4c4c4]">Nenhum pedido por aqui. <Link href="/catalogo" className="link">Explore o catálogo</Link>.</p>)}
         {aba === "Endereços" && <div className="space-y-4">
           {conta.enderecos.map((e, i) => <div key={i} className="painel flex items-center justify-between gap-4 p-5"><p className="text-sm">{e.rua}, {e.numero}{e.complemento && `, ${e.complemento}`}<br />{e.bairro}, {e.cidade}/{e.uf}<br />CEP {e.cep}</p><button type="button" onClick={() => atualizarConta({ enderecos: conta.enderecos.filter((_, n) => n !== i) })} aria-label={`Remover endereço ${e.rua}`} className="link min-h-11 text-sm">Remover</button></div>)}

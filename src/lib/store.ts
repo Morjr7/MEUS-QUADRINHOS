@@ -157,7 +157,15 @@ export async function trocarSenha(atual: string, nova: string) {
   contas.set((l) => l.map((x) => (x.email === c.email ? { ...x, hash } : x)));
   return null;
 }
-export const sair = () => sessao.set(() => null);
+/** Rascunho do checkout: vale só para esta aba. */
+const CHAVE_RASCUNHO = "mq:rascunho";
+export function lerRascunho<T>(): Partial<T> {
+  try { return JSON.parse(sessionStorage.getItem(CHAVE_RASCUNHO) ?? "{}") as Partial<T>; } catch { return {}; }
+}
+export function guardarRascunho(v: unknown) {
+  try { if (v) sessionStorage.setItem(CHAVE_RASCUNHO, JSON.stringify(v)); else sessionStorage.removeItem(CHAVE_RASCUNHO); } catch { /* sem armazenamento */ }
+}
+export const sair = () => { guardarRascunho(null); sessao.set(() => null); };
 export const atualizarConta = (muda: Partial<Pick<Conta, "nome" | "telefone" | "enderecos">>) =>
   contas.set((l) => l.map((c) => (c.email === sessao.get() ? { ...c, ...muda } : c)));
 export function excluirConta() {
@@ -173,6 +181,8 @@ export interface Pedido {
   numero: string; data: string; conta: string | null; nome: string; email: string;
   itens: { id: number; nome: string; qtd: number; preco: number }[];
   totais: Totais; cupom: string | null; envio: string; pagamento: Pagamento; parcelas: number; endereco: Endereco; status: StatusPedido;
+  /** Página de pagamento do provedor, para retomar depois. */
+  link?: string;
 }
 export const pedidos = criarStore<Pedido[]>("mq:pedidos:2", []);
 export const registrarPedido = (p: Omit<Pedido, "data" | "conta" | "status">) =>

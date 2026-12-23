@@ -1,6 +1,6 @@
 "use client";
 import { TicketPercent, Truck, X } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { moeda } from "@/lib/catalogo";
 import { acharCupom, calcular, regras, type Totais } from "@/lib/comercial";
 import { cupomAtivo, useCarrinho } from "@/lib/store";
@@ -39,6 +39,7 @@ export function FreteGratis({ t }: { t: Totais }) {
 export function CampoCupom({ t }: { t: Totais }) {
   const cupom = cupomAtivo.use();
   const [erro, setErro] = useState("");
+  const id = useId();
   const c = acharCupom(cupom);
   if (c) {
     const vale = t.subtotal - t.ofertas >= c.minimo;
@@ -56,9 +57,9 @@ export function CampoCupom({ t }: { t: Totais }) {
       setErro(achado ? "" : "Cupom não encontrado. Confira se digitou certo.");
       if (achado) cupomAtivo.set(() => achado.codigo);
     }}>
-      <label htmlFor="cupom" className="mb-1.5 block text-sm font-medium">Cupom de desconto</label>
-      <div className="flex gap-2"><input id="cupom" name="cupom" autoComplete="off" autoCapitalize="characters" placeholder="Ex.: HEROI10" className="campo uppercase placeholder:normal-case" aria-invalid={!!erro} aria-describedby="cupom-erro" /><button className="btn-linha px-4">Aplicar</button></div>
-      <p id="cupom-erro" role="status" className="mt-1.5 text-sm text-red-soft empty:hidden">{erro}</p>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium">Cupom de desconto</label>
+      <div className="flex gap-2"><input id={id} name="cupom" autoComplete="off" autoCapitalize="characters" placeholder="Ex.: HEROI10" className="campo uppercase placeholder:normal-case" aria-invalid={!!erro} aria-describedby={`${id}-erro`} /><button className="btn-linha px-4">Aplicar</button></div>
+      <p id={`${id}-erro`} role="status" className="mt-1.5 text-sm text-red-soft empty:hidden">{erro}</p>
     </form>
   );
 }

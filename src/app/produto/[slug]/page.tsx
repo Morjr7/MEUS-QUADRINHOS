@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Avaliacoes } from "@/components/produto/Avaliacoes";
 import { Compra } from "@/components/produto/Compra";
 import { Prateleira } from "@/components/produto/Prateleira";
+import { CompreJunto } from "@/components/produto/CompreJunto";
+import { MarcarVisto, VistosRecentemente } from "@/components/produto/Vistos";
 import { Etiqueta } from "@/components/produto/ProductCard";
 import { ProductGallery } from "@/components/produto/ProductGallery";
 import { CabecaSecao, Estrelas, Migalhas } from "@/components/ui/basicos";
@@ -36,19 +38,21 @@ export default async function Pagina({ params }: P) {
       ...(p.avaliacoes && { aggregateRating: { "@type": "AggregateRating", ratingValue: p.nota, reviewCount: p.avaliacoes } }),
     }),
   };
+  const junto = p.preVenda || !p.estoque ? [] : relacionados(p, 12).filter((o) => o.estoque > 0 && !o.preVenda).slice(0, 2);
   return (
     <>
+      <MarcarVisto id={p.id} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <Migalhas itens={[{ nome: "Início", href: "/" }, { nome: "Catálogo", href: "/catalogo" }, { nome: nomeDe(p.editora), href: `/catalogo?editora=${p.editora}` }, { nome: p.nome }]} />
       <div className="caixa grid gap-10 py-8 lg:grid-cols-2 xl:gap-16">
-        <div className="lg:sticky lg:top-40 lg:self-start"><ProductGallery produto={p} /></div>
+        <div className="lg:sticky lg:top-40 lg:self-start"><ProductGallery key={p.id} produto={p} /></div>
         <div>
           <Etiqueta produto={p} />
           <h1 className="titulo mt-4 text-5xl sm:text-6xl">{p.nome}</h1>
           <p className="mt-3 text-[#d0d0d0]">{p.roteirista === p.ilustrador ? `Por ${p.roteirista}` : `Roteiro de ${p.roteirista}, arte de ${p.ilustrador}`}</p>
           <Estrelas nota={p.nota} total={p.avaliacoes || undefined} className="mt-3 text-sm" />
           {p.ficticio && <p className="mt-4 border-l-3 border-blue bg-blue/15 px-4 py-2 text-sm">Obra fictícia, criada para demonstrar a loja.</p>}
-          <div className="mt-6"><Compra produto={p} /></div>
+          <div className="mt-6"><Compra key={p.id} produto={p} /></div>
           <section className="mt-10"><h2 className="titulo text-4xl">Sobre esta história</h2><p className="mt-4 max-w-prose text-lg leading-relaxed text-[#dedede]">{p.descricao}</p>
             {p.personagens.length > 0 && <ul className="mt-5 flex flex-wrap gap-2">{p.personagens.map((x) => <li key={x}><Link href={`/catalogo?personagem=${x}`} className="flex min-h-10 items-center rounded-md border border-blue bg-blue/15 px-3 text-sm hover:bg-blue/40">{nomeDe(x)}</Link></li>)}</ul>}
           </section>
@@ -57,8 +61,10 @@ export default async function Pagina({ params }: P) {
           </section>
         </div>
       </div>
+      {junto.length > 1 && <CompreJunto key={p.id} produtos={[p, ...junto]} />}
       <div className="caixa border-t border-line py-12"><Avaliacoes key={p.id} produto={p} /></div>
       <section className="border-t border-line bg-n1 py-14"><div className="caixa"><CabecaSecao titulo="Você também pode gostar" href="/catalogo" acao="Ver catálogo" /><Prateleira produtos={relacionados(p, 8)} rotulo="Produtos relacionados" /></div></section>
+      <VistosRecentemente menos={p.id} />
     </>
   );
 }
