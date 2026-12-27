@@ -8,7 +8,9 @@ const save=()=>{localStorage.setItem(key,JSON.stringify(db));$('#badge').textCon
 const groups=[['Editora','Marvel','DC Comics','Panini','Outras'],['Categoria','Super-Heróis','Ficção científica','Terror','Mangá','Graphic Novels','HQs Independentes'],['Preço','Até R$ 50,00','R$ 50,01 – R$ 100,00','Acima de R$ 100,00'],['Personagem',...new Set(livros.map(l=>l[0]))]]
 $('#opcoes').innerHTML=groups.map(([g,...a],j)=>'<details '+(j<3?'open':'')+'><summary>'+g+'</summary>'+a.map(v=>'<label><input type="checkbox" name="g'+j+'" value="'+v+'">'+v+'</label>').join('')+'</details>').join('')
 const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
-const books=livros.map(([hero,serie,n,h,path],id)=>({hero,serie,n,h,id,cat:h===1?'Ficção científica':h===4?'Terror':'Super-Heróis',title:hero+' • Cap. '+n,url:'https://github.com/Morjr7/MEUS-QUADRINHOS/blob/2b4a62476cb13262abe1979797ba69e82d96d3de/QUADRINHOS/MARVEL%20INDIVIDUAL/'+path.split('/').map(encodeURIComponent).join('/')+'?raw=true'}))
+const books=livros.map(([hero,serie,n,h,path,centavos],id)=>({centavos,hero,serie,n,h,id,cat:h===1?'Ficção científica':h===4?'Terror':'Super-Heróis',title:hero+' • Cap. '+n,url:'https://github.com/Morjr7/MEUS-QUADRINHOS/blob/2b4a62476cb13262abe1979797ba69e82d96d3de/QUADRINHOS/MARVEL%20INDIVIDUAL/'+path.split('/').map(encodeURIComponent).join('/')+'?raw=true'}))
+const moeda=valor=>(valor/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+const total=ids=>moeda(ids.reduce((s,id)=>s+books[id].centavos,0))
 const featured=books.map(b=>b.id).sort((a,b)=>books.slice(0,a).filter(x=>x.h===books[a].h).length-books.slice(0,b).filter(x=>x.h===books[b].h).length)
 function button(act,label,id='',cls=''){return '<button class="'+cls+'" data-act="'+act+'" data-id="'+id+'">'+label+'</button>'}
 function cover(b){return '<button class="cover" aria-label="Ver '+b.title+'" data-act="detail" data-id="'+b.id+'"></button>'}
@@ -16,11 +18,11 @@ function buy(id){return button('buy',icon('cart')+(db.cart.includes(id)?'No carr
 function fav(id){return '<button data-act="fav" data-id="'+id+'" class="fav '+(db.fav.includes(id)?'on':'')+'" aria-label="Favoritar" aria-pressed="'+db.fav.includes(id)+'">'+(db.fav.includes(id)?'♥':'♡')+'</button>'}
 function card(id){
  const b=books[id],r=db.stars[id]||0
- return '<article>'+cover(b)+'<div class="info">'+button('detail',b.title,id,'title')+'<div class="sub">'+b.serie+'</div><div class="rating">'+[1,2,3,4,5].map(n=>'<button aria-label="Dar '+n+' estrelas" data-act="rate" data-id="'+id+'" data-n="'+n+'" class="'+(r>=n?'on':'')+'">★</button>').join('')+' ('+(r?1:0)+')'+fav(id)+'</div><div class="actions"><strong>R$ 0,00</strong>'+buy(id)+'</div></div></article>'
+ return '<article>'+cover(b)+'<div class="info">'+button('detail',b.title,id,'title')+'<div class="sub">'+b.serie+'</div><div class="rating">'+[1,2,3,4,5].map(n=>'<button aria-label="Dar '+n+' estrelas" data-act="rate" data-id="'+id+'" data-n="'+n+'" class="'+(r>=n?'on':'')+'">★</button>').join('')+' ('+(r?1:0)+')'+fav(id)+'</div><div class="actions"><strong>'+moeda(b.centavos)+'</strong>'+buy(id)+'</div></div></article>'
 }
 function render(){
  let f=groups.map((_,i)=>all('[name=g'+i+']:checked').map(e=>e.value)),q=normal($('#busca').value).split(/\s+/)
- let ids=featured.filter(id=>{let b=books[id];return(mode!=='favoritos'||db.fav.includes(id))&&['Marvel',b.cat,groups[2][1],b.hero].every((v,i)=>!f[i].length||f[i].includes(v))&&q.every(t=>normal(b.title+' '+b.serie+' capítulo '+b.n+' Marvel '+b.cat).includes(t))})
+ let ids=featured.filter(id=>{let b=books[id];return(mode!=='favoritos'||db.fav.includes(id))&&['Marvel',b.cat,groups[2][b.centavos<=5000?1:b.centavos<=10000?2:3],b.hero].every((v,i)=>!f[i].length||f[i].includes(v))&&q.every(t=>normal(b.title+' '+b.serie+' capítulo '+b.n+' Marvel '+b.cat).includes(t))})
  const sort=$('#sort').selectedIndex,orders=db.orders.flat()
  if(sort)ids.sort((a,b)=>sort===4?orders.filter(x=>x===b).length-orders.filter(x=>x===a).length:sort===3?books[a].n-books[b].n:(sort===1?1:-1)*(books[a].hero+books[a].serie+books[a].n).localeCompare(books[b].hero+books[b].serie+books[b].n,'pt',{numeric:true}))
  const max=Math.ceil(ids.length/12);page=Math.min(page,max||1)
@@ -37,8 +39,8 @@ function clear(){all('aside input').forEach(e=>e.checked=false);$('#busca').valu
 const dlg=$('dialog')
 function modal(title,content){$('#panel').innerHTML='<h2>'+title+'</h2>'+content;dlg.showModal();dlg.scrollTop=0}
 function notify(t){clearTimeout(timer);$('output').textContent=t;timer=setTimeout(()=>$('output').textContent='',2200)}
-function row(id,remove=false){let b=books[id];return '<div class="row"><span>'+b.title+'<small>'+b.serie+' · R$ 0,00</small></span>'+(remove?button('remove','Remover',id):'<a href="'+b.url+'" target="_blank" rel="noopener">Abrir PDF ↗</a>')+'</div>'}
-function cart(){modal('Carrinho',db.cart.length?db.cart.map(id=>row(id,true)).join('')+'<h3>Total &nbsp; R$ 0,00</h3>'+button('checkout','Finalizar compra','','red')+button('close','Continuar escolhendo'):'<p>Seu carrinho está vazio.</p>'+button('close','Voltar ao catálogo','','red'))}
+function row(id,remove=false){let b=books[id];return '<div class="row"><span>'+b.title+'<small>'+b.serie+' · '+(remove?moeda(b.centavos):'Pedido gratuito anterior')+'</small></span>'+(remove?button('remove','Remover',id):'<a href="'+b.url+'" target="_blank" rel="noopener">Abrir PDF ↗</a>')+'</div>'}
+function cart(){modal('Carrinho',db.cart.length?db.cart.map(id=>row(id,true)).join('')+'<h3>Total &nbsp; '+total(db.cart)+'</h3>'+button('checkout','Finalizar compra','','red')+button('close','Continuar escolhendo'):'<p>Seu carrinho está vazio.</p>'+button('close','Voltar ao catálogo','','red'))}
 function profile(){
  modal('Minha conta','<p>Perfil salvo neste navegador.</p><form><label>Nome<input required maxlength="48" placeholder="Seu nome"></label><button class="red">Salvar perfil</button></form><h3>Minha biblioteca</h3>'+([...new Set(db.orders.flat())].map(id=>row(id)).join('')||'<p>Nenhum pedido concluído.</p>')+'<h3>Histórico de pedidos</h3>'+db.orders.map((o,i)=>button('order','Pedido #'+(i+1)+' · '+o.length+' HQ(s)',i)).reverse().join(''))
  $('form input').value=db.name;$('form').onsubmit=e=>{e.preventDefault();db.name=$('form input').value.trim();save();dlg.close();notify('Perfil salvo')}
@@ -63,15 +65,14 @@ document.addEventListener('click',e=>{
  case 'reset':location.hash='catalogo';clear();break
  case 'grid':case 'list':db.view=act;save();render();break
  case 'page':page=id;render();$('#catalogo').scrollIntoView();break
- case 'detail':modal(b.title,cover(b)+'<h3>'+b.serie+'</h3><p>Marvel · '+b.cat+' · PDF digital</p><div class="actions"><strong>R$ 0,00</strong>'+fav(id)+buy(id)+'</div>');break
+ case 'detail':modal(b.title,cover(b)+'<h3>'+b.serie+'</h3><p>Marvel · '+b.cat+' · PDF digital</p><div class="actions"><strong>'+moeda(b.centavos)+'</strong>'+fav(id)+buy(id)+'</div>');break
  case 'fav':db.fav=db.fav.includes(id)?db.fav.filter(x=>x!==id):db.fav.concat(id);save();render();if(dlg.open)el.outerHTML=fav(id);break
  case 'rate':db.stars[id]=db.stars[id]===+el.dataset.n?0:+el.dataset.n;save();render();break
  case 'perfil':profile();break
  case 'buy':if(!db.cart.includes(id))db.cart.push(id);save();render();cart();break
  case 'cart':cart();break
  case 'remove':db.cart=db.cart.filter(x=>x!==id);save();render();cart();break
- case 'checkout':modal('Conferir pedido','<p>'+db.cart.length+' HQ(s) digitais · Total R$ 0,00</p><p>Sem cobrança. Os links dos PDFs ficarão na sua biblioteca neste navegador.</p>'+button('finish','Confirmar pedido gratuito','','red')+button('cart','Voltar'));break
- case 'finish':if(!db.cart.length)return;db.orders.push(db.cart);db.cart=[];save();render();modal('Pedido confirmado',db.orders.at(-1).map(id=>row(id)).join('')+button('perfil','Minha biblioteca'));break
+ case 'checkout':if(db.cart.length)modal('Conferir pedido','<p>'+db.cart.length+' HQ(s) digitais · Total '+total(db.cart)+'</p><p>Pagamento online ainda indisponível. Seus itens continuam no carrinho.</p>'+button('cart','Voltar ao carrinho','','red'));break
  case 'order':modal('Pedido #'+(id+1),db.orders[id].map(x=>row(x)).join('')+button('perfil','Voltar'));break
  case 'news':dlg.close();mode='catalogo';history.replaceState(null,'','#catalogo');$('#busca').value=b.hero;render();break
  }
