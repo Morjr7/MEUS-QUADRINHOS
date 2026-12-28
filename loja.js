@@ -81,14 +81,19 @@ function card(id,idx){
  return '<article>'+button('detail',picture(b,false,idx>=4)+(db.read.includes(id)?'<span class="stamp">✓ Lido</span>':''),id,'cover')+fav(id)+'<div class="info">'+button('detail',b.title,id,'title')+'<div class="sub">'+(b.single?'Edição avulsa':b.serie)+'</div><div class="meta">PDF &nbsp;·&nbsp; '+b.pages+' páginas'+(db.stars[id]&&Number.isInteger(db.stars[id])?' &nbsp; ★ '+db.stars[id]:'')+'</div><div class="actions"><strong>'+moeda(b.centavos)+'</strong>'+buy(id)+'</div></div></article>'
 }
 function render(){
- const checks=all('#filters input:checked'),active=checks.map(c=>filters[c.value]),q=normal(search.value).replace(/capita\s+marvel/g,'carol danvers').replace(/ms\.?\s+marvel/g,'carol danvers').replace(/x[ -]?men/g,'xmen').split(/[^a-z0-9]+/).filter(Boolean)
+ const isShelf=mode==='estante'
+ $('main').classList.toggle('shelfMode',isShelf)
+ all('.links a').forEach(a=>a.classList.toggle('active',a.hash==='#'+mode))
+ if(isShelf){$('#badge').textContent=db.cart.length;showShelf();return}
+ resumeStrip()
+ const checks=all('#filters input:checked'),active=checks.map(c=>filters[c.value]),q=searchTerms(search.value)
  const pool=shelf===3?db.recent:shelf===4?db.read:featured
  const ids=pool.filter(id=>{
   const b=books[id]
   return (shelf!==1||(+b.n===1&&!b.single))&&(shelf!==2||b.single)&&(mode!=='favoritos'||db.fav.includes(id))&&groups.every(([,field])=>{
    const list=active.filter(f=>f.field===field)
    return !list.length||list.some(f=>b[field]===f.value)
-  })&&q.every(t=>/^\d{1,3}$/.test(t)?+t===+b.n:b.query.includes(t))
+  })&&matchesTerms(b,q)
  })
  const sort=$('#sort').selectedIndex
  if(sort)ids.sort((x,y)=>{
@@ -102,7 +107,7 @@ function render(){
  $('#chips').innerHTML=checks.map(c=>button('uncheck',filters[c.value].value+' ×',c.value)).join('')
  const singleSeries=active.filter(f=>f.field==='collection')
  const root=singleSeries.length===1?books.find(x=>x.collection===singleSeries[0].value):null
- $('#series-info').innerHTML=root?seriesInfo(root):''
+ $('#series-info').innerHTML=root?seriesInfo(root):mode==='favoritos'&&db.fav.length&&!search.value&&!active.length?'<div class="favoritesTools">'+button('favcart','Adicionar todos os favoritos ('+db.fav.length+')','','secondary')+'</div>':''
  $('#discovery').hidden=mode==='favoritos'||!!root||mode==='series'
  all('#discovery button').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.id===shelf&&(!search.value||!!shelf)))
  $('#sort').parentElement.hidden=mode==='series'
@@ -123,6 +128,7 @@ function render(){
 }
 function clear(){shelf=0;$('#sort').selectedIndex=0;all('aside input').forEach(e=>e.checked=false);search.value='';page=1;render()}
 function modal(title,html,style=''){
+ if(style!=='localreader'&&session)endSession()
  dlg.className=style
  panel.innerHTML='<h2 id="dialog-title">'+title+'</h2>'+html
  if(!dlg.open)dlg.showModal()
@@ -159,13 +165,13 @@ function detail(id){
  const prev=series[i-1],next=series[i+1]
  db.recent=[id,...db.recent.filter(v=>v!==id)].slice(0,24);save()
  if (location.hash!=='#hq-'+id){
-  const method=dlg.open||location.hash.startsWith('#hq-')?'replaceState':'pushState'
+  const method=location.hash.startsWith('#hq-')?'replaceState':'pushState'
   history[method]({detail:true},'','#hq-'+id)
  }
  document.title=b.title+' | Meus Quadrinhos'
  const heading=b.single?b.serie:b.serie.match(/^\d{4}$/)?'Série de '+b.serie:b.serie
  const step=(x,dir)=>x?'<button data-act="detail" data-id="'+x.id+'" data-step="'+dir+'">'+(dir==='prev'?'← ':'')+'Cap. '+x.n+(dir==='next'?' →':'')+'</button>':''
- modal(b.title,'<div class="detail"><div>'+button('zoom',picture(b)+'<span>＋ Ampliar capa</span>',id,'art')+button('preview',icon('books')+' Ler amostra',id,'secondary preview')+'</div><div><h3>'+heading+'</h3><p class="desc">'+guides[first.img]+'</p><dl><dt>Editora</dt><dd>Marvel</dd><dt>Gênero</dt><dd>'+b.cat+'</dd><dt>PDF digital</dt><dd>'+b.pages+' páginas</dd><dt>Tamanho</dt><dd>'+b.size+'</dd></dl><div class="readtools"><div><small>Minha avaliação</small><div class="rating">'+rating(id)+'</div></div>'+button('read',db.read.includes(id)?'✓ Já li':'Marcar como lido',id,'mark')+'</div><div class="actions"><strong>'+moeda(b.centavos)+'</strong>'+buy(id)+fav(id)+'</div><div class="tools">'+(b.single?'':button('series','Ver série ('+series.length+')',id,'secondary'))+button('share','Copiar link',id,'secondary')+'</div></div></div>'+(series.length>1?'<div class="chapters">'+step(prev,'prev')+'<span>'+Math.max(1,i+1)+' de '+series.length+' no catálogo</span>'+step(next,'next')+'</div>':'')+(gaps(series)?'<p class="warning">'+gaps(series)+'</p>':''),'product')
+ modal(b.title,'<div class="detail"><div>'+button('zoom',picture(b)+'<span>＋ Ampliar capa</span>',id,'art')+button('preview',icon('books')+' Ler amostra',id,'secondary preview')+(localShelf.has(b.img)?button('openpdf','Ler meu PDF · pág. '+savedPage(b),id,'red preview'): '')+'</div><div><h3>'+heading+'</h3><p class="desc">'+guides[first.img]+'</p><dl><dt>Editora</dt><dd>Marvel</dd><dt>Gênero</dt><dd>'+b.cat+'</dd><dt>PDF digital</dt><dd>'+b.pages+' páginas</dd><dt>Tamanho</dt><dd>'+b.size+'</dd></dl><div class="readtools"><div><small>Minha avaliação</small><div class="rating">'+rating(id)+'</div></div>'+button('read',db.read.includes(id)?'✓ Já li':'Marcar como lido',id,'mark')+'</div><div class="actions"><strong>'+moeda(b.centavos)+'</strong>'+buy(id)+fav(id)+'</div><div class="tools">'+(b.single?'':button('series','Ver série ('+series.length+')',id,'secondary'))+button('share','Copiar link',id,'secondary')+'</div></div></div>'+(series.length>1?'<div class="chapters">'+step(prev,'prev')+'<span>'+Math.max(1,i+1)+' de '+series.length+' no catálogo</span>'+step(next,'next')+'</div>':'')+(gaps(series)?'<p class="warning">'+gaps(series)+'</p>':'')+recommendations(b),'product')
 }
 function reader(id){
  const b=books[id],num=[6,11,40,54,64,72,75,77,83,89,99,106].includes(b.img)?7:5
@@ -179,10 +185,15 @@ function downloadOrder(){
 }
 function row(id,type){
  const b=books[id]
- return '<div class="row">'+picture(b)+'<span>'+b.title+'<small>'+b.serie+'</small><small>'+(type==='library'?'Pedido anterior':moeda(b.centavos))+'</small></span>'+(type==='cart'?button('remove','Remover',id):type==='library'?'<a target="_blank" rel="noopener" href="'+b.url+'">Abrir PDF ↗</a>':button('detail','Ver HQ',id))+'</div>'
+ return '<div class="row">'+picture(b)+'<span>'+b.title+'<small>'+b.serie+'</small><small>'+(type==='library'?'Pedido anterior':moeda(b.centavos))+'</small></span>'+(type==='cart'?'<div class="rowbuttons">'+button('later','Guardar para depois',id)+button('remove','Remover',id)+'</div>':type==='library'?'<a target="_blank" rel="noopener" href="'+b.url+'">Abrir PDF ↗</a>':button('detail','Ver HQ',id))+'</div>'
 }
 function cart(check=false){
- modal(check?'Revisar pedido':'Carrinho',db.cart.length?db.cart.map(id=>row(id,'cart')).join('')+'<div class="sum"><span>Total ('+db.cart.length+')</span><strong>'+total()+'</strong></div>'+(check?'<p>Pagamento online indisponível. Seus quadrinhos ficam salvos no carrinho neste navegador. Nenhuma cobrança foi feita.</p><div class="tools">'+button('copy','Copiar pedido','','red')+button('download','Baixar lista','','secondary')+button('cart','Voltar','','secondary')+'</div>':'<div class="tools">'+button('close','Continuar escolhendo','','secondary')+button('checkout','Revisar pedido','','red')+'</div>'+(db.cart.length>1?button('emptycart','Limpar carrinho','','subtle'):'')):'<p>Seu carrinho está vazio.</p>'+button('close','Voltar ao catálogo','','red'))
+ const transfer='<div class="transfer">'+(db.cart.length?button('savecart','Salvar carrinho'):'')+button('restorecart','Recuperar carrinho')+'</div>'
+ const empty='<p>Seu carrinho está vazio.</p>'+button('close','Voltar ao catálogo','','red')
+ const review='<p>Pagamento online indisponível. Você pode guardar ou baixar a lista. Nenhuma cobrança foi feita.</p><div class="tools">'+button('copy','Copiar pedido','','red')+button('download','Baixar lista','','secondary')+button('cart','Voltar','','secondary')+'</div>'
+ const actions='<div class="tools">'+button('close','Continuar escolhendo','','secondary')+button('checkout','Revisar pedido','','red')+'</div>'+(db.cart.length>1?button('emptycart','Limpar carrinho','','subtle'):'')
+ const items=db.cart.map(id=>row(id,'cart')).join('')+'<div class="sum"><span>Total ('+db.cart.length+')</span><strong>'+total()+'</strong></div>'
+ modal(check?'Revisar pedido':'Carrinho',(db.cart.length?items+(check?review:actions):empty)+transfer)
 }
 function profile(){
  modal('Meu perfil','<p>Seu perfil fica salvo neste navegador.</p><form><label>Nome<input required maxlength="48" placeholder="Seu nome"></label><button class="red">Salvar perfil</button></form><div class="stats"><span>'+db.fav.length+' favoritos</span><span>'+db.read.length+' lidos</span><span>'+db.read.reduce((n,i)=>n+books[i].pages,0)+' páginas lidas</span></div><h3>Minha biblioteca</h3>'+([...new Set(db.orders.flat())].map(id=>row(id,'library')).join('')||'<p>Nenhum pedido concluído.</p>')+'<h3>Vistos recentemente</h3>'+(db.recent.slice(0,6).map(id=>row(id,'recent')).join('')||'<p>Abra uma HQ para ver os detalhes.</p>')+db.orders.map((o,i)=>button('order','Pedido #'+(i+1)+' · '+o.length+' HQ(s)',i,'secondary')).reverse().join(''))
@@ -198,12 +209,13 @@ function route(){
  if(dlg.open&&next===mode&&next!=='noticias'&&next!=='contato'){dlg.close();return}
  if(/^hq-[0-9]+$/.test(next)&&books[+next.slice(3)]){render();detail(+next.slice(3));return}
  if(history.state?.series!==undefined&&books[history.state.series]){openSeries(history.state.series,true);return}
- mode=['inicio','favoritos','series','noticias','contato','catalogo'].includes(next)?next:'inicio'
+ mode=['inicio','estante','favoritos','series','noticias','contato','catalogo'].includes(next)?next:'inicio'
+ if(session)endSession()
  if(dlg.open)dlg.close()
  clear()
  if(mode==='noticias')modal('Notícias','<h3>O acervo Marvel em 16 séries</h3><p>Chegaram 109 quadrinhos digitais com 2.818 páginas. Explore as capas ampliadas e navegue entre capítulos da mesma série.</p>'+['Cable','Blade','Ms. Marvel'].map(h=>button('news',h,books.find(b=>b.hero===h).id,'secondary')).join(''))
  if(mode==='contato')modal('Contato','<p>Envie sugestões ou informe um erro pelo GitHub. A mensagem será pública. Evite dados pessoais e informações de pagamento.</p><a class="red" href="https://github.com/Morjr7/MEUS-QUADRINHOS/issues/new" target="_blank" rel="noopener">Abrir atendimento no GitHub ↗</a>')
- if(mode==='inicio'||mode==='favoritos'||mode==='series')scrollTo(0,0)
+ if(mode==='inicio'||mode==='estante'||mode==='favoritos'||mode==='series')scrollTo(0,0)
 }
 dlg.onclose=()=>{
  if(dlg.open)return
@@ -221,8 +233,12 @@ window.onhashchange=route
 window.addEventListener('popstate',e=>{if(e.state?.series!==undefined&&location.hash==='#catalogo')openSeries(e.state.series,true)})
 all('nav a,.logo').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash){history.replaceState(null,'',a.hash);route()}}))
 $('#opcoes').onchange=$('#sort').onchange=()=>{page=1;render()}
-search.oninput=()=>{if(mode==='series'||mode==='favoritos') {mode='catalogo';history.replaceState(null,'','#catalogo')};shelf=0;page=1;render()}
-search.onkeydown=e=>{if(e.key==='Enter'){search.blur();closeFilters();$('#catalogo').scrollIntoView()}}
+search.oninput=()=>{
+ if(mode!=='inicio'||history.state?.series!==undefined){mode='catalogo';history.replaceState(null,'','#catalogo')}
+ if(search.value.trim()){all('aside input').forEach(c=>c.checked=false);closeFilters()}
+ shelf=0;page=1;render()
+}
+search.onkeydown=e=>{if(e.key==='Enter'){hideResults();search.blur();closeFilters();$('#catalogo').scrollIntoView()}}
 document.addEventListener('keydown',e=>{if(dlg.open&&['ArrowLeft','ArrowRight'].includes(e.key)&&dlg.classList.contains('product')){const target=$(e.key==='ArrowLeft'?'[data-step=prev]':'[data-step=next]');if(target)target.click()}if(e.key==='/'&&!dlg.open&&document.activeElement!==search){e.preventDefault();search.focus()}})
 function closeFilters(){
  $('#filters').classList.remove('show')
@@ -277,8 +293,11 @@ document.addEventListener('click',e=>{
  case 'copy':copy(db.cart.map(i=>books[i].collection+' · Cap. '+books[i].n+' — '+moeda(books[i].centavos)).join('\n')+'\nTotal: '+total(),el);break
  case 'order':modal('Pedido #'+(id+1),db.orders[id].map(x=>row(x,'library')).join('')+button('perfil','Voltar'));break
  case 'news':catalog();search.value=b.hero;render();break
- case 'privacy':modal('Privacidade','<p>O nome do perfil, favoritos, histórico, marcações de leitura, avaliações e carrinho ficam armazenados neste navegador. Eles não são sincronizados entre dispositivos.</p><p>Ao limpar os dados deste site no navegador você também apaga a biblioteca local. O atendimento abre o GitHub, que tem sua própria política de privacidade.</p>');break
- case 'help':modal('Dúvidas frequentes','<details open><summary>O que inclui cada item?</summary><p>Um capítulo digital em PDF por R$ 1,50. Selecione a capa para consultar a série, as páginas e o tamanho do arquivo. A numeração acompanha os arquivos do acervo e pode diferir da edição impressa.</p></details><details><summary>Como posso ler uma amostra?</summary><p>Abra a HQ e toque em Ler amostra. Use Ampliar para visualizar os quadros. Nas séries, consulte a sequência de capítulos disponíveis.</p></details><details><summary>Como vejo a capa maior?</summary><p>Abra uma edição e use “Ampliar capa”. A imagem tem 1.920 pixels de altura.</p></details><details><summary>Posso comprar agora?</summary><p>O pagamento ainda não está ativo. Você pode montar o carrinho, conferir o total e copiar a lista do pedido.</p></details><details><summary>Onde ficam meus favoritos?</summary><p>Toque no coração da edição e abra Favoritos neste navegador.</p></details>');break
+ case 'privacy':modal('Privacidade','<p>Os PDFs que você associa à estante, os marcadores de página, perfil, favoritos, histórico, avaliações e carrinho ficam neste navegador. A loja não envia seus PDFs ao servidor. Eles não são sincronizados entre dispositivos.</p><p>Ao limpar os dados deste site no navegador você também apaga a biblioteca local. O atendimento abre o GitHub, que tem sua própria política de privacidade.</p>');break
+ case 'help':modal('Dúvidas frequentes','<details open><summary>O que inclui cada item?</summary><p>Um capítulo digital em PDF por R$ 1,50. Selecione a capa para consultar a série, as páginas e o tamanho do arquivo. A numeração acompanha os arquivos do acervo e pode diferir da edição impressa.</p></details><details><summary>Como usar minha estante?</summary><p>Em Estante, selecione Associar PDFs e escolha um ou mais arquivos originais do catálogo que você já possua. Os arquivos reconhecidos ficam no navegador e a página é salva automaticamente. Mantenha uma cópia dos originais.</p></details><details><summary>Como recuperar o carrinho?</summary><p>No carrinho, use Salvar carrinho. Guarde o arquivo JSON e abra em Recuperar carrinho. Confira a lista antes de adicionar. O arquivo não inclui seus PDFs nem seus dados pessoais.</p></details><details><summary>Como posso ler uma amostra?</summary><p>Abra a HQ e toque em Ler amostra. Use Ampliar para visualizar os quadros. Nas séries, consulte a sequência de capítulos disponíveis.</p></details><details><summary>Como vejo a capa maior?</summary><p>Abra uma edição e use “Ampliar capa”. A imagem tem 1.920 pixels de altura.</p></details><details><summary>Posso comprar agora?</summary><p>O pagamento ainda não está ativo. Você pode montar o carrinho, conferir o total e copiar a lista do pedido.</p></details><details><summary>Onde ficam meus favoritos?</summary><p>Toque no coração da edição e abra Favoritos neste navegador.</p></details>');break
  }
 })
-route()
+window.addEventListener('DOMContentLoaded',()=>{
+ route()
+ loadShelf()
+})
