@@ -231,6 +231,13 @@ dlg.onclose=()=>{
  if(shelf===3)render()
 }
 dlg.onclick=e=>{if(e.target!==dlg)return;let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}
+// Voltar ao topo deve preservar a rota, a página e os filtros do catálogo.
+$('footer a[href="#topo"]').addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ $('.logo').focus({preventScroll:true})
+ window.scrollTo(0,0)
+})
 window.onhashchange=route
 window.addEventListener('popstate',e=>{if(e.state?.series!==undefined&&location.hash==='#catalogo')openSeries(e.state.series,true)})
 all('nav a,.logo').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash){history.replaceState(null,'',a.hash);route()}}))
