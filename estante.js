@@ -112,6 +112,10 @@ function endSession(){
  session=null
  if(old){old.render?.cancel();old.task?.destroy().catch(()=>{})}
 }
+function nextLocal(book){
+ if(book.single)return
+ return seriesOf(book).find(other=>Number(other.n)===Number(book.n)+1 && localShelf.has(other.img))
+}
 async function openPDF(book,temporary=false){
  endSession()
  const state={book,page:savedPage(book),zoom:1,revision:0}
@@ -139,6 +143,7 @@ async function openPDF(book,temporary=false){
   pdf.GlobalWorkerOptions.workerSrc=new URL('pdfjs/worker.mjs',document.baseURI).href
   const data=new Uint8Array(await file.arrayBuffer())
   if(state!==session)return
+  state.file=file
   state.task=pdf.getDocument({data,isEvalSupported:false,useWasm:false,disableFontFace:true,enableXfa:false})
   state.doc=await state.task.promise
   if(session!==state)return
@@ -149,6 +154,22 @@ async function openPDF(book,temporary=false){
   endSession();modal('Não foi possível abrir','<p>Verifique se este navegador ainda tem uma cópia do PDF e tente associar o arquivo novamente.</p>'+button('close','Fechar','','red'))
  }
 }
+// Dois JPEGs com erros de codificação. Os intervalos só valem para os arquivos
+// reconhecidos pelo índice de assinaturas do catálogo.
+const jpegRanges={'16/19':[6980430,7419599],'19/7':[2420826,2844661]}
+async function renderEmbedded(s,target,canvas){
+ const range=jpegRanges[s.book.img+'/'+target]
+ if(!range)return false
+ const url=URL.createObjectURL(s.file.slice(...range,'image/jpeg'))
+ try{
+  const image=new Image()
+  image.src=url
+  await image.decode()
+  canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height)
+  return true
+ }catch{return false}
+ finally{URL.revokeObjectURL(url)}
+}
 async function drawPage(requested){
  const s=session
  if(!s?.doc||!dlg.classList.contains('localreader'))return
@@ -158,7 +179,10 @@ async function drawPage(requested){
  s.render?.cancel()
  $('#numberPage').value=target;$('#scrub').value=target
  $('[data-act=backpage]').disabled=target===1
- $('[data-act=nextpage]').disabled=target===s.book.pages
+ const forward=$('[data-act=nextpage]')
+ const next=target===s.book.pages?nextLocal(s.book):null
+ forward.disabled=target===s.book.pages&&!next
+ forward.textContent=next?'Cap. '+next.n+' →':'Próxima →'
  $('#pageNote').textContent='Carregando página '+target+'…'
  try{
   const p=await s.doc.getPage(target)
@@ -172,8 +196,11 @@ async function drawPage(requested){
   const scale=Math.min(2600,display*Math.max(1.5,devicePixelRatio))/viewport.width
   const v=p.getViewport({scale}),canvas=document.createElement('canvas')
   canvas.width=Math.ceil(v.width);canvas.height=Math.ceil(v.height);canvas.style.width=Math.floor(display)+'px'
-  s.render=p.render({canvasContext:canvas.getContext('2d'),viewport:v})
-  await s.render.promise
+  if(!await renderEmbedded(s,target,canvas)){
+   if(session!==s||token!==s.revision)return
+   s.render=p.render({canvasContext:canvas.getContext('2d'),viewport:v})
+   await s.render.promise
+  }
   if(session!==s||token!==s.revision)return
   area.replaceChildren(canvas);area.scrollTo(0,0)
   progress[s.book.img]={page:target,time:Date.now()}
@@ -209,7 +236,13 @@ document.addEventListener('click',async e=>{
   case 'openpdf':openPDF(b);break
   case 'temporary':openPDF(b,true);break
   case 'backpage':if(session)drawPage(session.page-1);break
-  case 'nextpage':if(session)drawPage(session.page+1);break
+  case 'nextpage':
+   if(session){
+    const next=session.page===session.book.pages&&nextLocal(session.book)
+    if(next)openPDF(next)
+    else drawPage(session.page+1)
+   }
+   break
   case 'fitpdf':if(session){session.zoom=session.zoom===1&&session.fitsWidth?3:session.zoom%3+1;drawPage(session.page)}break
   case 'forget':modal('Remover cópia local?','<p>'+b.title+'</p><p>Seu PDF original e o marcador de página serão mantidos.</p><div class="tools">'+button('close','Cancelar','','secondary')+button('removefile','Remover cópia',b.id,'red')+'</div>');break
   case 'removefile':
