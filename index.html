@@ -8,23 +8,29 @@
 <link rel="icon" href="marca.svg"><link rel="preload" href="titulo.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="loja.css">
 </head>
-<body>
+<body id="topo">
 <a class="skip" href="#catalogo">Pular para os quadrinhos</a>
 <header>
 <div class="mast"><div class="wrap top">
 <a class="logo" href="#inicio" aria-label="Meus Quadrinhos, início"><img src="marca.svg" alt=""><span>Meus<b>Quadrinhos</b><small>Sua loja de HQs</small></span></a>
-<label class="search"><i data-i="search"></i><input type="search" placeholder="Pesquisar HQ, série ou personagem" aria-label="Pesquisar quadrinhos" id="busca" autocomplete="off"><kbd>/</kbd></label>
-<div class="user"><button aria-label="Minha Conta" data-act="perfil"><i data-i="user"></i><span>Minha conta</span></button><button aria-label="Carrinho" data-act="cart"><i data-i="cart"></i><b id="badge">0</b><span>Carrinho</span></button></div>
+<label class="search"><i data-i="search"></i><input type="search" placeholder="Buscar título, herói ou capítulo" aria-label="Pesquisar quadrinhos" id="busca" autocomplete="off"><kbd>/</kbd></label>
+<div class="user"><button aria-label="Meu perfil" data-act="perfil"><i data-i="user"></i><span>Meu perfil</span></button><button aria-label="Carrinho" data-act="cart"><i data-i="cart"></i><b id="badge">0</b><span>Carrinho</span></button></div>
 </div></div>
-<nav><div class="wrap links"><a href="#inicio"><i data-i="home"></i>Início</a><a href="#catalogo"><i data-i="grid"></i>Catálogo</a><a href="#noticias"><i data-i="news"></i>Notícias</a><a href="#favoritos"><i data-i="star"></i>Favoritos</a><a href="#contato"><i data-i="head"></i>Contato</a></div></nav>
+<nav><div class="wrap links"><a href="#inicio"><i data-i="home"></i>Início</a><a href="#catalogo"><i data-i="grid"></i>Catálogo</a><a href="#series"><i data-i="books"></i>Séries</a><a href="#noticias"><i data-i="news"></i>Notícias</a><a href="#favoritos"><i data-i="star"></i>Favoritos</a><a href="#contato"><i data-i="head"></i>Contato</a></div></nav>
 <div class="hero"><div class="wrap"><div><h1>Catálogo</h1><p>Explore nosso catálogo de HQs e encontre sua próxima leitura!</p></div><div class="slogan">Heróis, aventuras<br>e <em>muito mais!</em></div></div></div>
 </header>
 <main class="wrap" id="catalogo">
-<aside id="filters"><h2><i data-i="filter"></i>Filtros</h2><div id="opcoes"></div><button data-act="clear">Limpar filtros</button></aside>
+<aside id="filters"><h2><i data-i="filter"></i>Filtros</h2><div id="opcoes"></div><button data-act="clear">Limpar filtros</button><button id="apply" class="red" data-act="apply">Ver resultados</button></aside>
 <section aria-label="Quadrinhos"><div class="bar"><button id="toggle" data-act="toggle" aria-controls="filters" aria-expanded="false"><i data-i="filter"></i>Filtros</button><span id="count" aria-live="polite"></span><label><span>Ordenar por</span><select id="sort" aria-label="Ordenar por"><option>Em destaque</option><option>Título A–Z</option><option>Título Z–A</option><option>Capítulo crescente</option><option>Mais páginas</option><option>Minha avaliação</option></select></label><button data-act="grid" aria-label="Grade"><i data-i="grid"></i></button><button data-act="list" aria-label="Lista"><i data-i="list"></i></button></div>
-<div id="chips"></div><div id="cards"></div><div id="pages" aria-label="Paginação"></div></section>
+<div id="discovery" aria-label="Atalhos do catálogo">
+<button data-act="shelf" data-id="0">Destaques</button>
+<button data-act="shelf" data-id="1">Primeiros capítulos</button>
+<button data-act="shelf" data-id="2">Edições avulsas</button>
+<button data-act="shelf" data-id="3">Já vistos</button>
+<button data-act="shelf" data-id="4">Já li</button>
+</div><div id="series-info"></div><div id="chips"></div><div id="cards" aria-label="Edições disponíveis"></div><div id="pages" aria-label="Paginação"></div></section>
 </main>
-<footer><div class="wrap"><strong>Meus Quadrinhos</strong><button data-act="help">Dúvidas frequentes</button><button data-act="privacy">Privacidade</button><a href="#contato">Contato</a><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+<footer><div class="wrap"><strong>Meus Quadrinhos</strong><button data-act="help">Dúvidas frequentes</button><button data-act="privacy">Privacidade</button><a href="#contato">Contato</a><a href="#topo">Voltar ao topo ↑</a></div></footer>
 <dialog aria-labelledby="dialog-title"><button class="close" aria-label="Fechar" data-act="close">×</button><div id="panel"></div></dialog><output role="status"></output>
 <script src="catalogo.js"></script><script src="loja.js"></script>
 </body></html>

@@ -73,3 +73,35 @@ output{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-rad
 @media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
 .logo img{margin-right:.09em}.logo span{position:relative}
 @media(max-width:670px){.info .title{min-height:2.36em;display:flex;align-items:flex-start;justify-content:flex-start}.list .title{min-height:0}}
+#discovery:not([hidden]){display:flex;align-items:center;gap:8px;margin:0 0 17px;overflow:auto;scrollbar-width:thin;padding:2px 1px}
+#discovery button,.sequence button,.mark{white-space:nowrap;padding:7px 13px;border:1px solid #373b45;background:#13161e;border-radius:7px;font-size:14px;color:#d5d9e2}
+#discovery button[aria-pressed=true],#discovery button:hover,.sequence button:hover,.mark[aria-pressed=true]{border-color:#d92c3d;background:#45121d;color:#fff}
+#apply{display:none}
+.stamp{position:absolute;bottom:10px;left:10px;padding:4px 10px;background:#071927ee;border:1px solid #6dddc3;color:#bcfdee;border-radius:6px;font-weight:700;font-size:13px}
+.collection{background:linear-gradient(115deg,#101827,#0b0d14);padding:20px;border-radius:12px;border:1px solid #354050;margin-bottom:18px}
+.collection p{margin:10px 0;color:#d5dae4;max-width:66ch}
+.sequence,.chapters,.readbar,.readtools{display:flex;align-items:center;gap:10px}
+.sequence{flex-wrap:wrap;gap:6px}.sequence button{min-width:38px;padding:8px}
+.collection .tools .red{flex:initial}.collection .tools small{font-size:14px}
+.chapters,.readbar,.readtools{justify-content:space-between}
+.chapters{padding-top:14px;border-top:1px solid var(--line);margin-top:20px}
+.chapters span,.readbar span{font-size:13px;color:#c1c6d1}
+.warning,.collection .warning{color:#ffca7b;font-size:14px;margin:10px 0 0}
+.collection .warning{margin-bottom:14px}
+.art{width:100%;display:block}.preview{margin-top:14px;background:#192a40;border-color:#456a9a}
+.detail .desc{font-size:15px}.readtools .mark{padding:7px 10px;font-size:13px;margin-bottom:12px}
+.reader{width:min(95vw,900px);padding:0;background:#0a0c11}.reader h2{font-size:24px;margin:16px 48px 14px 16px}.reader .close{position:sticky;float:right;top:10px;margin-right:8px}
+.readbar{padding:12px 16px;position:sticky;top:0;background:#121621;z-index:1;padding-right:56px;font-size:14px}
+.sample{overflow:auto;max-height:70dvh}.sample img{width:100%;max-height:69dvh;object-fit:contain;display:block}.sample.wide img{width:max(100%,830px);max-height:none}
+.subtle{margin-top:18px;color:#d1d7e2;text-decoration:underline;font-size:14px}
+#panel>.secondary{margin:5px 0}.row img{height:auto}
+.info .secondary{margin-top:auto}.cover:focus-visible{outline-offset:-4px}
+@media(max-width:880px){#apply{display:flex;margin-top:8px}.links a{font-size:13px;padding:0 6px}.collection .tools{flex-wrap:wrap}}
+@media(max-width:670px){.links a{font-size:11px;padding:0 1px}.links a i{font-size:14px}.detail .art{width:48%}.product .detail .preview{margin:9px 0 14px}.detail .desc{font-size:14px}.product .detail .red{padding:10px}.chapters{font-size:13px}.chapters span{font-size:12px}.readbar{gap:6px;padding:12px 44px 12px 8px;font-size:13px}.readbar span{font-size:12px}#discovery button{font-size:13px;padding:8px 11px}.collection{padding:14px}.collection .tools{display:grid}.collection p{font-size:14px}#discovery:not([hidden]){scrollbar-width:none}.info .actions{flex-wrap:wrap}.info .red{font-size:12px}}
+@media(max-width:370px){.links a{font-size:10px}.info .red{padding:8px 6px}.readtools .mark{font-size:12px;padding:6px}.actions{flex-wrap:wrap}}
+.stats{display:flex;gap:10px;flex-wrap:wrap;color:#d6dbea;padding:12px 0;border-block:1px solid var(--line);margin:18px 0;font-size:14px}
+.seriesbar [data-act=grid]{margin-left:auto}
+#discovery:not([hidden]){flex-wrap:wrap}
+@media(min-width:1051px) and (max-height:960px){.top{min-height:104px}.hero .wrap{min-height:132px}.links a{height:44px}main.wrap{padding-top:18px}.bar{margin-bottom:10px}#discovery:not([hidden]){margin-bottom:12px}.info{padding:11px}.meta{margin:6px 0 9px}}
+@media(max-width:670px){#discovery:not([hidden]){gap:6px}#discovery button{font-size:12px;padding:8px 10px}#discovery{margin-bottom:12px}.list .info{padding-left:12px}.list .sub{max-width:94%}.reader .readbar button{min-height:33px}.art img{height:auto}}
+@media(min-width:671px){.art img{height:auto}}
